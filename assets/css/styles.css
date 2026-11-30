@@ -358,3 +358,21 @@ th{font-weight:700;font-size:14px}
 .steps-list li{margin-bottom:2px}
 .steps-list li.cur{color:var(--ink);font-weight:700}
 .steps-list li.done{color:var(--ink)}
+
+/* ---------- 13. Masthead: theme toggle and last-updated line ----------
+   Toggle sits in the top-right corner of the band; the last-updated line sits in the lower-right corner.
+   The toggle shows a 34x30 box but keeps a 44x44 tap area. */
+.mast{position:relative;padding-right:calc(max(5vw,16px) + 48px);padding-bottom:26px}
+.mast .upd{position:absolute;right:calc(max(5vw,16px) - 6px);bottom:6px;font-size:11px;line-height:1.3;padding:1px 6px;white-space:nowrap}
+.themebtn{position:absolute;top:3px;right:calc(max(5vw,16px) - 5px);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;
+  border:0;border-radius:8px;background:none;color:#e8f4ef;cursor:pointer}
+.themebtn::before{content:"";position:absolute;inset:7px 5px;border:1px solid rgba(232,244,239,.28);border-radius:8px;background:rgba(11,38,32,.85)}
+.themebtn svg{position:relative;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.themebtn:hover{color:#4fe0b8}
+.themebtn:hover::before{border-color:#4fe0b8}
+.themebtn:focus-visible{outline:none}
+.themebtn:focus-visible::before{outline:2px solid var(--y);outline-offset:2px}
+.themebtn .i-moon{fill:currentColor;stroke:none}
+.themebtn .i-sun{display:none}
+.themebtn[data-mode=dark] .i-sun{display:block}
+.themebtn[data-mode=dark] .i-moon{display:none}

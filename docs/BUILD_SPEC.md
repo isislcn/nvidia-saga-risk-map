@@ -16,7 +16,7 @@ This is the technical specification for rebuilding `reference/index.html` as a m
 ## 2. Page shell (`index.html`)
 
 - `<title>Nvidia Saga Risk Map</title>`, viewport meta, preconnect plus a Google Fonts link for Manrope 400–800.
-- A masthead with the site name and a **"Last updated {date} · developing story"** line, filled from `meta.json`. The title is split at its colon: the name before it is bold, the rest is an emerald subtitle. The last-updated line is quiet text that blends into the masthead band.
+- A masthead with the site name and a **"Last updated {date} · developing story"** line, filled from `meta.json`. The title is split at its colon: the name before it is bold, the rest is an emerald subtitle. The last-updated line is quiet 11 px text in the lower-right corner of the band. A light/dark toggle sits in the top-right corner: the page starts in the visitor's system mode, and a click sets `data-theme` on `<html>` and remembers it in `localStorage` (`theme`). A small inline script in `<head>` applies the saved choice before the page paints.
 - A sticky tab bar, `<nav role="tablist">`, with links in this order:
   1. `#brief` One-pager *(default when there is no hash)*
   2. `#overview` Overview
@@ -214,6 +214,7 @@ Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint p
 - [ ] The stock table shows a signed company-value column with "reported"/"est." labels.
 - [ ] The past-cases table runs from oldest to newest.
 - [ ] The last-updated date appears in the masthead and the one-pager, both from `meta.json`.
+- [ ] The light/dark toggle switches the whole page, including the maps, and the choice survives a reload.
 - [ ] Item counts match section 5, and `node scripts/validate-data.mjs` passes.
 - [ ] No horizontal page scroll at 360 px. Light and dark mode both read well. There are no console errors.
 - [ ] Every abbreviation is written out in full at first use on each tab (see the editorial guide).

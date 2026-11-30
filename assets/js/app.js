@@ -132,11 +132,38 @@ function renderShell(data) {
     .join("");
 }
 
+/* ---------- light / dark toggle ---------- */
+
+/** Starts in the visitor's own mode; a click switches and is remembered on later visits. */
+function setupThemeToggle() {
+  const btn = $("themebtn");
+  if (!btn) return;
+  const root = document.documentElement;
+  const sys = matchMedia("(prefers-color-scheme: dark)");
+  const current = () => root.dataset.theme || (sys.matches ? "dark" : "light");
+  const sync = () => {
+    const mode = current();
+    const label = `Switch to ${mode === "dark" ? "light" : "dark"} mode`;
+    btn.dataset.mode = mode;
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked: still switches for this visit */ }
+    sync();
+  });
+  sys.addEventListener("change", sync);
+  sync();
+}
+
 /* ---------- boot ---------- */
 
 async function boot() {
   addPrevNext();
   addSectionLabels();
+  setupThemeToggle();
   window.addEventListener("hashchange", () => show(false));
   show(true);
 
