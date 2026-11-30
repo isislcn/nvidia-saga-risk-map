@@ -16,7 +16,7 @@ This is the technical specification for rebuilding `reference/index.html` as a m
 ## 2. Page shell (`index.html`)
 
 - `<title>Nvidia Saga Risk Map</title>`, viewport meta, preconnect plus a Google Fonts link for Manrope 400–800.
-- A masthead with the site name and a **"Last updated {date} · developing story"** badge, filled from `meta.json`.
+- A masthead with the site name and a **"Last updated {date} · developing story"** line, filled from `meta.json`. The title is split at its colon: the name before it is bold, the rest is an emerald subtitle. The last-updated line is quiet text that blends into the masthead band.
 - A sticky tab bar, `<nav role="tablist">`, with links in this order:
   1. `#brief` One-pager *(default when there is no hash)*
   2. `#overview` Overview
@@ -190,7 +190,8 @@ Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint p
 
 - **Implementation:** use `color-scheme: light dark` with `light-dark()`. `:root[data-theme=light|dark]` must override, because some hosts set this attribute.
 - **Type:** Manrope. Titles are 800 weight with tracking −0.02em and line-height 1.08. Body text is 16–17 px; nothing is smaller than 13 px.
-- **Gold** (`--y`) is used only for: the key figure, the last-updated badge, the bottom-line box, High risk tiles and badges, selected map nodes and the route token.
+- **Gold** (`--y`) is used only for: the key figure, the bottom-line box, High risk tiles and badges, selected map nodes and the route token.
+- **Shape:** tabs and buttons are rounded rectangles (8 px corners); risk badges and status tags use 6 px corners.
 - **Controls** are at least 44 px tall with a visible focus ring (`outline: 3px solid var(--chip)`). Pressed state uses `aria-pressed`.
 - **Layout:** content max-width 1240 px, gutter `max(5vw,16px)`. Every grid uses `minmax(0,1fr)` tracks. Wide tables sit in `overflow-x:auto` wrappers.
 

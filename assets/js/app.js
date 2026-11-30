@@ -103,7 +103,11 @@ function show(first) {
 
 function renderShell(data) {
   const meta = data.meta;
-  $("site-title").textContent = meta.title;
+  // Title in two parts: the name before the colon is bold, the rest is a lighter subtitle.
+  const [name, ...rest] = meta.title.split(":");
+  $("site-title").innerHTML = rest.length
+    ? `<span class="t1">${esc(name)}</span><span class="t2">${esc(rest.join(":").trim())}</span>`
+    : `<span class="t1">${esc(meta.title)}</span>`;
   const upd = $("upd");
   upd.textContent = `Last updated ${meta.lastUpdated} · developing story`;
   upd.hidden = false;

@@ -104,7 +104,7 @@ All paths in the site are relative, so it works under the `/<repo-name>/` subpat
 
 1. Edit the relevant file in `data/`. Do not put content in JavaScript.
 2. Give every new fact a status (`c` confirmed, `r` reported, `a` alleged, `s` scheduled) and a source in `sources.json`.
-3. Update `lastUpdated` in `data/meta.json`. It drives the gold "Last updated" badge and the one-pager header.
+3. Update `lastUpdated` in `data/meta.json`. It drives the "Last updated" line in the masthead and the one-pager header.
 4. Move events from "scheduled" to "confirmed" once they happen. Add new upcoming dates to `watch.json` and `timeline.json`.
 5. Run `node scripts/validate-data.mjs`, check the site locally, then commit.
 

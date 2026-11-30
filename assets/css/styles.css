@@ -228,3 +228,17 @@ th{font-weight:700;font-size:14px}
 .tiles button.hi,.bl{border-color:#0d2a22}
 .tiles button.hi .lvl{border-color:#0d2a22;color:#0d2a22}
 .tiles button.hi[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--chip)}
+
+/* Masthead title: a bold name and a lighter emerald subtitle */
+.mast{align-items:center}
+.mast b{font-size:inherit;font-weight:inherit;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.mast .t1{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#ffffff}
+.mast .t2{font-size:clamp(14px,1.4vw,16px);font-weight:600;letter-spacing:.02em;color:#4fe0b8}
+
+/* "Last updated" blends into the band: quiet text, no pill */
+.upd{background:var(--band);color:rgba(232,244,239,.62);font-weight:500;padding:2px 8px;border-radius:6px}
+
+/* Rounded rectangles instead of pills: tabs, buttons, risk badges, status tags */
+.tabs a,button{border-radius:8px}
+.tiles button{border-radius:10px}
+.lvl,.tag{border-radius:6px}
