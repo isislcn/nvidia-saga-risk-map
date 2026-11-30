@@ -59,11 +59,11 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
   - Suspected edges are drawn at 38% opacity.
   - Arrowheads use `markerUnits="userSpaceOnUse"` so they don't grow when a line is highlighted.
   - Reverse or overlapping edges are offset by 14 px.
-- **Selection:** clicking a node, or pressing Enter or Space on it, highlights it in yellow, emphasises its edges, fades the rest, and fills the detail panel. The panel shows a status tag, name, role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
+- **Selection:** clicking a node, or pressing Enter or Space on it, highlights it in gold, emphasises its edges, fades the rest, and fills the detail panel. The panel shows a status tag, name, role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
 - **Filters:** All links / Chips and money / Ownership / People, as toggle buttons with `aria-pressed`.
 - **Route playback** (map 1 only):
   - The route lists node ids, e.g. `nvidia → mega → speed → alibaba → zlab` then `speed → china`.
-  - A yellow token travels each leg in 1.6 s, then pauses 3.2 s on the node.
+  - A gold token travels each leg in 1.6 s, then pauses 3.2 s on the node.
   - A caption at the top of the detail panel shows `Step n of N: A → B (edge label)`.
   - **Pause/Resume** toggles without losing position; the button is disabled when nothing is playing.
   - Clicking a node stops playback. Under reduced motion the token jumps between nodes, but the pauses stay.
@@ -73,7 +73,7 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 - Two filter rows:
   - **Period:** Whole story / Build-up / Crisis weeks / Coming up. These match each event's `period` value of 0, 1 or 2.
   - **Lens:** All lenses plus the 10 short lens names.
-- Each event shows the date, a status tag (`c` confirmed is green, `r` reported is amber, `a` alleged is claret, `s` scheduled is blue), the title, a detail line and its lens names. Crisis-week dots are yellow; upcoming dots are blue.
+- Each event shows the date, a status tag (`c` confirmed is green, `r` reported is amber, `a` alleged is claret, `s` scheduled is blue), the title, a detail line and its lens names. Crisis-week dots are gold; upcoming dots are emerald.
 - **Stock-move table:**
   - Columns: Day and trigger | diverging bar | price change % | **company value change (±$, labelled "reported" or "est.")**.
   - Bars are scaled to the largest move. Rises are green and to the right; falls are red and to the left. Context rows (`ctx:true`) are grey.
@@ -81,13 +81,13 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 
 ### 4.3 Risk lens (`lens.js`)
 - A tile grid sorted **High first, then Medium**, keeping the data order within each level.
-- **High tiles** are fully yellow (`#ffd84a`) with a 2 px black outline and a black-outlined "High" badge. **Medium tiles** are white with a grey outline.
+- **High tiles** are fully gold (`#f2c14e`) with a 2 px dark outline and a black-outlined "High" badge. **Medium tiles** are white with a grey outline.
 - **Selected tile:** a High tile gets a double ring (`box-shadow: 0 0 0 3px bg, 0 0 0 6px #101418`); a Medium tile is inverted to ink.
 - **Detail panel**, in this order:
   - risk badge
   - title
   - short description (lead)
-  - **"Why it matters"**, with a yellow left border
+  - **"Why it matters"**, with a gold left border
   - **Evidence**
   - **Signal to watch** and **Foresight question**, side by side
 - The political-intervention lens also has the columns "Perceived impact and governance concerns" and "The case made for the intervention".
@@ -111,7 +111,7 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 
 ### 4.6 One-pager (first tab)
 - **Header line:** "Executive summary · last updated {date} · developing story".
-- **Bottom line:** a yellow box with a black 2 px outline.
+- **Bottom line:** a gold box with a dark 2 px outline.
 - Two columns: *What happened* and *Why it matters*.
 - A top-risks table (Risk | Rating badge | In one line).
 - Two columns: *What to watch* (a date table with dates that don't wrap) and *What we still don't know*.
@@ -171,23 +171,26 @@ All files are UTF-8 JSON. Dates are display strings, kept exactly as in the refe
 
 ## 6. Design system
 
+Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint page with forest-green ink, emerald for chips and money, gold for highlights, and a dark circuit-board band across the masthead. It takes the image's mood only, never Nvidia's logo or brand green.
+
 | Token | Light | Dark |
 |---|---|---|
-| `--bg` | `#ffffff` | `#101418` |
-| `--ink` | `#101418` | `#eef1f4` |
-| `--mute` | `#5b6573` | `#a3adba` |
-| `--line` | `#dde2e8` | `#2a323c` |
-| `--panel` | `#f5f7f9` | `#171d24` |
-| `--y` (key yellow) | `#ffd84a` | `#ffd84a` |
-| `--chip` (blue) | `#2251c9` | `#7fa2ff` |
-| `--own` (slate) | `#5b6573` | `#a3adba` |
+| `--bg` | `#f7fbf9` | `#0b1714` |
+| `--ink` | `#0d2a22` | `#e8f4ef` |
+| `--mute` | `#4d685f` | `#9db7ad` |
+| `--line` | `#d2e3dc` | `#24392f` |
+| `--panel` | `#eaf4f0` | `#12221d` |
+| `--y` (key gold) | `#f2c14e` | `#f2c14e` |
+| `--chip` (emerald) | `#0b7d61` | `#4fe0b8` |
+| `--own` (slate) | `#5b6f68` | `#a3b8b0` |
 | `--ppl` (claret) | `#a3214a` | `#ff8fb0` |
-| `--ok` | `#1d7a46` | `#6fd39a` |
+| `--ok` | `#2f6f1f` | `#8fdc7c` |
 | `--warn` | `#9a5b00` | `#ffc35a` |
+| masthead band | `#0b2620` | `#0b2620` |
 
 - **Implementation:** use `color-scheme: light dark` with `light-dark()`. `:root[data-theme=light|dark]` must override, because some hosts set this attribute.
 - **Type:** Manrope. Titles are 800 weight with tracking −0.02em and line-height 1.08. Body text is 16–17 px; nothing is smaller than 13 px.
-- **Yellow** is used only for: the key figure, the last-updated badge, the bottom-line box, High risk tiles and badges, selected map nodes and the route token.
+- **Gold** (`--y`) is used only for: the key figure, the last-updated badge, the bottom-line box, High risk tiles and badges, selected map nodes and the route token.
 - **Controls** are at least 44 px tall with a visible focus ring (`outline: 3px solid var(--chip)`). Pressed state uses `aria-pressed`.
 - **Layout:** content max-width 1240 px, gutter `max(5vw,16px)`. Every grid uses `minmax(0,1fr)` tracks. Wide tables sit in `overflow-x:auto` wrappers.
 
@@ -204,7 +207,7 @@ All files are UTF-8 JSON. Dates are display strings, kept exactly as in the refe
 - [ ] The prev/next links on every tab follow the tab order.
 - [ ] Map 1 route passes through Megaspeed; Pause/Resume holds position; the step caption updates.
 - [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping labels.
-- [ ] Risk tiles are sorted High first, High tiles are fully yellow with a black outline, and the detail panel shows "Why it matters".
+- [ ] Risk tiles are sorted High first, High tiles are fully gold with a dark outline, and the detail panel shows "Why it matters".
 - [ ] The stock table shows a signed company-value column with "reported"/"est." labels.
 - [ ] The past-cases table runs from oldest to newest.
 - [ ] The last-updated date appears in the masthead and the one-pager, both from `meta.json`.

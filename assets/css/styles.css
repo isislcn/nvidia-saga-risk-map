@@ -1,6 +1,6 @@
-/* Nvidia Saga Risk Map — styles ported from reference/index.html (values unchanged).
+/* Nvidia Saga Risk Map — styles ported from reference/index.html, with the "Lab report" design layered on in section 10.
    Sections: 1 tokens · 2 base · 3 layout · 4 masthead and tabs · 5 panels and transitions
-             6 components · 7 tables · 8 responsive · 9 reduced motion */
+             6 components · 7 tables · 8 responsive · 9 reduced motion · 10 design */
 
 /* ---------- 1. Tokens ---------- */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6573,#a3adba);--line:light-dark(#dde2e8,#2a323c);--panel:light-dark(#f5f7f9,#171d24);--y:#ffd84a;--yink:#101418;--chip:light-dark(#2251c9,#7fa2ff);--own:light-dark(#5b6573,#a3adba);--ppl:light-dark(#a3214a,#ff8fb0);--ok:light-dark(#1d7a46,#6fd39a);--warn:light-dark(#9a5b00,#ffc35a);--bad:light-dark(#a3214a,#ff8fb0)}
@@ -183,3 +183,48 @@ th{font-weight:700;font-size:14px}
 
 /* ---------- 9. Reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 10. Design: "Lab report" ----------
+   Chosen design, inspired by a circuit-board image: pale mint paper, forest-green ink, emerald chips colour,
+   gold highlights, a dark circuit band in the masthead. Overrides the tokens and a few rules above. */
+
+:root{
+  --bg:light-dark(#f7fbf9,#0b1714);--panel:light-dark(#eaf4f0,#12221d);--line:light-dark(#d2e3dc,#24392f);
+  --ink:light-dark(#0d2a22,#e8f4ef);--mute:light-dark(#4d685f,#9db7ad);
+  --y:#f2c14e;--yink:#0d2a22;
+  --chip:light-dark(#0b7d61,#4fe0b8);--own:light-dark(#5b6f68,#a3b8b0);--ppl:light-dark(#a3214a,#ff8fb0);
+  --ok:light-dark(#2f6f1f,#8fdc7c);--warn:light-dark(#9a5b00,#ffc35a);--bad:light-dark(#a3214a,#ff8fb0);
+  --band:#0b2620;
+}
+
+/* Header band: dark circuit board behind the title, the one place the photo's mood is used in full */
+.mast{max-width:none;margin:0;color:#e8f4ef;background:
+  linear-gradient(90deg,var(--band) 0 40%,rgba(11,38,32,0) 62%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='60'%3E%3Cg fill='none' stroke='%234fe0b8' stroke-width='1.2' opacity='.35'%3E%3Cpath d='M0 18h70l14 14h60l12-12h104'/%3E%3Cpath d='M0 48h40l18-18h46l16 16h140'/%3E%3C/g%3E%3Cg fill='%234fe0b8' opacity='.55'%3E%3Ccircle cx='84' cy='32' r='2.6'/%3E%3Ccircle cx='156' cy='20' r='2.6'/%3E%3Ccircle cx='58' cy='30' r='2.6'/%3E%3Ccircle cx='120' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") right center/260px 60px repeat-x,
+  radial-gradient(600px 120px at 80% 50%,rgba(79,224,184,.22),transparent 70%),var(--band);
+  padding-top:18px;padding-bottom:16px}
+.mast b{font-size:18px}
+
+/* Tabs: forest-green selected pill */
+.tabs a[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Section headings get a short emerald trace above them */
+.panel>h2::before,.panel .top h1::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--chip);margin-bottom:14px}
+
+/* The magnifying-lens motif: key figure sits in a lens ring */
+.fg.key{background:var(--y);border-color:var(--y);box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--chip)}
+.fg.key span{color:#3b3420}
+
+/* Maps: mint board with a faint dot grid */
+.fig{background:
+  radial-gradient(circle,light-dark(rgba(11,125,97,.14),rgba(79,224,184,.12)) 1px,transparent 1.5px) 0 0/22px 22px,
+  var(--panel)}
+
+/* Cards: softer corners, gentle lift */
+.fg,.guide a,.box,.detail,.lensd,.quiz,.brief{border-radius:14px}
+.guide a:hover{border-color:var(--chip)}
+
+/* Gold highlights keep their dark outline */
+.tiles button.hi,.bl{border-color:#0d2a22}
+.tiles button.hi .lvl{border-color:#0d2a22;color:#0d2a22}
+.tiles button.hi[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--chip)}
