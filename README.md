@@ -15,7 +15,7 @@ It is written for professionals and students who may not be familiar with govern
 | One-pager | Executive summary, top risks, dates to watch, open questions, discussion questions |
 | Overview | Key figures, the story in brief, a guide to the tabs |
 | Timeline | Events from 2020 to upcoming hearings, filterable by period and risk lens; stock-market reaction table |
-| Follow the chips | Map 1: Nvidia → server makers → Megaspeed group → customers, with an animated route (play/pause), a who's-who table and shell-company warning signs |
+| Follow the chips | Map 1: Nvidia → server makers → Megaspeed group → customers in labelled lanes, with a step-by-step route (play, pause, previous/next step), a who's-who table and shell-company warning signs |
 | Into China | Map 2: Alice Huang's family network of companies in China; responses from Beijing and the region |
 | Risk lens | Ten risk lenses, sorted by risk level, each with why it matters, the evidence, the signal to watch and a foresight question |
 | Who wants what | An incentive map of each player |
@@ -29,7 +29,8 @@ It is written for professionals and students who may not be familiar with govern
 .
 ├── index.html                 # page shell: masthead, tab bar, empty panels
 ├── assets/
-│   ├── css/styles.css         # design tokens, layout, components, light/dark
+│   ├── css/styles.css         # design tokens, layout, components, light/dark, print
+│   ├── img/                   # site icon and link-preview image
 │   └── js/
 │       ├── app.js             # boot, data loading, hash routing, tab transitions
 │       ├── network.js         # reusable SVG network map (filters, play/pause route)
@@ -39,11 +40,11 @@ It is written for professionals and students who may not be familiar with govern
 │       ├── tables.js          # one-pager, overview, text tabs and all plain tables
 │       └── util.js            # escaping, small helpers
 ├── data/                      # ALL content lives here, edited without touching code
-│   ├── meta.json              # title, lastUpdated, key figures, story in brief, tab guide, scenarios
+│   ├── meta.json              # title, lastUpdated, key figures, story in brief, tab guide, scenarios, footer text
 │   ├── brief.json             # one-pager
 │   ├── timeline.json
 │   ├── stock-moves.json
-│   ├── network-sea.json       # map 1 nodes + edges + route
+│   ├── network-sea.json       # map 1 nodes + edges + route + lanes
 │   ├── network-china.json     # map 2 nodes + edges
 │   ├── people.json            # who's who
 │   ├── shells.json            # shell-company warning signs

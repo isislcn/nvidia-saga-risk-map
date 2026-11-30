@@ -73,6 +73,14 @@ function addPrevNext() {
   });
 }
 
+/** Small numbered label above each tab's first heading, e.g. "04 · Follow the chips". */
+function addSectionLabels() {
+  TAB_IDS.forEach((id, i) => {
+    const h = document.querySelector(`#p-${id} > h2, #p-${id} .top h1`);
+    if (h) h.dataset.eyebrow = `${String(i + 1).padStart(2, "0")} · ${TAB_LABELS[id]}`;
+  });
+}
+
 /** Where the tab bar sits before it sticks: directly under the masthead. */
 function tabBarTop() {
   const mast = document.querySelector(".mast");
@@ -112,6 +120,10 @@ function renderShell(data) {
   upd.textContent = `Last updated ${meta.lastUpdated} · developing story`;
   upd.hidden = false;
   $("disclaimer").textContent = meta.disclaimer;
+  $("foot-name").textContent = name.trim();
+  $("foot-about").textContent = meta.about || "";
+  $("foot-updated").textContent = `Last updated ${meta.lastUpdated} · developing story`;
+  $("foot-method").textContent = meta.method;
 
   // "How to use this site": every tab except Overview, in tab order.
   const blurbs = Object.fromEntries((meta.tabs || []).map((t) => [t.id, t]));
@@ -124,6 +136,7 @@ function renderShell(data) {
 
 async function boot() {
   addPrevNext();
+  addSectionLabels();
   window.addEventListener("hashchange", () => show(false));
   show(true);
 

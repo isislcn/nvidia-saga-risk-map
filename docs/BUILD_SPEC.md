@@ -46,27 +46,29 @@ This is the technical specification for rebuilding `reference/index.html` as a m
 ### 4.1 Network map (`network.js`)
 A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 
-- Draw it in an absolutely positioned SVG inside `.fig`, sized from `clientWidth`/`clientHeight` and redrawn by a `ResizeObserver`.
-- **Two layouts per node.** Desktop uses `x,y`; narrow screens (width < 620 px) use `nx,ny`. Both are fractions from 0 to 1.
-- **Node style by group:**
-  - `co` (company): blue ring
-  - `own` (owner or holding company): slate ring
-  - `ppl` (person): claret ring
-  - `gov` (government): ink ring
-- **Node labels:** the name, plus a second, muted line with the node's role (`k`) on desktop only. Labels flip above the node near the bottom edge. Alleged nodes (`st:"a"`) get a small claret dot.
+- Draw it in an absolutely positioned SVG inside `.fig`, sized from `clientWidth`/`clientHeight`. Redraw it when the size changes (`ResizeObserver`), when its tab opens, and once the web font has loaded.
+- **Two layouts per node.** Desktop uses `x,y`; narrow screens (width < 620 px) use `nx,ny`. Both are fractions from 0 to 1. Cards are kept inside the map edges.
+- **Nodes are small rounded cards** showing the name (`display` on desktop, `short` on phones):
+  - a coloured strip on the left marks the group: `co` company (emerald), `own` owner or holding company (slate), `ppl` person (claret), `gov` government (ink);
+  - alleged nodes (`status:"a"`) get a small claret dot in the corner;
+  - the role (`kind`) appears as a small line under the card when it is pointed at, focused or selected (desktop only).
+- **Lanes (optional, desktop only).** `lanes: [{label, from, to}]` in the data draws shaded columns with uppercase headers. Map 1 uses Chipmaker / Server makers / Megaspeed group / Customers and destinations.
 - **Edges:** `[from, to, type, suspected(0|1), label]`.
-  - Types and line styles: `chips` (blue, solid), `own` (slate, dashed), `ppl` (claret, dotted).
-  - Suspected edges are drawn at 38% opacity.
-  - Arrowheads use `markerUnits="userSpaceOnUse"` so they don't grow when a line is highlighted.
-  - Reverse or overlapping edges are offset by 14 px.
-- **Selection:** clicking a node, or pressing Enter or Space on it, highlights it in gold, emphasises its edges, fades the rest, and fills the detail panel. The panel shows a status tag, name, role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
+  - Drawn as gentle curves that bow to the left of their direction, so links in opposite directions separate. Links of different types between the same two nodes are fanned apart.
+  - Types and line styles: `chips` (emerald, solid), `own` (slate, dashed), `ppl` (claret, dotted). Suspected edges are drawn at reduced opacity.
+  - Arrowheads use `markerUnits="userSpaceOnUse"`. Links start and end at the card edges.
+  - A link's label appears only when that link is pointed at, or for the current route step.
+- **Opening view:** `defaultFilter` in the data (map 1: `chips`). Besides the filtered links, the selected card's own links are always drawn.
+- **Focus:** pointing at a card (or tabbing to it) highlights its links and neighbours and dims the rest. Clicking a card, or pressing Enter or Space on it, selects it (gold fill), highlights its links and fills the detail panel. The panel shows a status tag, name, role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
 - **Filters:** All links / Chips and money / Ownership / People, as toggle buttons with `aria-pressed`.
 - **Route playback** (map 1 only):
   - The route lists node ids, e.g. `nvidia → mega → speed → alibaba → zlab` then `speed → china`.
-  - A gold token travels each leg in 1.6 s, then pauses 3.2 s on the node.
-  - A caption at the top of the detail panel shows `Step n of N: A → B (edge label)`.
-  - **Pause/Resume** toggles without losing position; the button is disabled when nothing is playing.
-  - Clicking a node stops playback. Under reduced motion the token jumps between nodes, but the pauses stay.
+  - While it plays, everything off the route fades; the route links are numbered on the map, and the current step's link is bold and labelled.
+  - A gold token travels each leg along its curve in 1.6 s, then pauses 3.2 s on the card.
+  - The detail panel shows a caption, `Step n of N: A → B (edge label)`, and the list of all steps with the current one in bold.
+  - **Pause/Resume** toggles without losing position; it is disabled when nothing is playing.
+  - **← Previous step / Next step →** jump to the end of a step and hold there; Resume continues from that point.
+  - Clicking a card stops playback. Under reduced motion the token jumps between cards, but the pauses stay.
   - Below the map, a note explains that most servers went from Aivres straight to Speedmatrix.
 
 ### 4.2 Timeline (`timeline.js`)
@@ -206,8 +208,8 @@ Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint p
 
 - [ ] With no hash, the site opens on the **One-pager**; each tab's hash deep-links and the browser back button works.
 - [ ] The prev/next links on every tab follow the tab order.
-- [ ] Map 1 route passes through Megaspeed; Pause/Resume holds position; the step caption updates.
-- [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping labels.
+- [ ] Map 1 route passes through Megaspeed; Pause/Resume holds position; Previous/Next step work; the step caption and step list update.
+- [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping cards.
 - [ ] Risk tiles are sorted High first, High tiles are fully gold with a dark outline, and the detail panel shows "Why it matters".
 - [ ] The stock table shows a signed company-value column with "reported"/"est." labels.
 - [ ] The past-cases table runs from oldest to newest.

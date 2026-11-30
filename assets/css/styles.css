@@ -1,6 +1,6 @@
 /* Nvidia Saga Risk Map — styles ported from reference/index.html, with the "Lab report" design layered on in section 10.
    Sections: 1 tokens · 2 base · 3 layout · 4 masthead and tabs · 5 panels and transitions
-             6 components · 7 tables · 8 responsive · 9 reduced motion · 10 design */
+             6 components · 7 tables · 8 responsive · 9 reduced motion · 10 design · 11 polish · 12 network maps */
 
 /* ---------- 1. Tokens ---------- */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6573,#a3adba);--line:light-dark(#dde2e8,#2a323c);--panel:light-dark(#f5f7f9,#171d24);--y:#ffd84a;--yink:#101418;--chip:light-dark(#2251c9,#7fa2ff);--own:light-dark(#5b6573,#a3adba);--ppl:light-dark(#a3214a,#ff8fb0);--ok:light-dark(#1d7a46,#6fd39a);--warn:light-dark(#9a5b00,#ffc35a);--bad:light-dark(#a3214a,#ff8fb0)}
@@ -242,3 +242,119 @@ th{font-weight:700;font-size:14px}
 .tabs a,button{border-radius:8px}
 .tiles button{border-radius:10px}
 .lvl,.tag{border-radius:6px}
+
+/* ---------- 11. Professional polish ----------
+   Gold used sparingly, one card system, section labels, tab-bar fade, evidence key, footer, print layout. */
+/* 1. Use gold sparingly: High tiles become white cards with a gold strip and gold badge */
+.tiles button,.tiles button.hi{background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--line);padding-left:16px}
+.tiles button.hi{box-shadow:inset 4px 0 0 var(--y)}
+.tiles button.hi .lvl{background:var(--y);border:0;color:var(--yink)}
+.tiles button .lvl.m{background:var(--panel);border:0;color:var(--mute)}
+.tiles button:hover{border-color:var(--chip)}
+.tiles button[aria-pressed=true],.tiles button.hi[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--ink);box-shadow:inset 4px 0 0 var(--y),0 0 0 1px var(--ink)}
+.tiles button[aria-pressed=true]:not(.hi){box-shadow:inset 4px 0 0 var(--mute),0 0 0 1px var(--ink)}
+
+/* 2. One card system: same corner, border, padding and soft shadow everywhere */
+.fg,.guide a,.box,.detail,.lensd,.quiz,.brief,.whos div,.fig{border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(13,42,34,.04),0 6px 20px rgba(13,42,34,.05)}
+.fg,.guide a,.box,.detail,.lensd,.quiz{background:var(--bg)}
+.box{padding:22px}
+.whos div{background:var(--bg);padding:12px 14px}
+.whos b{color:var(--chip);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.box.tint{background:var(--panel);box-shadow:none}
+.fg.key{box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--chip)}
+.fg b,.mv b,.mv .val,.tl .d{font-variant-numeric:tabular-nums}
+.guide a{transition:border-color .2s,transform .2s}
+.guide a:hover{transform:translateY(-2px)}
+
+/* Section eyebrow replaces the bare emerald bar */
+.panel>h2:not([data-eyebrow])::before{display:none}
+.panel>h2[data-eyebrow]::before,.panel .top h1[data-eyebrow]::before{content:attr(data-eyebrow);width:auto;height:auto;background:none;border-radius:0;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chip);margin-bottom:10px;
+  border-top:3px solid var(--chip);padding-top:8px;display:block;width:fit-content}
+
+/* 3. Tab bar: fade at the right edge hints that it scrolls */
+.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+
+/* 4. Evidence key under the tab bar */
+.evkey{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mute);padding-top:10px}
+.evkey b{font-weight:700;color:var(--ink);margin-right:2px}
+.evkey .tag{margin:0}
+
+/* 7. Fuller footer */
+.foot{background:var(--band);color:rgba(232,244,239,.72);border-top:0;padding-top:28px;padding-bottom:28px}
+.foot .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 32px}
+.foot h4{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#4fe0b8}
+.foot p{margin:0 0 8px;font-size:14px}
+.foot a{color:#e8f4ef}
+.foot .fname{font-weight:800;font-size:18px;color:#fff;letter-spacing:-.02em}
+
+/* 6. Print: the One-pager on two pages, two columns, compact type */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#0d2a22;font-size:9.5pt;line-height:1.45}
+  .mast,.tabs,.evkey,.pn,#p-brief>.ctl,.foot .fcols>div:not(.fprint){display:none!important}
+  .panel{display:none!important;padding:0}
+  #p-brief{display:block!important;animation:none}
+  .brief{border:0;box-shadow:none;padding:0;max-width:none}
+  .brief h2{font-size:20pt;margin:2px 0 6px}
+  .brief h3{font-size:11pt;margin:8px 0 4px}
+  .brief .dqg h4{font-size:9.5pt;margin:4px 0 2px}
+  .brief li{margin-bottom:2px}
+  .brief .sec{margin-top:8px;padding-top:6px}
+  .brief table{font-size:9pt}.brief table td,.brief table th{padding:3px 6px}
+  .bgrid{grid-template-columns:1fr 1fr!important;gap:4px 22px}
+  .dqg .bgrid{grid-template-columns:1fr 1fr 1fr!important}
+  .bl{padding:8px 12px;margin:6px 0 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bl p{font-size:10.5pt}
+  .lvl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr{break-inside:avoid}
+  .dqg{break-before:page;border-top:0;padding-top:0;margin-top:0}
+  .foot{background:none;color:#4d685f;padding:6mm 0 0}.foot p{font-size:8pt}.foot h4{color:#0b7d61}
+}
+
+/* ---------- 12. Network maps: cards, curved links, lanes, focus and route ---------- */
+.fig{background:var(--panel)}
+.net .lane-bg{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.025))}
+.net text.lane{font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:var(--chip);stroke:none}
+
+/* Cards */
+.net .node{cursor:pointer;transition:opacity .2s}
+.net .node .card{fill:var(--bg);stroke:var(--line);stroke-width:1;filter:drop-shadow(0 1px 2px rgba(13,42,34,.12));transition:stroke .15s}
+.net .node text{stroke:none;paint-order:normal}
+.net .node text.n{font:600 13px Manrope,system-ui,sans-serif;fill:var(--ink)}
+.net .node text.k{display:none;font:500 12px Manrope,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.net .node.hov text.k,.net .node.sel text.k,.net .node:focus-visible text.k{display:block}
+.net .node .alleged{fill:var(--ppl)}
+.net .node:hover .card,.net.focus .node.nb .card{stroke:var(--chip);stroke-width:1.5}
+.net .node.sel .card{fill:var(--y);stroke:var(--yink);stroke-width:1.5}
+.net .node.sel text.n{fill:var(--yink)}
+.net .node:focus-visible .card{stroke:var(--ink);stroke-width:2.5}
+.net .node:focus-visible circle{stroke:none}
+
+/* Links */
+.net .ew path{stroke-width:1.6;transition:opacity .2s,stroke-width .2s}
+.net .ew{transition:opacity .2s}
+.net .ew.sus path{stroke-opacity:.5}
+.net .ew path.hit{stroke:transparent;stroke-width:14;stroke-dasharray:none;pointer-events:stroke}
+.net .ew.hl path{stroke-width:2.6}
+.net.focus .ew:not(.hl){opacity:.14}
+.net.focus .node:not(.nb){opacity:.45}
+.net text.elab{display:none;font:600 12px Manrope,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.net text.elab.show{display:block}
+
+/* Route mode */
+.net.routing .ew:not(.route){opacity:.07}
+.net.routing .node:not(.nb){opacity:.3}
+.net.routing .node text.k{display:none}
+.net.routing .ew.route path{stroke:var(--chip);stroke-width:2.6;stroke-opacity:.55}
+.net.routing .ew.route.done path,.net.routing .ew.route.cur path{stroke-opacity:1}
+.net.routing .ew.cur path{stroke-width:4}
+.net .rbadge circle{fill:var(--chip);stroke:var(--panel);stroke-width:2}
+.net .rbadge text{font:700 11px Manrope,system-ui,sans-serif;fill:#fff;stroke:none}
+.net .rbadge.cur circle{fill:var(--y);stroke:var(--yink)}
+.net .rbadge.cur text{fill:var(--yink)}
+.net .tok{fill:var(--y);stroke:var(--yink);stroke-width:2}
+.steps-list{margin:0 0 14px;padding-left:22px;font-size:14px;color:var(--mute)}
+.steps-list li{margin-bottom:2px}
+.steps-list li.cur{color:var(--ink);font-weight:700}
+.steps-list li.done{color:var(--ink)}

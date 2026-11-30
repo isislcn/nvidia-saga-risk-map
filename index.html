@@ -8,6 +8,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/styles.css">
+<link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/img/icon-180.png">
+<meta name="description" content="An interactive research dashboard on AI supply-chain risk, using the November 2026 Nvidia leadership crisis as a case study.">
+<meta name="theme-color" content="#0b2620">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Nvidia saga: follow the chips">
+<meta property="og:description" content="An interactive research dashboard on AI supply-chain risk, using the November 2026 Nvidia leadership crisis as a case study.">
+<meta property="og:image" content="https://isislcn.github.io/nvidia-saga-risk-map/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body>
@@ -29,6 +40,8 @@
 <a href="#method" role="tab">How to dissect a scandal</a>
 <a href="#evidence" role="tab">Evidence and glossary</a>
 </nav>
+
+<div class="evkey pad" aria-label="Evidence key"><b>Evidence key</b><span class="tag t-c">confirmed</span>records or official statements <span class="tag t-r">reported</span>named outlets citing sources <span class="tag t-a">alleged</span>unproven or denied <span class="tag t-s">scheduled</span>future events</div>
 
 <main class="pad">
 <div class="wrap">
@@ -98,7 +111,7 @@
 <!-- FOLLOW THE CHIPS (map 1) -->
 <section class="panel" id="p-chips" role="tabpanel" aria-label="Follow the chips">
 <h2>Follow the chips: who sold to whom, who owns what</h2>
-<p class="lead">Read the map from left to right: the chipmaker, then the server makers, then Megaspeed's companies, then customers and suspected destinations. Owners sit along the top; people along the bottom. Click any circle to see what it is and why it matters.</p>
+<p class="lead">Read the map from left to right: the chipmaker, then the server makers, then Megaspeed's companies, then customers and suspected destinations. Owners sit along the top; people along the bottom. Point at or click any box to see its links, what it is and why it matters.</p>
 <div class="whos" id="whos1"></div>
 <div class="ctl" role="group" aria-label="Map filters" id="ctl1"></div>
 <p class="small" style="margin:10px 0 0;max-width:80ch"><strong>Note on the route:</strong> <span id="route-note1"></span></p>
@@ -195,8 +208,10 @@
 </main>
 
 <footer class="foot pad">
-<div class="wrap">
-<p id="disclaimer"></p>
+<div class="wrap fcols">
+<div><p class="fname" id="foot-name"></p><p id="foot-about"></p><p id="foot-updated"></p></div>
+<div><h4>Method</h4><p id="foot-method"></p><p><a href="#evidence">Evidence and sources →</a></p></div>
+<div class="fprint"><h4>Disclaimer</h4><p id="disclaimer"></p></div>
 </div>
 </footer>
 
