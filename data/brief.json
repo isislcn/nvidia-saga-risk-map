@@ -1,0 +1,52 @@
+{
+  "bottomLine": "A personal scandal at Nvidia exposed three structural risks at once: AI chips leaking past US export controls through thinly staffed companies in Southeast Asia; a company with no named successor to its founder; and a US government that is Nvidia's regulator, its revenue partner on China sales and now a voice in who runs it.",
+  "whatHappened": [
+    { "date": "8 Nov", "text": "CEO Jensen Huang admitted an affair with Alice Huang, a figure at Singapore cloud firm Megaspeed, which imported at least $4.6bn of Nvidia hardware." },
+    { "date": "12 Nov", "text": "Huang resigned." },
+    { "date": "23 Nov", "text": "the board reinstated him after \"input\" from senior US officials; President Trump said \"I convinced them\". Megaspeed was blacklisted the same day." },
+    { "date": "Ongoing", "text": "a Justice Department criminal case, a reported Securities and Exchange Commission accounting review, and a California subpoena." }
+  ],
+  "whyMatters": [
+    { "title": "Export controls leak.", "text": "Smuggling and remote rental may supply about 45% of China's AI computing power (Institute for Progress estimate)." },
+    { "title": "One point of failure.", "text": "Most advanced AI runs on Nvidia; Nvidia relies on one Taiwanese manufacturer and one founder." },
+    { "title": "Governance is now political.", "text": "Government involvement in the reinstatement raises doubts about board independence and open investigations." }
+  ],
+  "topRisks": [
+    { "risk": "Export-control leakage", "rating": "High", "line": "Chips reach restricted users through rental and resale." },
+    { "risk": "Political intervention", "rating": "High", "line": "Government pressure shapes who runs the company." },
+    { "risk": "Key-person dependence", "rating": "High", "line": "About $1 trillion of value moved with one man's job." },
+    { "risk": "Supply-chain concentration", "rating": "High", "line": "Leading-edge AI chips depend on one manufacturer in Taiwan." },
+    { "risk": "Shell-company buyers", "rating": "High", "line": "Paper companies pass compliance checks." }
+  ],
+  "whatToWatch": [
+    { "date": "1 and 3 Dec", "event": "Huang's closed-door House interviews" },
+    { "date": "2 Dec", "event": "Nvidia's general counsel before the same committees" },
+    { "date": "About 4 Dec", "event": "Nvidia's quarterly report (Form 10-Q)" },
+    { "date": "Jan 2027", "event": "Democrats control Congress; investigations promised" },
+    { "date": "Mar 2027", "event": "Supermicro co-founder's smuggling trial" }
+  ],
+  "unknowns": [
+    "Whether chips were physically smuggled via Megaspeed, and how many.",
+    "What Nvidia knew, and when.",
+    "Which officials gave the board its \"input\".",
+    "Whether the board's investigation will be published."
+  ],
+  "discussion": {
+    "Policy and security": [
+      "Should a chip seller be responsible for where its chips end up after resale or rental?",
+      "Renting computing power to Chinese firms from abroad is often legal. Should it be, and what would closing the gap cost?",
+      "Which chokepoint in the AI supply chain worries you most, and why?",
+      "What responsibility do chip and cloud firms have for human-rights misuse of rented computing?"
+    ],
+    "Governance": [
+      "Was the board right to reinstate Huang before its own investigation finished?",
+      "Should a head of government influence who runs a strategically vital private company? Would your answer change with another country or party?",
+      "Is dependence on one founder a governance failure, or the price of founder-led innovation?",
+      "Compare with OpenAI in 2023: how did outside pressure on the board differ?"
+    ],
+    "Research method": [
+      "How should researchers weigh anonymous intelligence claims against official denials?",
+      "What warning signs were visible before November 2026, and who should have acted?"
+    ]
+  }
+}

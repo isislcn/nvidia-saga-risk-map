@@ -1,0 +1,37 @@
+[
+  {
+    "when": "1 and 3 Dec 2026",
+    "event": "Huang's closed-door interviews with three House committees",
+    "question": "How much did Nvidia know about Megaspeed, and when?"
+  },
+  {
+    "when": "2 Dec 2026",
+    "event": "General counsel Tim Teter before the same committees",
+    "question": "Why did Nvidia's lawyer contact the investigators?"
+  },
+  {
+    "when": "About 4 Dec 2026",
+    "event": "Nvidia's quarterly report (Form 10-Q)",
+    "question": "Do disclosures now describe China and diversion risk differently?"
+  },
+  {
+    "when": "January 2027",
+    "event": "Democrats take both chambers; Senate Banking Committee gains subpoena power under Warren",
+    "question": "Will Congress close the remote-rental loophole and investigate the White House's role?"
+  },
+  {
+    "when": "March 2027",
+    "event": "Trial of Supermicro co-founder Wally Liaw",
+    "question": "How do diversion schemes beat compliance checks?"
+  },
+  {
+    "when": "Open",
+    "event": "The board's independent investigation (Wachtell Lipton)",
+    "question": "Will findings be published, and will governance change?"
+  },
+  {
+    "when": "Open",
+    "event": "Justice Department criminal case on Megaspeed",
+    "question": "Will anyone be charged, and will chip counts be made public?"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "term": "Export controls",
+    "definition": "Government rules that stop certain goods, such as top AI chips, being sold to certain countries."
+  },
+  {
+    "term": "Entity List",
+    "definition": "A US blacklist kept by the Commerce Department's Bureau of Industry and Security. Selling US technology to a listed company needs a licence, usually refused."
+  },
+  {
+    "term": "Remote rental (the loophole)",
+    "definition": "Renting computing power over the internet from a data centre abroad. Often legal even when buying the chips would not be."
+  },
+  {
+    "term": "Shell company",
+    "definition": "A company that exists mostly on paper, sometimes used to hide who is in charge or where goods go."
+  },
+  {
+    "term": "Beneficial owner",
+    "definition": "The real person who ultimately owns or controls a company, behind any layers of holding firms."
+  },
+  {
+    "term": "Nominee director",
+    "definition": "Someone named as a director on paper while others make the decisions."
+  },
+  {
+    "term": "Cloud Partner",
+    "definition": "Nvidia's badge for approved cloud firms; it brings priority access to scarce chips."
+  },
+  {
+    "term": "Server maker",
+    "definition": "A company that builds chips into complete computers (servers) for data centres, such as Aivres, Giga Computing or Supermicro."
+  },
+  {
+    "term": "GPU",
+    "definition": "Graphics processing unit: the kind of chip Nvidia makes, now mainly used for AI."
+  },
+  {
+    "term": "H100, H200, Blackwell",
+    "definition": "Names of Nvidia AI chip models and families, from older to newer."
+  },
+  {
+    "term": "Key-person risk",
+    "definition": "The danger that losing one person badly hurts a company."
+  },
+  {
+    "term": "Independent board",
+    "definition": "Directors meant to supervise the CEO on shareholders' behalf, free of the CEO's and outsiders' influence."
+  },
+  {
+    "term": "Diversion",
+    "definition": "When goods sold legally to one buyer are passed on to a banned buyer."
+  },
+  {
+    "term": "Dual-use",
+    "definition": "Technology with both everyday and military uses, like AI chips."
+  },
+  {
+    "term": "Counterintelligence",
+    "definition": "Efforts to detect and stop foreign spying, including on company leaders."
+  },
+  {
+    "term": "Defensive briefing",
+    "definition": "When the Federal Bureau of Investigation (FBI) warns a person they may be targeted by a foreign spy service."
+  },
+  {
+    "term": "Form 10-Q",
+    "definition": "A company's required quarterly financial report to the Securities and Exchange Commission."
+  },
+  {
+    "term": "Class action",
+    "definition": "A lawsuit brought by a group, here shareholders, who say they were harmed in the same way."
+  },
+  {
+    "term": "Chip packaging and high-bandwidth memory",
+    "definition": "The two bottlenecks in making AI chips: joining chip parts together, and fast stacked memory."
+  }
+]

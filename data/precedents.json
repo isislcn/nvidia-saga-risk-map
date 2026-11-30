@@ -1,0 +1,44 @@
+[
+  {
+    "case": "Apple, October 2006",
+    "sortDate": "2006-10",
+    "what": "The board kept Steve Jobs through an inquiry into backdated stock options",
+    "pressure": "The founder was seen as irreplaceable",
+    "lesson": "Shares rose 4.9% that day"
+  },
+  {
+    "case": "Wynn Resorts, February 2018",
+    "sortDate": "2018-02",
+    "what": "Founder Steve Wynn resigned amid misconduct allegations",
+    "pressure": "Regulators and the press",
+    "lesson": "Founders can be removed, at a market cost"
+  },
+  {
+    "case": "Intel, June 2018",
+    "sortDate": "2018-06",
+    "what": "CEO Brian Krzanich left over a past relationship with an employee",
+    "pressure": "Company conduct policy",
+    "lesson": "Shares fell the next day and were lower six months on"
+  },
+  {
+    "case": "McDonald's, November 2019",
+    "sortDate": "2019-11",
+    "what": "CEO Steve Easterbrook dismissed over a relationship with an employee",
+    "pressure": "Company conduct policy",
+    "lesson": "Boards can act on conduct alone"
+  },
+  {
+    "case": "OpenAI, November 2023",
+    "sortDate": "2023-11",
+    "what": "The board of the non-profit that controls OpenAI fired CEO Sam Altman, saying he had not been 'consistently candid' with it. The firing reflected tension between the board's safety-first mission and the push to commercialise fast. He was back within five days, and most of the board left.",
+    "pressure": "More than 700 of about 770 staff threatened to quit; Microsoft, the biggest investor, offered to hire them",
+    "lesson": "When staff and the key partner back the founder, boards fold"
+  },
+  {
+    "case": "Nvidia, November 2026",
+    "sortDate": "2026-11",
+    "what": "Board accepted his resignation, ruled out a return, then reinstated him within 11 days",
+    "pressure": "The US President, who says he 'convinced' the board",
+    "lesson": "Government pressure is now a factor in corporate governance"
+  }
+]

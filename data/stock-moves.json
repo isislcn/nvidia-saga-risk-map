@@ -1,0 +1,76 @@
+{
+  "howToRead": "each row is one trading day. The bar shows how far Nvidia's share price fell (red, left) or rose (green, right). The percentage is the price change; the last column shows roughly how much the whole company's stock-market value rose (+) or fell (−) that day, in US dollars. The grey row is a day before the scandal, for comparison.",
+  "rows": [
+    {
+      "date": "5 Nov",
+      "trigger": "Before the scandal: worries about AI spending",
+      "pct": -9,
+      "value": "−$445bn",
+      "basis": "est.",
+      "ctx": true
+    },
+    {
+      "date": "9 Nov",
+      "trigger": "Affair admitted, board probe; chip stocks overall +7%",
+      "pct": -4.3,
+      "value": "−$250bn",
+      "basis": "reported",
+      "ctx": false
+    },
+    {
+      "date": "10 Nov",
+      "trigger": "Probe widens",
+      "pct": -5.5,
+      "value": "−$235bn",
+      "basis": "est.",
+      "ctx": false
+    },
+    {
+      "date": "12 Nov",
+      "trigger": "Huang resigns (reported as 'over 13%')",
+      "pct": -13,
+      "value": "−$545bn",
+      "basis": "est.",
+      "ctx": false
+    },
+    {
+      "date": "20 Nov",
+      "trigger": "Report of a Securities and Exchange Commission accounting probe",
+      "pct": -14,
+      "value": "−$490bn",
+      "basis": "reported",
+      "ctx": false
+    },
+    {
+      "date": "23 Nov",
+      "trigger": "Board reinstates Huang",
+      "pct": 31,
+      "value": "+$940bn",
+      "basis": "est.",
+      "ctx": false
+    },
+    {
+      "date": "24 Nov",
+      "trigger": "'No succession plan needed'",
+      "pct": -6,
+      "value": "−$240bn",
+      "basis": "est.",
+      "ctx": false
+    }
+  ],
+  "takeaways": [
+    {
+      "lead": "Investors priced one man at roughly a trillion dollars.",
+      "text": "The company's value fell by about $1.5 trillion over the two crisis weeks (from roughly $4.5 trillion to $3 trillion), then jumped by about $940 billion the day he returned. Nothing about Nvidia's factories or orders changed in between. That is key-person risk, measured."
+    },
+    {
+      "lead": "It was about Nvidia, not the chip industry.",
+      "text": "On 9 November chip stocks overall rose about 7% while Nvidia fell 4.3%, the first time since 1999 it fell that much on such a strong day for the sector. Record quarterly sales on 17 November did not lift the stock either."
+    },
+    {
+      "lead": "Politics moved the price more than business news.",
+      "text": "The biggest gain of the period followed a board reversal made after \"input\" from the US government, not a new product or contract. For researchers, that shows how political risk is now priced into AI companies."
+    }
+  ],
+  "note": "Company-value figures marked \"est.\" are this project's estimates from the reported price moves and a market value of about $3.03 trillion on 20 November; the others are as reported."
+}

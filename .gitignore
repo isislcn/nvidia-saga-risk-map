@@ -1,0 +1,6 @@
+# macOS folder metadata
+.DS_Store
+
+# Local editor and agent settings
+.vscode/
+.claude/settings.local.json

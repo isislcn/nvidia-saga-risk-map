@@ -1,0 +1,534 @@
+{
+  "start": "litong",
+  "route": null,
+  "routeNote": "",
+  "legend": [
+    {
+      "title": "People",
+      "text": "Alice Huang, her sister Huang Yu, and her partner Kang Wei."
+    },
+    {
+      "title": "Holding firms",
+      "text": "Investment companies that own the operating businesses."
+    },
+    {
+      "title": "Operating companies",
+      "text": "Data-centre and computing-rental businesses."
+    },
+    {
+      "title": "Compute and links out",
+      "text": "The Shanghai supercomputing centre, Hong Kong trader, and the link back to Megaspeed."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "alice",
+      "label": "Alice Huang (Huang Le)",
+      "short": "Alice Huang",
+      "display": "Alice Huang",
+      "kind": "Megaspeed figure",
+      "x": 0.1,
+      "y": 0.05,
+      "nx": 0.05,
+      "ny": 0,
+      "group": "ppl",
+      "status": "a",
+      "role": "Chinese businesswoman at the centre of the Nvidia affair.",
+      "facts": [
+        "Held 99% of Shanghai Yunxi Investment until 2017, then passed the stake to her sister (The New York Times, via Wikipedia).",
+        "Previously a director of a company that Century Huatong now owns 70% of (Reuters)."
+      ],
+      "why": "Ownership that moves between relatives can keep control in a family while names on the register change."
+    },
+    {
+      "id": "huangyu",
+      "label": "Huang Yu",
+      "short": "Huang Yu",
+      "display": "Huang Yu",
+      "kind": "her sister",
+      "x": 0.38,
+      "y": 0.05,
+      "nx": 0.5,
+      "ny": 0,
+      "group": "ppl",
+      "status": "r",
+      "role": "Alice Huang's sister (identified by The New York Times and The Information).",
+      "facts": [
+        "Took over Shanghai Yunxi Investment after 2017. A December 2024 Hong Kong stock-exchange filing by 7Road Holdings says Wuxi Feiye Investment is ultimately controlled by her.",
+        "Reportedly held majority stakes in Wuhu Century Longteng and Shanghai Longteng through investment vehicles until early 2026 (Reuters, Bloomberg). Not charged."
+      ],
+      "why": "Relatives often act as the visible owners in networks whose real decision-maker is someone else; only evidence can tell."
+    },
+    {
+      "id": "kangw",
+      "label": "Kang Wei",
+      "short": "Kang Wei",
+      "display": "Kang Wei",
+      "kind": "her partner",
+      "x": 0.66,
+      "y": 0.05,
+      "nx": 0.95,
+      "ny": 0,
+      "group": "ppl",
+      "status": "a",
+      "role": "Alice Huang's business partner, whom she introduced as her husband.",
+      "facts": [
+        "Named executive director of Century Longteng in a 2022 Shanghai government announcement (Reuters); reported president of the Yangtze River Delta supercomputing project.",
+        "Executive director at an investment firm in the historical ownership of New Century Lettall (The New York Times)."
+      ],
+      "why": "He links the family's holding companies to the operating data centres."
+    },
+    {
+      "id": "yunxi",
+      "label": "Shanghai Yunxi Investment",
+      "short": "Yunxi",
+      "display": "Shanghai Yunxi",
+      "kind": "family holding firm",
+      "x": 0.1,
+      "y": 0.3,
+      "nx": 0.05,
+      "ny": 0.14,
+      "group": "own",
+      "status": "c",
+      "role": "Family investment company (上海韵禧投资管理咨询).",
+      "facts": [
+        "Alice Huang held 99% until 2017, then Huang Yu (reported).",
+        "Sayari shows it as the 100% owner of Shanghai Longteng Zhisuan Cloud, and flags its address as shared by more than 1,000 companies."
+      ],
+      "why": "A mass-registration address is a common feature of holding shells.",
+      "sayari": "kJYBZY8uLEttQCKUYU93pA"
+    },
+    {
+      "id": "feiye",
+      "label": "Wuxi Feiye Investment",
+      "short": "Wuxi Feiye",
+      "display": "Wuxi Feiye",
+      "kind": "sister's holding firm",
+      "x": 0.36,
+      "y": 0.3,
+      "nx": 0.5,
+      "ny": 0.14,
+      "group": "own",
+      "status": "c",
+      "role": "Investment company (无锡飞叶投资) controlled by Huang Yu, per a 7Road Holdings filing.",
+      "facts": [
+        "Sayari lists it as a shareholder of Shanghai Century Longteng.",
+        "Owned 27% of Century Longteng when Century Longteng set up Century Litong in June 2023 (Lettall filing, reported)."
+      ],
+      "why": "It ties the sister directly to the company that founded Nvidia Cloud Partner Century Litong.",
+      "sayari": "7R8Abr3ZsD6nZMWkMQiezA"
+    },
+    {
+      "id": "songj",
+      "label": "Shanghai Songjiang Venture Investment",
+      "short": "State fund",
+      "display": "Songjiang state fund",
+      "kind": "state-backed fund",
+      "x": 0.56,
+      "y": 0.3,
+      "nx": 0.95,
+      "ny": 0.14,
+      "group": "own",
+      "status": "c",
+      "role": "Venture fund of Shanghai's Songjiang district (上海松江创业投资).",
+      "facts": [
+        "Former 10% shareholder of Century Longteng, per Sayari.",
+        "Sayari flags it as owned by a Chinese state-owned company."
+      ],
+      "why": "Local-government money in the chain shows how AI computing is treated as a state development priority in China.",
+      "sayari": "vFM4QRunJO4-piCCz1huwA"
+    },
+    {
+      "id": "huatong",
+      "label": "Century Huatong (Zhejiang)",
+      "short": "Century Huatong",
+      "display": "Century Huatong",
+      "kind": "listed gaming group",
+      "x": 0.8,
+      "y": 0.3,
+      "nx": 0.95,
+      "ny": 0.28,
+      "group": "own",
+      "status": "c",
+      "role": "Holding arm of Century Huatong, a listed Chinese gaming company in which Tencent holds about 10% (浙江世纪华通企业管理).",
+      "facts": [
+        "Sayari shows it as Century Longteng's 100% owner today.",
+        "Developed the $6.3bn Yangtze River Delta AI supercomputing centre in Shanghai; owns 70% of a company where Alice Huang was a director; holds a stake in 7Road Holdings (Reuters)."
+      ],
+      "why": "A large listed company now sits on top of the network, which raises the stakes for disclosure and for its investors.",
+      "sayari": "Fyki1_-eTTA0sxcXfn_-gQ"
+    },
+    {
+      "id": "road7",
+      "label": "7Road Holdings",
+      "short": "7Road",
+      "display": "7Road Holdings",
+      "kind": "Megaspeed's old parent",
+      "x": 0.95,
+      "y": 0.08,
+      "nx": 0.95,
+      "ny": 0.42,
+      "group": "own",
+      "status": "r",
+      "role": "Hong Kong-listed gaming company whose Singapore subsidiary became Megaspeed in 2023.",
+      "facts": [
+        "Century Huatong holds a stake in it (Reuters).",
+        "Its December 2024 filing names Huang Yu as ultimate controller of Wuxi Feiye."
+      ],
+      "why": "It is the hinge between the China network and Megaspeed."
+    },
+    {
+      "id": "lzc",
+      "label": "Shanghai Longteng Zhisuan Cloud",
+      "short": "Longteng Cloud",
+      "display": "Longteng Zhisuan Cloud",
+      "kind": "new cloud firm (Dec 2025)",
+      "x": 0.1,
+      "y": 0.55,
+      "nx": 0.05,
+      "ny": 0.28,
+      "group": "co",
+      "status": "c",
+      "role": "Computing-cloud company (上海珑腾智算云) registered on 31 December 2025.",
+      "facts": [
+        "Sayari shows it 100% owned by Shanghai Yunxi Investment, the family holding firm.",
+        "Registered weeks before the sister reportedly gave up majority control of other network companies in early 2026."
+      ],
+      "why": "New companies appearing as old ones change hands is a pattern to watch in any restructuring under scrutiny.",
+      "sayari": "ll1lGAjozvKMWWVOFI1OoA"
+    },
+    {
+      "id": "wuhu",
+      "label": "Wuhu Century Longteng",
+      "short": "Wuhu Longteng",
+      "display": "Wuhu Longteng",
+      "kind": "inland data centre",
+      "x": 0.3,
+      "y": 0.68,
+      "nx": 0.05,
+      "ny": 0.42,
+      "group": "co",
+      "status": "r",
+      "role": "Data-centre company in Wuhu, Anhui province, about 300 km inland from Shanghai.",
+      "facts": [
+        "Majority-owned by Huang Yu through investment vehicles until early 2026 (Reuters).",
+        "In April 2026 pledged 252 AI computing modules to Ping An Bank as collateral for a $70m loan; the documents did not say where the servers are."
+      ],
+      "why": "Loan collateral records reveal hardware that customs records cannot see."
+    },
+    {
+      "id": "lt",
+      "label": "Shanghai Century Longteng",
+      "short": "Century Longteng",
+      "display": "Century Longteng",
+      "kind": "data-centre operator",
+      "x": 0.5,
+      "y": 0.52,
+      "nx": 0.5,
+      "ny": 0.36,
+      "group": "co",
+      "status": "c",
+      "role": "Shanghai data-centre operator (上海世纪珑腾数据科技), registered July 2021.",
+      "facts": [
+        "Founded Century Litong in June 2023 and exited in June 2024. Kang Wei was named its executive director in 2022.",
+        "Sayari shows it owns 34% of a Shanghai cybersecurity firm and 8.7% of Shanghai Shuoyao Technology."
+      ],
+      "why": "It is the operating core of the network, linking family holding firms to computing rental.",
+      "sayari": "CIaZZC3k1x5vuIHpIE-48g"
+    },
+    {
+      "id": "westone",
+      "label": "Westone (Shanghai) Network Security",
+      "short": "Cyber firm",
+      "display": "Cyber firm",
+      "kind": "34% held",
+      "x": 0.7,
+      "y": 0.56,
+      "nx": 0.3,
+      "ny": 0.5,
+      "group": "co",
+      "status": "c",
+      "role": "Shanghai cybersecurity company (卫士通(上海)网络安全技术).",
+      "facts": [
+        "Sayari shows Century Longteng holding 34%.",
+        "Sayari flags it as owned by a firm on the US Defense Department's list of Chinese military companies and by a Chinese state-owned company."
+      ],
+      "why": "A stake in a military-linked cybersecurity firm is exactly the kind of tie export-control officials look for.",
+      "sayari": "8Y-5_wyiUjHrW5vMUj7hQA"
+    },
+    {
+      "id": "shuoyao",
+      "label": "Shanghai Shuoyao Technology",
+      "short": "Shuoyao",
+      "display": "Shuoyao",
+      "kind": "8.7% held",
+      "x": 0.92,
+      "y": 0.56,
+      "nx": 0.95,
+      "ny": 0.56,
+      "group": "co",
+      "status": "r",
+      "role": "Shanghai technology company (上海硕曜科技).",
+      "facts": [
+        "Sayari shows Century Longteng holding 8.7%.",
+        "Bloomberg called a company of this name 'something of Megaspeed's Chinese corporate twin', with job ads for Nvidia H100 and H200 work. The name match is strong but not proven to be the same company."
+      ],
+      "why": "If confirmed, it would link the China network directly to Megaspeed's operations.",
+      "sayari": "6Pr8yRdrOHr7K9y1PlNxGQ"
+    },
+    {
+      "id": "mega",
+      "label": "Megaspeed network (Southeast Asia)",
+      "short": "Megaspeed",
+      "display": "Megaspeed network",
+      "kind": "see Follow the chips",
+      "x": 0.06,
+      "y": 0.8,
+      "nx": 0.05,
+      "ny": 0.62,
+      "group": "co",
+      "status": "c",
+      "role": "Megaspeed and its subsidiaries in Singapore, Malaysia, Indonesia and Thailand.",
+      "facts": [
+        "The Information reported some Nvidia hardware first bought by Speedmatrix later reached Century Litong.",
+        "Megaspeed's old parent, 7Road, is part-owned by Century Huatong."
+      ],
+      "why": "This is where the two maps join."
+    },
+    {
+      "id": "litong",
+      "label": "Shanghai Century Litong",
+      "short": "Century Litong",
+      "display": "Century Litong",
+      "kind": "AI computing rental",
+      "x": 0.5,
+      "y": 0.8,
+      "nx": 0.5,
+      "ny": 0.72,
+      "group": "co",
+      "status": "c",
+      "role": "Shanghai AI computing-rental company (上海世纪利通数据服务), registered 1 June 2023.",
+      "facts": [
+        "Became an Nvidia Cloud Partner in October 2023. Signed five leases in 2024 for up to 512 servers worth about $200m; four list the Yangtze River Delta supercomputing centre as location (Reuters).",
+        "Customers have included a unit of the state-owned China Electronics Technology Group (The New York Times). Sayari shows Jiangsu Lettall as its 100% owner."
+      ],
+      "why": "A Chinese firm with Nvidia's own partner badge, renting computing to a military-linked state group, is the policy dilemma in one company.",
+      "sayari": "pPM6HYCscQuwPr9d6ecmPA"
+    },
+    {
+      "id": "lettall",
+      "label": "Jiangsu Lettall Electronic",
+      "short": "Lettall",
+      "display": "Jiangsu Lettall",
+      "kind": "listed TV-parts maker",
+      "x": 0.7,
+      "y": 0.96,
+      "nx": 0.95,
+      "ny": 0.72,
+      "group": "own",
+      "status": "c",
+      "role": "Shanghai-listed maker of television parts (江苏利通电子).",
+      "facts": [
+        "Agreed to invest ¥450m for 90% of Century Litong in 2023 and owned all of it by 2024 (company filing, reported).",
+        "Guaranteed Century Litong's equipment leases with financial institutions (Reuters)."
+      ],
+      "why": "A listed manufacturer pivoting into AI computing brings outside investors' money into the network.",
+      "sayari": "Dnw8jAeEFnYKyF7gXRK96g"
+    },
+    {
+      "id": "ncl",
+      "label": "New Century Lettall Data Service (Hong Kong)",
+      "short": "New Century Lettall",
+      "display": "New Century Lettall",
+      "kind": "Hong Kong trader",
+      "x": 0.26,
+      "y": 0.9,
+      "nx": 0.14,
+      "ny": 0.82,
+      "group": "co",
+      "status": "r",
+      "role": "Hong Kong company (新世紀利通數據服務), registered 16 September 2025, at an address in Jardine House.",
+      "facts": [
+        "In April 2026 Nvidia applied to sell it more than 40,000 H200 chips (US lawmakers' release, via The New York Times). Its ownership history traces partly to a firm controlled by Huang Yu.",
+        "Sayari customs records show about 197 shipments from it to Indonesian importers."
+      ],
+      "why": "A months-old Hong Kong firm tied to the family was in line for tens of thousands of licensed chips.",
+      "sayari": "R86Kg5xb-NPNrVN3WmJP-w"
+    },
+    {
+      "id": "yrd",
+      "label": "Yangtze River Delta AI supercomputing centre",
+      "short": "Shanghai centre",
+      "display": "Yangtze River Delta centre",
+      "kind": "$6.3bn Shanghai site",
+      "x": 0.82,
+      "y": 0.8,
+      "nx": 0.5,
+      "ny": 0.9,
+      "group": "co",
+      "status": "r",
+      "role": "Large AI supercomputing centre in Shanghai developed by Century Huatong.",
+      "facts": [
+        "Bloomberg found 193 servers pledged as collateral there in January 2025, including Supermicro servers with banned Nvidia H100 and H200 chips and Dell servers with H800 chips.",
+        "Inventories list more than 10,000 Nvidia networking cards at the facility (Reuters)."
+      ],
+      "why": "Banned chips inside China, documented by China's own loan registry: the clearest evidence that controls leaked."
+    }
+  ],
+  "edges": [
+    [
+      "alice",
+      "huangyu",
+      "ppl",
+      0,
+      "sisters"
+    ],
+    [
+      "kangw",
+      "alice",
+      "ppl",
+      0,
+      "partner"
+    ],
+    [
+      "alice",
+      "yunxi",
+      "own",
+      0,
+      "held 99% until 2017"
+    ],
+    [
+      "huangyu",
+      "yunxi",
+      "own",
+      0,
+      "took over after 2017"
+    ],
+    [
+      "huangyu",
+      "feiye",
+      "own",
+      0,
+      "ultimate controller (7Road filing)"
+    ],
+    [
+      "yunxi",
+      "lzc",
+      "own",
+      0,
+      "100%"
+    ],
+    [
+      "feiye",
+      "lt",
+      "own",
+      0,
+      "27% in 2023 (former)"
+    ],
+    [
+      "songj",
+      "lt",
+      "own",
+      0,
+      "former 10%"
+    ],
+    [
+      "huatong",
+      "lt",
+      "own",
+      0,
+      "100% today"
+    ],
+    [
+      "huatong",
+      "road7",
+      "own",
+      0,
+      "stake"
+    ],
+    [
+      "huangyu",
+      "wuhu",
+      "own",
+      0,
+      "majority until early 2026"
+    ],
+    [
+      "lt",
+      "litong",
+      "own",
+      0,
+      "founder; exited June 2024"
+    ],
+    [
+      "lettall",
+      "litong",
+      "own",
+      0,
+      "100% since 2024"
+    ],
+    [
+      "lt",
+      "westone",
+      "own",
+      0,
+      "34%"
+    ],
+    [
+      "lt",
+      "shuoyao",
+      "own",
+      0,
+      "8.7%"
+    ],
+    [
+      "huangyu",
+      "ncl",
+      "own",
+      1,
+      "ownership history traces to her firm"
+    ],
+    [
+      "road7",
+      "mega",
+      "own",
+      0,
+      "former parent of Megaspeed"
+    ],
+    [
+      "kangw",
+      "lt",
+      "ppl",
+      0,
+      "executive director (2022)"
+    ],
+    [
+      "kangw",
+      "yrd",
+      "ppl",
+      1,
+      "reported project president"
+    ],
+    [
+      "mega",
+      "litong",
+      "chips",
+      1,
+      "some hardware reached Litong (reported)"
+    ],
+    [
+      "litong",
+      "yrd",
+      "chips",
+      0,
+      "leased servers located here"
+    ],
+    [
+      "huatong",
+      "yrd",
+      "chips",
+      0,
+      "developer"
+    ]
+  ]
+}

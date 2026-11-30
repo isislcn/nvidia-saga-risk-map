@@ -1,0 +1,451 @@
+[
+  {
+    "date": "2020",
+    "title": "Lawmakers ask Nvidia about chips in a Xinjiang surveillance supercomputer",
+    "detail": "After a New York Times report, the Congressional-Executive Commission on China writes to Nvidia and Intel.",
+    "lenses": [
+      "hr"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Oct 2022",
+    "title": "US bans top AI chips for China",
+    "detail": "Nvidia designs slower versions for China; the gap is closed in October 2023 and a further cut-down chip follows.",
+    "lenses": [
+      "ns"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "Mar 2023",
+    "title": "Offshore firm in Alice Huang's name buys 7Road International",
+    "detail": "The Singapore gaming subsidiary is renamed Megaspeed. She is its director until November.",
+    "lenses": [
+      "sh"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "Jun 2023",
+    "title": "Century Litong set up in Shanghai to rent AI computing",
+    "detail": "Founded by Century Longteng, 27% owned at the time by the sister's firm; it becomes an Nvidia Cloud Partner in October.",
+    "lenses": [
+      "sh",
+      "ns"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Nov 2023",
+    "title": "Megaspeed moves to a weeks-old owner; Cloud Partner badge four days later",
+    "detail": "Swiftdata, owned by Tan Yong Pong, buys Megaspeed (Bloomberg).",
+    "lenses": [
+      "sh",
+      "gv"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Dec 2023",
+    "title": "Huang meets Alice Huang in Singapore and announces a Malaysian data centre",
+    "detail": "Speedmatrix later runs Nvidia chips for Alibaba at that Johor site (The New York Times).",
+    "lenses": [
+      "ns"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "2024",
+    "title": "Megaspeed's balance sheet goes from $33m to $3bn",
+    "detail": "Alibaba's Singapore unit lends to Speedmatrix, taking its whole business as collateral (Financial Times).",
+    "lenses": [
+      "fi",
+      "sh"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Jun 2024",
+    "title": "Photographed together at a Taipei bar during Computex, a trade show",
+    "detail": "Weeks later multimillion-dollar Nvidia shipments to Megaspeed begin.",
+    "lenses": [
+      "ci",
+      "gv"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Sep 2024",
+    "title": "US official finds Nvidia gear still in boxes at a Megaspeed site",
+    "detail": "Unpacked gear can mean equipment is staged for inspection before moving on.",
+    "lenses": [
+      "ns"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Jan 2025",
+    "title": "Banned Nvidia servers pledged as collateral at a Shanghai supercomputing centre",
+    "detail": "Found in China's central-bank loan registry by Bloomberg.",
+    "lenses": [
+      "ns",
+      "sh"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Feb 2025",
+    "title": "Singapore opens false-declaration probe into server buyers",
+    "detail": "Megaspeed and its controllers are among those investigated.",
+    "lenses": [
+      "sh",
+      "ns"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "May 2025",
+    "title": "Huang: 'no evidence of any AI chip diversion'",
+    "detail": "Nvidia calls Anthropic's smuggling claims 'tall tales'.",
+    "lenses": [
+      "et"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "Jun 2025",
+    "title": "Nvidia puts Megaspeed on its 'no sell' list",
+    "detail": "After a Commerce Department request for records.",
+    "lenses": [
+      "ns"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "Aug 2025",
+    "title": "Nvidia and AMD agree to give the US 15% of their China chip sales",
+    "detail": "An almost unprecedented revenue-sharing deal between government and company.",
+    "lenses": [
+      "pol",
+      "ns"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Aug 2025",
+    "title": "Nvidia's top lawyer contacts the agents investigating Megaspeed",
+    "detail": "The case is later transferred to the Justice Department.",
+    "lenses": [
+      "et",
+      "gv"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Oct 2025",
+    "title": "Huang acknowledges an Nvidia gift to Trump's White House ballroom",
+    "detail": "The Washington Post later reports it was $25m.",
+    "lenses": [
+      "pol",
+      "gv"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Dec 2025",
+    "title": "US allows H200 sales to China, with a 25% cut for the government",
+    "detail": "Announced by Trump after heavy lobbying by Nvidia.",
+    "lenses": [
+      "ns",
+      "pol"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "Feb 2026",
+    "title": "Singapore bars Alice Huang from re-entry",
+    "detail": "Insufficient evidence on false declarations, but she gave inaccurate information, police say.",
+    "lenses": [
+      "ns",
+      "ci"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "Mar 2026",
+    "title": "Supermicro co-founder charged over $2.5bn of servers to China",
+    "detail": "Pleads not guilty; trial moved to March 2027.",
+    "lenses": [
+      "ns"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "May–Nov 2026",
+    "title": "Trump approves action on chip diversion three times; Commerce stalls",
+    "detail": "Axios, citing six sources; Commerce Secretary Howard Lutnick warned of a trade war.",
+    "lenses": [
+      "pol",
+      "ns"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "Jun 2026",
+    "title": "Conflict minerals may reach Nvidia supply chains",
+    "detail": "Global Witness investigation into Rwanda and the Democratic Republic of Congo.",
+    "lenses": [
+      "hr"
+    ],
+    "status": "r",
+    "period": 0
+  },
+  {
+    "date": "30 Oct 2026",
+    "title": "China calls the spy claims 'groundless speculation'",
+    "detail": "Foreign ministry response to The New York Times's first report.",
+    "lenses": [
+      "ci"
+    ],
+    "status": "c",
+    "period": 0
+  },
+  {
+    "date": "8 Nov 2026",
+    "title": "Huang admits an affair; board opens independent investigation",
+    "detail": "It says it has no reason to believe secrets were compromised.",
+    "lenses": [
+      "gv"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "9 Nov",
+    "title": "Shareholder class action filed; stock −4.3%",
+    "detail": "China's foreign ministry again rejects the spy allegation.",
+    "lenses": [
+      "fi",
+      "km"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "10 Nov",
+    "title": "Board hires former acting US Attorney Joon Kim and law firm Wachtell Lipton",
+    "detail": "Signals the probe is not a rubber stamp.",
+    "lenses": [
+      "gv"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "11 Nov",
+    "title": "The New York Times reports a second relationship, with a direct report",
+    "detail": "Kimberly Powell, head of healthcare. Not confirmed by Huang, Powell or Nvidia.",
+    "lenses": [
+      "gv"
+    ],
+    "status": "a",
+    "period": 1
+  },
+  {
+    "date": "12 Nov",
+    "title": "Huang resigns as CEO, president and director",
+    "detail": "Chief financial officer Colette Kress becomes interim CEO; Harvey Jones becomes the board's first chair.",
+    "lenses": [
+      "km",
+      "gv"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "16 Nov",
+    "title": "Justice and Commerce departments confirm a criminal investigation of Megaspeed",
+    "detail": "",
+    "lenses": [
+      "ns"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "17 Nov",
+    "title": "Record quarter ($115.8bn revenue); board says no return",
+    "detail": "The Wall Street Journal reports a Securities and Exchange Commission probe the same day.",
+    "lenses": [
+      "fi",
+      "gv"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "18 Nov",
+    "title": "Alibaba linked to a military-linked AI lab",
+    "detail": "Zhejiang Lab; unclear whether Megaspeed chips reached it.",
+    "lenses": [
+      "hr",
+      "ns"
+    ],
+    "status": "r",
+    "period": 1
+  },
+  {
+    "date": "18–19 Nov",
+    "title": "Trump meets Xi Jinping in Shenzhen, then gets more involved",
+    "detail": "Reports describe a push for Huang's return led by Trump and Vice President JD Vance.",
+    "lenses": [
+      "pol"
+    ],
+    "status": "r",
+    "period": 1
+  },
+  {
+    "date": "19 Nov",
+    "title": "California subpoenas Nvidia",
+    "detail": "Nvidia had applied to sell 40,000+ H200s to a Hong Kong firm tied to the family network.",
+    "lenses": [
+      "fi",
+      "ns"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "20 Nov",
+    "title": "Workplace investigation published; Securities and Exchange Commission accounting report; stock −14%",
+    "detail": "Shares close at $125.53.",
+    "lenses": [
+      "et",
+      "fi"
+    ],
+    "status": "r",
+    "period": 1
+  },
+  {
+    "date": "22 Nov",
+    "title": "Report: Alice Huang was in contact with a Chinese intelligence officer, 2025–26",
+    "detail": "Trump publicly urges Huang's reinstatement the same day.",
+    "lenses": [
+      "ci",
+      "pol"
+    ],
+    "status": "r",
+    "period": 1
+  },
+  {
+    "date": "23 Nov",
+    "title": "Board reinstates Huang; Megaspeed blacklisted the same day",
+    "detail": "Unanimous vote after US government input; stock +31%. Trump: 'I convinced them.'",
+    "lenses": [
+      "gv",
+      "km",
+      "ns",
+      "pol"
+    ],
+    "status": "c",
+    "period": 1
+  },
+  {
+    "date": "24 Nov",
+    "title": "Officials tell Congress: no evidence China's intelligence service directed the affair",
+    "detail": "Huang reportedly tells staff Nvidia needs no succession plan; stock −6%.",
+    "lenses": [
+      "km",
+      "ci"
+    ],
+    "status": "r",
+    "period": 1
+  },
+  {
+    "date": "25 Nov",
+    "title": "Reuters: Huang-linked firms raised loans against $270m of AI servers in China",
+    "detail": "From China's central-bank credit registry.",
+    "lenses": [
+      "ns",
+      "sh"
+    ],
+    "status": "r",
+    "period": 1
+  },
+  {
+    "date": "1 and 3 Dec 2026",
+    "title": "Huang's closed-door interviews with House committees",
+    "detail": "Scheduled. How much did Nvidia know about Megaspeed, and when?",
+    "lenses": [
+      "gv",
+      "ci",
+      "ns"
+    ],
+    "status": "s",
+    "period": 2
+  },
+  {
+    "date": "2 Dec",
+    "title": "Nvidia general counsel Tim Teter before the same committees",
+    "detail": "Scheduled. Why did Nvidia's lawyer contact the investigators?",
+    "lenses": [
+      "et",
+      "gv"
+    ],
+    "status": "s",
+    "period": 2
+  },
+  {
+    "date": "About 4 Dec",
+    "title": "Nvidia's quarterly report (Form 10-Q) due",
+    "detail": "Estimated date. Will disclosures describe China and diversion risk differently?",
+    "lenses": [
+      "fi"
+    ],
+    "status": "s",
+    "period": 2
+  },
+  {
+    "date": "Jan 2027",
+    "title": "Democrats take control of both chambers of Congress",
+    "detail": "Senator Elizabeth Warren is set to chair the Senate Banking Committee, with subpoena power; Senator Chuck Schumer promises investigations.",
+    "lenses": [
+      "pol",
+      "ns",
+      "gv"
+    ],
+    "status": "s",
+    "period": 2
+  },
+  {
+    "date": "Mar 2027",
+    "title": "Trial of Supermicro co-founder Wally Liaw",
+    "detail": "How do diversion schemes beat compliance checks?",
+    "lenses": [
+      "ns"
+    ],
+    "status": "s",
+    "period": 2
+  }
+]

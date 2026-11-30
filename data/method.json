@@ -1,0 +1,16 @@
+{
+  "steps": [
+    { "title": "1. Sort claims into three piles", "text": "Confirmed (filings, official statements, court papers), reported (named outlets citing sources), and alleged or denied. Never let a pile-two claim do pile-one work." },
+    { "title": "2. Follow the ownership, not the logo", "text": "Pull registry records. Who owns the owner? When did control change? A company sold to a weeks-old firm days before a big deal is a question, not a conclusion." },
+    { "title": "3. Follow the goods", "text": "Customs records show who shipped what to whom. Compare what a firm buys with what it could plausibly use: 2,000+ incoming shipments to a two-year-old Malaysian firm is a scale question." },
+    { "title": "4. Map who depends on whom", "text": "Sole suppliers, sole customers, one decision-maker. Dependencies decide who has power in a crisis, and why a board might reverse itself." },
+    { "title": "5. Check incentives and reversals", "text": "Who gains if the story ends one way? A sudden U-turn is a clue to who holds leverage." },
+    { "title": "6. Write the foresight question", "text": "Turn each finding into a question about the future: \"If renting chips remotely is legal, can export controls work?\" That is what makes a scandal useful research." }
+  ],
+  "quizIntro": "What this does: it shows you one real fact from the case at a time. You pick the risk lens you think it reveals. It then tells you the main lens, the other lenses the fact also touches, and the follow-up question an analyst would ask. It trains steps 1, 2 and 6 above, and shows how often one fact carries several risks at once.",
+  "whyCare": [
+    "AI capability now depends on physical goods: chips, factories, minerals and power. That means AI policy is also trade policy, security policy and human-rights policy. This case is a rare moment when records, reporting and official statements surface at once, so the hidden plumbing of the industry becomes visible.",
+    "It also tests theories that are normally hard to test: whether founder-led boards can discipline a founder, whether export controls survive commercial pressure, and how far governments now steer private companies. The answers shape who builds the most powerful AI, and under what rules."
+  ],
+  "precedentsNote": "Market reactions for Intel, McDonald's, Wynn and Apple are as summarised by Yahoo Finance (9 November 2026). OpenAI details are from public reporting at the time."
+}

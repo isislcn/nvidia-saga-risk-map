@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia Saga Risk Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an investigator's case file, calm and exact, written so a student can retell it at the dinner table
+   IDEA a tabbed case file: overview, the timeline, two evidence maps, risk lenses, players, what's next, method, evidence, one-pager
+   PICTURE two clickable network maps (Southeast Asia and China) with a token that travels the reported route
+   COLOUR white ground, ink #101418, one warm-yellow slab behind the key figure, blue for chips and money, slate for ownership, claret for people
+   TYPE Manrope 800 for titles and figures, Manrope for text
+   LAYOUT slim masthead with last-updated date, sticky tab bar, one tab at a time with next/previous buttons; phone: tabs scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6573,#a3adba);--line:light-dark(#dde2e8,#2a323c);--panel:light-dark(#f5f7f9,#171d24);--y:#ffd84a;--yink:#101418;--chip:light-dark(#2251c9,#7fa2ff);--own:light-dark(#5b6573,#a3adba);--ppl:light-dark(#a3214a,#ff8fb0);--ok:light-dark(#1d7a46,#6fd39a);--warn:light-dark(#9a5b00,#ffc35a);--bad:light-dark(#a3214a,#ff8fb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--chip)}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:21ch}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:10px;max-width:30ch}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:17px;max-width:70ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.mast{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;padding-top:14px;padding-bottom:10px}
+.mast b{font-weight:800;font-size:17px}
+.upd{font-size:14px;font-weight:700;background:var(--y);color:var(--yink);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-top:8px;padding-bottom:8px}
+.tabs a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);transition:background .2s,color .2s}
+.tabs a:hover,.tabs a:focus-visible{border-color:var(--ink)}
+.tabs a[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none;padding-top:clamp(24px,3.5vw,48px);padding-bottom:clamp(28px,4vw,56px)}
+.panel.on{display:block;animation:rise .32s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fg{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fg b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.05;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute);display:block;margin-top:4px}
+.fg.key{background:var(--y);border-color:var(--y);color:var(--yink)}
+.fg.key span{color:#3a3f45}
+.mum{margin-top:24px;border-left:4px solid var(--ink);padding:4px 0 4px 16px;max-width:76ch}
+.mum strong{display:block;margin-bottom:4px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:14px}
+.guide a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.guide a:hover{border-color:var(--ink)}
+.guide b{display:block}
+.guide span{font-size:14px;color:var(--mute)}
+.netbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px}
+@media(max-width:900px){.netbox{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:580px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:620px){.fig{min-height:820px}}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink);font:600 13px Manrope,system-ui,sans-serif}
+svg text.k{fill:var(--mute);font-weight:500}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button{font:600 15px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--chip);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.leg{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-right:12px}
+.leg i{display:inline-block;width:22px;height:0;border-top:3px solid}
+.whos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:12px}
+.whos div{background:var(--panel);border-radius:8px;padding:8px 12px;font-size:14px}
+.whos b{display:block;font-size:15px}
+.detail{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);align-self:start}
+@media(min-width:901px){.detail{position:sticky;top:76px}}
+.detail h3{font-size:22px;margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin:2px 4px 2px 0;border:1px solid var(--line)}
+.t-c{color:var(--ok);border-color:currentColor}.t-r{color:var(--warn);border-color:currentColor}.t-a{color:var(--bad);border-color:currentColor}.t-s{color:var(--chip);border-color:currentColor}
+.flags{margin:10px 0;padding-left:18px}
+.flags li{margin-bottom:6px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px}
+.box.tint{background:var(--panel);border-color:transparent}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:14px}
+.tiles button{border-radius:10px;min-height:64px;text-align:left;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.25}
+.lvl{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.lvl.h{background:var(--y);color:var(--yink)}.lvl.m{border:1px solid var(--line)}
+.tiles .lvl{flex:none}
+.tiles button.hi{background:var(--y);color:var(--yink);border:2px solid #101418}
+.tiles button.hi .lvl{background:transparent;border:1.5px solid #101418;color:#101418}
+.tiles button.hi[aria-pressed=true]{background:var(--y);color:var(--yink);box-shadow:0 0 0 3px var(--bg),0 0 0 6px #101418}
+.tiles button[aria-pressed=true]:not(.hi){background:var(--ink);color:var(--bg)}
+.cap{font-size:14px;font-weight:700;background:var(--panel);border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.mv b.up,.mv strong.up{color:var(--ok)}.mv b.dn,.mv strong.dn{color:var(--bad)}
+.mv .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.mv .val small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.who2 td:first-child{white-space:nowrap}
+.bl{border:2px solid #101418;background:var(--y);color:var(--yink);border-radius:10px;padding:14px 16px;margin:10px 0 18px}
+.bl p{margin:0;font-size:17px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px}
+.brief .sec{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.brief table td,.brief table th{padding:7px 8px}
+.brief .dt{white-space:nowrap;font-weight:700}
+.brief .dqg h4{margin:10px 0 4px;font-size:15px;color:var(--mute)}
+@media(max-width:600px){.upd{white-space:normal}}
+button[aria-pressed=true] .lvl.m{border-color:var(--bg)}
+.lensd{border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:14px}
+.lensd h3{font-size:24px;margin:4px 0 8px}
+.lensd h4{margin:14px 0 4px;font-size:16px}
+.lensd ul{padding-left:18px;margin:4px 0 8px}
+.lensd li{margin-bottom:6px}
+.why{border-left:4px solid var(--y);padding:2px 0 2px 12px;margin:10px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.tl-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);max-width:900px}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl li.hot::before{background:var(--y)}
+.tl li.next::before{background:var(--chip);border-color:var(--chip)}
+.tl .d{font-weight:800;white-space:nowrap}
+.tl .who{font-size:13px;color:var(--mute)}
+.tl li[hidden]{display:none}
+.mv{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.2em 9em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mv.ctx{color:var(--mute)}
+.mv .bar{position:relative;height:18px}
+.mv .bar i{position:absolute;top:0;height:18px;border-radius:3px}
+.mv .bar::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:1px solid var(--mute)}
+.mv b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mv em{font-style:normal;text-align:right;white-space:nowrap;font-size:14px;color:var(--mute)}
+.mvh{font-size:13px;font-weight:700;color:var(--mute);border-bottom:2px solid var(--line)}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:20px;max-width:920px;margin-top:14px}
+.quiz .fact{font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.3;margin:8px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:14px;min-height:3em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:14px}
+.scroll{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.step{border-top:3px solid var(--ink);padding-top:10px}
+.step h3{font-size:17px;margin-bottom:6px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 24px;margin-top:12px}
+.gl dt{font-weight:700;margin-top:10px}.gl dd{margin:2px 0 0}
+.src{columns:2 320px;font-size:14px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.brief{max-width:860px;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px)}
+.brief h2{font-size:28px}
+.brief h3{font-size:17px;margin:18px 0 6px}
+.brief ul,.brief ol{padding-left:20px;margin:4px 0}
+.brief li{margin-bottom:5px}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;padding-bottom:28px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}.mv{grid-template-columns:minmax(0,1fr) 4.6em;row-gap:4px}.mv .bar{grid-column:1/-1;grid-row:2}.mv .val{grid-column:1/-1;text-align:left}.mvh span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="mast pad wrap">
+<b>The Nvidia saga: a supply-chain risk map</b>
+<span class="upd">Last updated 29 November 2026 · developing story</span>
+</div>
+
+<nav class="tabs pad" role="tablist" aria-label="Sections" id="tabs">
+<a href="#brief" role="tab">One-pager</a>
+<a href="#overview" role="tab">Overview</a>
+<a href="#timeline" role="tab">Timeline</a>
+<a href="#chips" role="tab">Follow the chips</a>
+<a href="#china" role="tab">Into China</a>
+<a href="#lens" role="tab">Risk lens</a>
+<a href="#players" role="tab">Who wants what</a>
+<a href="#watch" role="tab">What to watch</a>
+<a href="#method" role="tab">How to dissect a scandal</a>
+<a href="#evidence" role="tab">Evidence and glossary</a>
+</nav>
+
+<main class="pad">
+<div class="wrap">
+
+<!-- BRIEF -->
+<section class="panel" id="p-brief" role="tabpanel" aria-label="One-pager">
+<div class="ctl" style="margin-top:0;margin-bottom:14px"><button type="button" id="copyb">Copy the one-pager as text</button><span class="small mute" id="copym" aria-live="polite"></span></div>
+<article class="brief" id="briefdoc">
+<p class="small mute" style="margin:0">Executive summary · last updated 29 November 2026 · developing story</p>
+<h2>The Nvidia saga in one page</h2>
+<div class="bl"><p><strong>Bottom line.</strong> A personal scandal at Nvidia exposed three structural risks at once: AI chips leaking past US export controls through thinly staffed companies in Southeast Asia; a company with no named successor to its founder; and a US government that is Nvidia's regulator, its revenue partner on China sales and now a voice in who runs it.</p></div>
+
+<div class="bgrid">
+<div><h3>What happened</h3><ul>
+<li><strong>8 Nov:</strong> CEO Jensen Huang admitted an affair with Alice Huang, a figure at Singapore cloud firm Megaspeed, which imported at least $4.6bn of Nvidia hardware.</li>
+<li><strong>12 Nov:</strong> Huang resigned.</li>
+<li><strong>23 Nov:</strong> the board reinstated him after "input" from senior US officials; President Trump said "I convinced them". Megaspeed was blacklisted the same day.</li>
+<li><strong>Ongoing:</strong> a Justice Department criminal case, a reported Securities and Exchange Commission accounting review, and a California subpoena.</li>
+</ul></div>
+<div><h3>Why it matters</h3><ul>
+<li><strong>Export controls leak.</strong> Smuggling and remote rental may supply about 45% of China's AI computing power (Institute for Progress estimate).</li>
+<li><strong>One point of failure.</strong> Most advanced AI runs on Nvidia; Nvidia relies on one Taiwanese manufacturer and one founder.</li>
+<li><strong>Governance is now political.</strong> Government involvement in the reinstatement raises doubts about board independence and open investigations.</li>
+</ul></div>
+</div>
+
+<div class="sec"><h3 style="margin-top:0">Top risks</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>Rating</th><th>In one line</th></tr></thead><tbody>
+<tr><td data-l="Risk"><strong>Export-control leakage</strong></td><td data-l="Rating"><span class="lvl h">High</span></td><td data-l="In one line">Chips reach restricted users through rental and resale.</td></tr>
+<tr><td data-l="Risk"><strong>Political intervention</strong></td><td data-l="Rating"><span class="lvl h">High</span></td><td data-l="In one line">Government pressure shapes who runs the company.</td></tr>
+<tr><td data-l="Risk"><strong>Key-person dependence</strong></td><td data-l="Rating"><span class="lvl h">High</span></td><td data-l="In one line">About $1 trillion of value moved with one man's job.</td></tr>
+<tr><td data-l="Risk"><strong>Supply-chain concentration</strong></td><td data-l="Rating"><span class="lvl h">High</span></td><td data-l="In one line">Leading-edge AI chips depend on one manufacturer in Taiwan.</td></tr>
+<tr><td data-l="Risk"><strong>Shell-company buyers</strong></td><td data-l="Rating"><span class="lvl h">High</span></td><td data-l="In one line">Paper companies pass compliance checks.</td></tr>
+</tbody></table></div></div>
+
+<div class="sec bgrid">
+<div><h3 style="margin-top:0">What to watch</h3>
+<table><tbody>
+<tr><td class="dt">1 and 3 Dec</td><td>Huang's closed-door House interviews</td></tr>
+<tr><td class="dt">2 Dec</td><td>Nvidia's general counsel before the same committees</td></tr>
+<tr><td class="dt">About 4 Dec</td><td>Nvidia's quarterly report (Form 10-Q)</td></tr>
+<tr><td class="dt">Jan 2027</td><td>Democrats control Congress; investigations promised</td></tr>
+<tr><td class="dt">Mar 2027</td><td>Supermicro co-founder's smuggling trial</td></tr>
+</tbody></table></div>
+<div><h3 style="margin-top:0">What we still don't know</h3><ul>
+<li>Whether chips were physically smuggled via Megaspeed, and how many.</li>
+<li>What Nvidia knew, and when.</li>
+<li>Which officials gave the board its "input".</li>
+<li>Whether the board's investigation will be published.</li>
+</ul></div>
+</div>
+
+<div class="sec dqg"><h3 style="margin-top:0">Discussion questions</h3>
+<div class="bgrid">
+<div><h4>Policy and security</h4><ol>
+<li>Should a chip seller be responsible for where its chips end up after resale or rental?</li>
+<li>Renting computing power to Chinese firms from abroad is often legal. Should it be, and what would closing the gap cost?</li>
+<li>Which chokepoint in the AI supply chain worries you most, and why?</li>
+<li>What responsibility do chip and cloud firms have for human-rights misuse of rented computing?</li>
+</ol></div>
+<div><h4>Governance</h4><ol start="5">
+<li>Was the board right to reinstate Huang before its own investigation finished?</li>
+<li>Should a head of government influence who runs a strategically vital private company? Would your answer change with another country or party?</li>
+<li>Is dependence on one founder a governance failure, or the price of founder-led innovation?</li>
+<li>Compare with OpenAI in 2023: how did outside pressure on the board differ?</li>
+</ol></div>
+<div><h4>Research method</h4><ol start="9">
+<li>How should researchers weigh anonymous intelligence claims against official denials?</li>
+<li>What warning signs were visible before November 2026, and who should have acted?</li>
+</ol></div>
+</div></div>
+</article>
+</section>
+
+<!-- OVERVIEW -->
+<section class="panel" id="p-overview" role="tabpanel" aria-label="Overview">
+<div class="top">
+<div>
+<h1>A CEO's affair exposed how the AI chip supply chain can leak</h1>
+<p class="lead" style="margin-top:14px">Jensen Huang, co-founder and chief executive officer (CEO) of Nvidia, the world's leading maker of artificial intelligence (AI) chips, resigned on 12 November 2026 and was back 11 days later. The personal scandal is the doorway. Behind it sits a web of thinly staffed companies that bought billions of dollars of Nvidia hardware, a board that reversed itself after hearing from the White House, and an AI industry that leans on one company and one man.</p>
+<p class="small mute">Built from news reporting (searched with Tavily) and company registry and customs records (from Sayari, a corporate-records database). Many claims are still allegations; each one is labelled.</p>
+</div>
+<div class="figs" aria-label="Key figures">
+<div class="fg key"><b>11 days</b><span>Huang out as CEO (12–23 November 2026)</span></div>
+<div class="fg"><b>≈ $1 trillion</b><span>swing in Nvidia's market value between his exit and return</span></div>
+<div class="fg"><b>$4.6bn+</b><span>Nvidia hardware imported by Megaspeed, a Singapore cloud firm, 2023 to November 2025</span></div>
+<div class="fg"><b>~50,000</b><span>chips Nvidia could not locate in its first Megaspeed audit (it later said it found them)</span></div>
+<div class="fg"><b>7 firms</b><span>Megaspeed and linked firms added to the United States (US) export blacklist on 23 November</span></div>
+<div class="fg"><b>9+</b><span>investigations under way, from the US Justice Department to Singapore, Malaysia, Indonesia and Taiwan</span></div>
+</div>
+</div>
+
+<div class="mum">
+<strong>The story in brief</strong>
+America bans its best AI chips from going to China because they can help China's military. Nvidia makes those chips. A little-known company in Singapore, Megaspeed, bought billions of dollars' worth and rented them out to Chinese firms from data centres next door, and investigators think some may have been smuggled into China itself. A senior figure in that company, Alice Huang, had an affair with Nvidia's boss, and US officials believe she was in contact with Chinese intelligence (she has not been charged, and China denies it). That turned a private mistake into a national-security question, and it showed how much the AI world depends on one chipmaker and one man. Then the US President pressed the board to bring him back, which raised a new question: who really runs a company the government sees as vital?
+</div>
+
+<h2 style="margin-top:36px">How to use this site</h2>
+<p class="mute">Start with the one-pager for the summary, read the tabs in order for the full story, or jump to what you need.</p>
+<div class="guide" id="guide"></div>
+</section>
+
+<!-- TIMELINE -->
+<section class="panel" id="p-timeline" role="tabpanel" aria-label="Timeline">
+<h2>How it unfolded: a quiet build-up, three weeks of chaos, and what comes next</h2>
+<p class="lead">The scandal broke in November 2026, but the risks were years in the making. Filter by risk lens, or jump to the crisis weeks or the events still to come.</p>
+<div class="tl-ctl" role="group" aria-label="Timeline period" id="tlw"></div>
+<div class="tl-ctl" role="group" aria-label="Timeline lens" id="tll"></div>
+<ol class="tl" id="tl"></ol>
+
+<div class="box tint" style="margin-top:30px">
+<h2 style="font-size:28px">What the stock market did, and what it tells us</h2>
+<p><strong>How to read this:</strong> each row is one trading day. The bar shows how far Nvidia's share price fell (red, left) or rose (green, right). The percentage is the price change; the last column shows roughly how much the whole company's stock-market value rose (+) or fell (−) that day, in US dollars. The grey row is a day before the scandal, for comparison.</p>
+<div class="mv mvh" aria-hidden="true"><span>Day and trigger</span><span>Share-price move</span><b>Price</b><span class="val">Company value change</span></div>
+<div id="moves"></div>
+<p class="small mute" style="margin-top:8px">Company-value figures marked "est." are this project's estimates from the reported price moves and a market value of about $3.03 trillion on 20 November; the others are as reported.</p>
+<h3 style="margin-top:18px">Three things it tells us</h3>
+<ol class="flags">
+<li><strong>Investors priced one man at roughly a trillion dollars.</strong> The company's value fell by about $1.5 trillion over the two crisis weeks (from roughly $4.5 trillion to $3 trillion), then jumped by about $940 billion the day he returned. Nothing about Nvidia's factories or orders changed in between. That is key-person risk, measured.</li>
+<li><strong>It was about Nvidia, not the chip industry.</strong> On 9 November chip stocks overall rose about 7% while Nvidia fell 4.3%, the first time since 1999 it fell that much on such a strong day for the sector. Record quarterly sales on 17 November did not lift the stock either.</li>
+<li><strong>Politics moved the price more than business news.</strong> The biggest gain of the period followed a board reversal made after "input" from the US government, not a new product or contract. For researchers, that shows how political risk is now priced into AI companies.</li>
+</ol>
+</div>
+</section>
+
+<!-- CHIPS MAP -->
+<section class="panel" id="p-chips" role="tabpanel" aria-label="Follow the chips">
+<h2>Follow the chips: who sold to whom, who owns what</h2>
+<p class="lead">Read the map from left to right: the chipmaker, then the server makers, then Megaspeed's companies, then customers and suspected destinations. Owners sit along the top; people along the bottom. Click any circle to see what it is and why it matters.</p>
+<div class="whos">
+<div><b>Chipmaker</b>Nvidia designs the chips.</div>
+<div><b>Server makers</b>Aivres, Giga Computing and Supermicro build Nvidia chips into ready-to-run computers (servers) and sell them on.</div>
+<div><b>Megaspeed group</b>The Singapore cloud firm and its units in Malaysia, Indonesia and Thailand.</div>
+<div><b>Customers and destinations</b>Who used or allegedly received the computing power.</div>
+</div>
+<div class="ctl" role="group" aria-label="Map filters" id="ctl1"></div>
+<p class="small" style="margin:10px 0 0;max-width:80ch"><strong>Note on the route:</strong> the animation follows the reported path through Megaspeed. In practice most servers went from Aivres straight to Speedmatrix, Megaspeed's Malaysian subsidiary, so they stayed inside the Megaspeed group without passing through the Singapore parent. Use Pause to stop at any step.</p>
+<div class="ctl small" aria-hidden="true"><span class="leg"><i style="border-color:var(--chip)"></i>chips or money</span><span class="leg"><i style="border-color:var(--own);border-top-style:dashed"></i>ownership</span><span class="leg"><i style="border-color:var(--ppl);border-top-style:dotted"></i>people and roles</span><span class="leg">faded line = suspected, not proven</span></div>
+<div class="netbox">
+<div class="fig" id="fig1"><svg id="net1" role="img" aria-label="Network map of Nvidia, its server makers, Megaspeed's companies, owners, customers and people"></svg></div>
+<aside class="detail" id="det1" aria-live="polite"></aside>
+</div>
+<div class="box">
+<h3>Who's who: the three people most often confused</h3>
+<div class="scroll"><table class="stack who2"><thead><tr><th>Person</th><th>Who they are</th><th>Why analysts flag them</th><th>Status</th></tr></thead><tbody>
+<tr><td data-l="Person"><strong>Tan Yong Pong</strong></td><td data-l="Who">Singaporean businessman. Through his company Swiftdata he has owned 100% of Megaspeed since November 2023, and he is its chief executive and a director of Speedmatrix.</td><td data-l="Flags">Swiftdata was set up weeks before the purchase; he was reported living in Shanghai in 2025; staff at the listed office could not reach him. These are signs consistent with a nominee owner (someone named on paper while others decide).</td><td data-l="Status">Not charged</td></tr>
+<tr><td data-l="Person"><strong>Kang Wei</strong></td><td data-l="Who">Alice Huang's business partner, whom she introduced as her husband. An executive at the Shanghai private-equity firm Shanghai Hexi, and executive director of the data-centre operator Century Longteng from 2022.</td><td data-l="Flags">Links the family's holding companies to data centres in China. US officials reportedly gathered evidence he also worked with Chinese intelligence.</td><td data-l="Status">Not charged</td></tr>
+<tr><td data-l="Person"><strong>Kang Kai</strong></td><td data-l="Who">Shanghai-born man registered as director of Megaspeed's overseas subsidiaries (in Australia, Malaysia, Indonesia, Thailand and the US) and of Megaspeed itself.</td><td data-l="Flags">His registered address is a small newsagent and lottery shop in Seymour, rural Australia, far from any of the businesses. No public record shows he is related to Kang Wei.</td><td data-l="Status">Not charged</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">Which companies look like shell companies?</h3>
+<p>A shell company has little real activity of its own: few or no staff, an address borrowed from an accountant or shop, and a short life. It is not illegal in itself, but it can hide who is in charge or where goods go. The firms below show warning signs; none has been found by a court to be a sham.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Warning signs</th><th>Assessment</th></tr></thead><tbody>
+<tr><td data-l="Company"><strong>Swiftdata (Singapore)</strong></td><td data-l="Signs">Incorporated weeks before buying Megaspeed; 2 to 10 staff on LinkedIn; its address led to an accounting firm; its website phone number reached a private home.</td><td data-l="Assessment"><span class="tag t-a">Strong signals</span></td></tr>
+<tr><td data-l="Company"><strong>Huang Le Ltd (British Virgin Islands)</strong></td><td data-l="Signs">Offshore holding company in Alice Huang's Chinese name, registered in a secrecy-friendly territory; held Megaspeed for only eight months.</td><td data-l="Assessment"><span class="tag t-a">Strong signals</span></td></tr>
+<tr><td data-l="Company"><strong>Megaspeed's overseas units (Australia, Japan, US)</strong></td><td data-l="Signs">Australian unit at a virtual office; the Japanese unit's named representative, hired mainly for translation, reportedly did not know he held the role.</td><td data-l="Assessment"><span class="tag t-a">Strong signals</span></td></tr>
+<tr><td data-l="Company"><strong>Megaspeed International (Singapore)</strong></td><td data-l="Signs">Reporters found a near-empty office with two staff and directors mostly based in China, yet it imported billions of dollars of hardware.</td><td data-l="Assessment"><span class="tag t-r">Mixed: real purchases, thin presence</span></td></tr>
+<tr><td data-l="Company"><strong>New Century Lettall (Hong Kong)</strong></td><td data-l="Signs">Registered in September 2025; within months Nvidia applied to sell it 40,000+ chips; ownership history traces to the sister's firm.</td><td data-l="Assessment"><span class="tag t-r">Some signals</span></td></tr>
+<tr><td data-l="Company"><strong>Speedmatrix (Malaysia)</strong></td><td data-l="Signs">Shipping-record address was a run-down storefront, but it did run Nvidia chips at a real data centre in Johor.</td><td data-l="Assessment"><span class="tag t-c">Operating company</span></td></tr>
+<tr><td data-l="Company"><strong>Aivres, Giga Computing, Supermicro</strong></td><td data-l="Signs">Established manufacturers with factories and staff.</td><td data-l="Assessment"><span class="tag t-c">Not shells</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- CHINA MAP -->
+<section class="panel" id="p-china" role="tabpanel" aria-label="Into China">
+<h2>Into China: the family network behind Megaspeed</h2>
+<p class="lead">Megaspeed is the Southeast Asian end of the story. This second map follows Alice Huang's family into China, using Chinese company registry records in Sayari and reporting by Reuters, The New York Times and The Information. It shows how ownership passed between relatives, a state-backed fund, a listed gaming company and a listed electronics maker, while data centres in Shanghai and Wuhu filled with Nvidia hardware.</p>
+<div class="whos">
+<div><b>People</b>Alice Huang, her sister Huang Yu, and her partner Kang Wei.</div>
+<div><b>Holding firms</b>Investment companies that own the operating businesses.</div>
+<div><b>Operating companies</b>Data-centre and computing-rental businesses.</div>
+<div><b>Compute and links out</b>The Shanghai supercomputing centre, Hong Kong trader, and the link back to Megaspeed.</div>
+</div>
+<div class="ctl" role="group" aria-label="China map filters" id="ctl2"></div>
+<div class="netbox">
+<div class="fig" id="fig2"><svg id="net2" role="img" aria-label="Network map of Chinese companies linked to Alice Huang's family"></svg></div>
+<aside class="detail" id="det2" aria-live="polite"></aside>
+</div>
+<div class="box">
+<h3>What the China records add</h3>
+<ul class="flags">
+<li><strong>A family relay of ownership.</strong> Alice Huang held 99% of Shanghai Yunxi Investment until 2017, then her sister took it over. Yunxi now owns a computing-cloud firm registered on 31 December 2025, weeks before the sister reportedly gave up majority control of other companies in early 2026.</li>
+<li><strong>Listed companies and a state fund in the chain.</strong> A Shanghai state-backed venture fund once held 10% of Century Longteng; Century Huatong, a listed gaming company in which Tencent holds about 10%, now owns all of it; and Jiangsu Lettall, a listed television-parts maker, bought the computing-rental firm Century Litong.</li>
+<li><strong>Sensitive holdings.</strong> Sayari records show Century Longteng owns 34% of a Shanghai cybersecurity company that Sayari flags as owned by a firm on the US Defense Department's list of Chinese military companies, and 8.7% of Shanghai Shuoyao Technology, the name Bloomberg gave to Megaspeed's "Chinese corporate twin".</li>
+<li><strong>Collateral as evidence.</strong> China's central-bank credit registry shows Huang-linked firms raised loans against up to 764 AI servers and computing modules worth about $270 million (Reuters, 25 November). Loan collateral is often the only public trace of where servers sit.</li>
+</ul>
+<p class="small mute">Name matches between registry records and news reports are flagged where they are not certain. None of these companies or people has been charged.</p>
+</div>
+<div class="box tint">
+<h3>How Beijing and the region responded</h3>
+<div class="cols" style="margin-top:8px">
+<div><h4 style="margin:4px 0">China</h4><ul class="flags">
+<li>The foreign ministry (spokesperson Guo Jiakun, 30 October and 9 November) called the spying claims "groundless speculation" meant to smear China, and urged the US to stop using such stories to justify "technological blockades".</li>
+<li>Beijing is steering Alibaba, ByteDance, Tencent and DeepSeek towards Chinese-made chips; Reuters reported about 600,000 approved H200 chips sitting in Hong Kong in early November awaiting Chinese import permission.</li>
+<li>Alibaba said its Singapore unit Apex, added to the blacklist with Megaspeed, never diverted controlled chips and that the listing is a mistake.</li>
+</ul></div>
+<div><h4 style="margin:4px 0">Southeast Asia and Taiwan</h4><ul class="flags">
+<li><strong>Singapore</strong> says it never investigated Alice Huang for espionage, only for false import declarations; it barred her from re-entry in February 2026 and is checking whether Megaspeed broke local law.</li>
+<li><strong>Malaysia</strong> is checking whether chips Speedmatrix brought in were re-exported, and says it never cleared Megaspeed.</li>
+<li><strong>Indonesia</strong> gave conflicting accounts of a police search of Megaspeed's office.</li>
+<li><strong>Taiwan</strong> revoked her entry permit and had monitored her visits since 2024 at US request.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<!-- LENS -->
+<section class="panel" id="p-lens" role="tabpanel" aria-label="Risk lens">
+<h2>Risk lens: the same story seen ten ways</h2>
+<p class="lead">Researchers learn more from a scandal by asking what kind of risk each fact reveals. Pick a lens to see what it means, why it matters, the evidence, the signal to watch and the question to carry into the future of AI.</p>
+<div class="tiles" role="group" aria-label="Choose a risk lens" id="tiles"></div>
+<article class="lensd" id="lensd" aria-live="polite"></article>
+</section>
+
+<!-- PLAYERS -->
+<section class="panel" id="p-players" role="tabpanel" aria-label="Who wants what">
+<h2>Who wants what: the incentive map</h2>
+<p class="lead">To understand why people act as they do in a crisis, ask what each one gains or loses. This is the quickest way to see why Nvidia's board reversed itself in six days.</p>
+<div class="scroll"><table class="stack" id="inc"><thead><tr><th>Player</th><th>What they want</th><th>Why Huang's return suits them</th><th>What it costs them</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- WATCH -->
+<section class="panel" id="p-watch" role="tabpanel" aria-label="What to watch">
+<h2>What to watch next, and the question each event answers</h2>
+<div class="scroll"><table class="stack" id="watch"><thead><tr><th>When</th><th>Event</th><th>Question it helps answer</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:28px">Three futures to think with</h3>
+<div class="cols" style="margin-top:10px">
+<div class="box" style="margin:0"><h3>Patch and move on</h3><p>Investigations end with fines and a few individual charges; Nvidia names a deputy; remote-rental rules stay loose. The AI industry's chokepoints stay concentrated, and enforcement relies on one company policing its own customers.</p></div>
+<div class="box" style="margin:0"><h3>The rules tighten</h3><p>Congress closes the remote-rental gap and requires chip location tracking; cloud firms must check customers the way banks do. Computing power becomes regulated like finance, raising costs for everyone, researchers included.</p></div>
+<div class="box" style="margin:0"><h3>Trust breaks</h3><p>Accounting or disclosure problems are found, or diversion proves large and known. A single point of failure in the AI stack moves markets and national policy at once.</p></div>
+</div>
+</section>
+
+<!-- METHOD -->
+<section class="panel" id="p-method" role="tabpanel" aria-label="How to dissect a scandal">
+<h2>How to dissect a "breaking" financial scandal</h2>
+<p class="lead">News moves faster than facts. This is a repeatable method for any similar incident, from a CEO exit to a supply-chain leak. Learn the six steps, practise them on real facts from this case, then compare with past cases.</p>
+<div class="steps">
+<div class="step"><h3>1. Sort claims into three piles</h3><p>Confirmed (filings, official statements, court papers), reported (named outlets citing sources), and alleged or denied. Never let a pile-two claim do pile-one work.</p></div>
+<div class="step"><h3>2. Follow the ownership, not the logo</h3><p>Pull registry records. Who owns the owner? When did control change? A company sold to a weeks-old firm days before a big deal is a question, not a conclusion.</p></div>
+<div class="step"><h3>3. Follow the goods</h3><p>Customs records show who shipped what to whom. Compare what a firm buys with what it could plausibly use: 2,000+ incoming shipments to a two-year-old Malaysian firm is a scale question.</p></div>
+<div class="step"><h3>4. Map who depends on whom</h3><p>Sole suppliers, sole customers, one decision-maker. Dependencies decide who has power in a crisis, and why a board might reverse itself.</p></div>
+<div class="step"><h3>5. Check incentives and reversals</h3><p>Who gains if the story ends one way? A sudden U-turn is a clue to who holds leverage.</p></div>
+<div class="step"><h3>6. Write the foresight question</h3><p>Turn each finding into a question about the future: "If renting chips remotely is legal, can export controls work?" That is what makes a scandal useful research.</p></div>
+</div>
+
+<h2 style="margin-top:40px;font-size:28px">Practise: spot the red flag</h2>
+<p><strong>What this does:</strong> it shows you one real fact from the case at a time. You pick the risk lens you think it reveals. It then tells you the main lens, the other lenses the fact also touches, and the follow-up question an analyst would ask. It trains steps 1, 2 and 6 above, and shows how often one fact carries several risks at once.</p>
+<div class="quiz" id="quiz"></div>
+
+<h2 style="margin-top:40px;font-size:28px">Past cases: boards have faced this before, but not like this</h2>
+<p class="lead">Comparing with earlier CEO crises shows what is normal and what is new. The new part here is a head of government publicly taking credit for the outcome.</p>
+<div class="scroll"><table class="stack" id="prec"><thead><tr><th>Case</th><th>What happened, and why</th><th>Outside pressure</th><th>Lesson</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" style="margin-top:10px">Market reactions for Intel, McDonald's, Wynn and Apple are as summarised by Yahoo Finance (9 November 2026). OpenAI details are from public reporting at the time.</p>
+
+<h2 style="margin-top:40px;font-size:28px">Why researchers should care</h2>
+<div class="cols" style="margin-top:10px">
+<p>AI capability now depends on physical goods: chips, factories, minerals and power. That means AI policy is also trade policy, security policy and human-rights policy. This case is a rare moment when records, reporting and official statements surface at once, so the hidden plumbing of the industry becomes visible.</p>
+<p>It also tests theories that are normally hard to test: whether founder-led boards can discipline a founder, whether export controls survive commercial pressure, and how far governments now steer private companies. The answers shape who builds the most powerful AI, and under what rules.</p>
+</div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="panel" id="p-evidence" role="tabpanel" aria-label="Evidence and glossary">
+<h2>Confirmed, reported or alleged: the evidence ledger</h2>
+<p class="lead">The most common mistake when studying a live scandal is treating a headline as a finding. This ledger keeps them apart.</p>
+<div class="scroll"><table class="stack" id="led"><thead><tr><th>Claim</th><th>Status</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+
+<h2 style="margin-top:40px;font-size:28px">Glossary: the words you need, in plain English</h2>
+<dl class="gl" id="gloss"></dl>
+
+<h2 style="margin-top:40px;font-size:28px">Sources and records</h2>
+<p class="small mute">Company and customs records are from Sayari's database (registries, shareholder and customs data). Sayari's risk flags are signals worth checking, not findings of wrongdoing: for example, its Xinjiang "product blueprint" flag means trade data suggests a supplier network that indirectly touches a Xinjiang-based entity within the last two years.</p>
+<ul class="src" id="srcs"></ul>
+</section>
+
+
+
+</div>
+</main>
+
+<footer class="foot pad">
+<div class="wrap">
+<p>Prepared for academic study. Nothing here alleges wrongdoing beyond what the cited sources state. Alice Huang, Jensen Huang, Kimberly Powell, Huang Yu, Kang Wei and the companies named have not been found liable for the matters described; several deny the allegations, and China's foreign ministry has called the spying claims groundless.</p>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SY=id=>"https://graph.sayari.com/resource/entity/"+id;
+const stName={c:"Records or official statements",r:"Reported by major outlets",a:"Alleged or disputed"};
+const stCls={c:"t-c",r:"t-r",a:"t-a"};
+const ul=a=>`<ul class="flags">${a.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`;
+
+/* ---------- tabs ---------- */
+const TABS=[["brief","One-pager","Executive summary and discussion questions."],["overview","Overview","Key figures and the story in brief."],["timeline","Timeline","From 2020 to the hearings coming up, plus what the stock market did."],["chips","Follow the chips","Map 1: how Nvidia hardware reached Megaspeed and beyond."],["china","Into China","Map 2: the family network in China, and how Beijing responded."],["lens","Risk lens","Ten kinds of risk the case reveals, and why each matters."],["players","Who wants what","Each player's incentives: why the board reversed itself."],["watch","What to watch","Dates coming up and three possible futures."],["method","How to dissect a scandal","A six-step method, a practice game and past cases."],["evidence","Evidence and glossary","What is confirmed versus alleged, plain-English terms and sources."]];
+const ids=TABS.map(t=>t[0]);
+const tabEls=[...document.querySelectorAll("#tabs a")];
+document.getElementById("guide").innerHTML=TABS.filter(t=>t[0]!=="overview").map(t=>`<a href="#${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join("");
+ids.forEach((id,i)=>{const p=document.getElementById("p-"+id);const prev=TABS[i-1],next=TABS[i+1];p.insertAdjacentHTML("beforeend",`<div class="pn">${prev?`<a href="#${prev[0]}" class="small">← ${esc(prev[1])}</a>`:"<span></span>"}${next?`<a href="#${next[0]}"><strong>Next: ${esc(next[1])} →</strong></a>`:""}</div>`)});
+const tabsBar=document.getElementById("tabs");
+function show(first){const h=location.hash.slice(1);const id=ids.includes(h)?h:ids[0];ids.forEach(x=>document.getElementById("p-"+x).classList.toggle("on",x===id));tabEls.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-selected",on?"true":"false");if(on){try{a.scrollIntoView({block:"nearest",inline:"center",behavior:first?"auto":"smooth"})}catch(e){}}});
+if(!first){const top=tabsBar.getBoundingClientRect().top+window.scrollY;if(window.scrollY>top)window.scrollTo({top:top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+window.addEventListener("hashchange",()=>show(false));
+
+/* ---------- network factory ---------- */
+function Net(o){
+const svg=document.getElementById(o.svg),fig=document.getElementById(o.fig),det=document.getElementById(o.det);
+const byId=Object.fromEntries(o.N.map(n=>[n.id,n]));let filt="all",sel=o.start,pos={},anim=null;
+const col={chips:"var(--chip)",own:"var(--own)",ppl:"var(--ppl)"},dsh={chips:"",own:"7 5",ppl:"2 5"};
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const narrow=W<620,m=narrow?46:76;
+o.N.forEach(n=>{const x=narrow?n.nx:n.x,y=narrow?n.ny:n.y;pos[n.id]=[m+x*(W-2*m),(narrow?36:34)+y*(H-(narrow?92:96))]});
+let h="<defs>";["chips","own","ppl"].forEach(k=>{h+=`<marker id="${o.svg}-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${col[k]}"/></marker>`});h+="</defs>";
+const R=narrow?13:16;
+o.E.forEach(e=>{if(filt!=="all"&&filt!==e[2])return;const a=pos[e[0]],b=pos[e[1]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;const off=o.E.some(f=>f[0]===e[1]&&f[1]===e[0])||o.E.some(f=>f!==e&&f[0]===e[0]&&f[1]===e[1]&&f[2]!==e[2]&&e[2]==="own")?14:0;const nx=-dy/L*off,ny=dx/L*off;const on=sel&&(e[0]===sel||e[1]===sel);
+h+=`<line x1="${a[0]+dx/L*R+nx}" y1="${a[1]+dy/L*R+ny}" x2="${b[0]-dx/L*(R+4)+nx}" y2="${b[1]-dy/L*(R+4)+ny}" stroke="${col[e[2]]}" stroke-width="${on?3:1.7}" stroke-dasharray="${dsh[e[2]]}" opacity="${e[3]?.38:(sel&&!on?.32:.95)}" marker-end="url(#${o.svg}-${e[2]})"><title>${esc(byId[e[0]].l+" → "+byId[e[1]].l+": "+e[4])}</title></line>`});
+o.N.forEach(n=>{const [x,y]=pos[n.id];const f=n.g==="ppl"?"var(--ppl)":n.g==="own"?"var(--own)":n.g==="gov"?"var(--ink)":"var(--chip)";const isS=n.id===sel;const two=!narrow&&n.k;const below=y+R+(two?36:20)<H;const ty=below?y+R+17:y-R-(two?26:8);
+h+=`<g class="node" tabindex="0" role="button" aria-label="${esc(n.l+(n.k?", "+n.k:""))}" data-id="${n.id}"><circle cx="${x}" cy="${y}" r="${isS?R+4:R}" fill="${isS?"var(--y)":"var(--bg)"}" stroke="${f}" stroke-width="${isS?4:3}"/>${n.st==="a"?`<circle cx="${x}" cy="${y}" r="4" fill="var(--ppl)"/>`:""}<text x="${x}" y="${ty}" text-anchor="middle">${esc(narrow?n.s:n.d||n.l)}</text>${two?`<text class="k" x="${x}" y="${ty+16}" text-anchor="middle">${esc(n.k)}</text>`:""}</g>`});
+h+=`<circle class="tok" r="8" fill="var(--y)" stroke="var(--ink)" stroke-width="2" cx="-20" cy="-20"/>`;
+svg.innerHTML=h;
+svg.querySelectorAll(".node").forEach(g=>{g.addEventListener("click",()=>pick(g.dataset.id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick(g.dataset.id)}})})}
+function pick(id){if(typeof stop==="function"&&ps)stop();sel=id;draw();info(id)}
+function info(id,cap){const n=byId[id];det.innerHTML=`${cap?`<p class="cap">${esc(cap)}</p>`:""}<span class="tag ${stCls[n.st]}">${esc(stName[n.st])}</span><h3>${esc(n.l)}</h3><p class="mute">${esc(n.role)}</p>${ul(n.what)}<p><strong>Why it matters:</strong> ${esc(n.why)}</p>${n.sy?`<p class="small" style="margin-top:10px"><a href="${SY(n.sy)}">See the Sayari record</a></p>`:""}`}
+const ctl=document.getElementById(o.ctl);
+ctl.innerHTML=[["all","All links"],["chips","Chips and money"],["own","Ownership"],["ppl","People"]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")+(o.route?`<button type="button" data-play="1">Play the route</button><button type="button" data-pause="1" disabled aria-pressed="false">Pause</button>`:"");
+ctl.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.play){play();return}if(b.dataset.pause){pauseToggle();return}filt=b.dataset.f;ctl.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));draw()});
+let ps=null;
+function setPB(){const pb=ctl.querySelector("[data-pause]");if(!pb)return;pb.disabled=!ps;pb.textContent=ps&&ps.paused?"Resume":"Pause";pb.setAttribute("aria-pressed",ps&&ps.paused?"true":"false")}
+function stop(){if(anim)cancelAnimationFrame(anim);anim=null;ps=null;setPB()}
+function play(){stop();filt="all";ctl.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"?"true":"false"));sel=null;draw();
+const legs=[];o.route.forEach(r=>r.slice(0,-1).forEach((a,i)=>legs.push([a,r[i+1]])));
+ps={legs,li:0,p:0,dwell:0,last:null,paused:false};setPB();
+const e0=o.E.find(e=>e[0]===legs[0][0]&&e[1]===legs[0][1]);info(legs[0][0],`Step 1 of ${legs.length}: ${byId[legs[0][0]].l} → ${byId[legs[0][1]].l}${e0?" ("+e0[4]+")":""}`);anim=requestAnimationFrame(step)}
+function step(ts){if(!ps||ps.paused)return;const tok=svg.querySelector(".tok");if(!tok){anim=requestAnimationFrame(step);return}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const DUR=reduce?1:1600,DWELL=3200;
+const dt=ps.last===null?0:ts-ps.last;ps.last=ts;const [a,b]=ps.legs[ps.li];const A=pos[a],B=pos[b];
+if(ps.dwell>0){ps.dwell-=dt;if(ps.dwell<=0){ps.li++;ps.p=0;if(ps.li>=ps.legs.length){const end=b;stop();sel=end;draw();info(end,"Route finished. Press Play the route to watch again.");return}const [na,nb]=ps.legs[ps.li];const e=o.E.find(x=>x[0]===na&&x[1]===nb);info(na,`Step ${ps.li+1} of ${ps.legs.length}: ${byId[na].l} → ${byId[nb].l}${e?" ("+e[4]+")":""}`)}}
+else{ps.p=Math.min(1,ps.p+dt/DUR);tok.setAttribute("cx",A[0]+(B[0]-A[0])*ps.p);tok.setAttribute("cy",A[1]+(B[1]-A[1])*ps.p);if(ps.p>=1){ps.dwell=DWELL;const e=o.E.find(x=>x[0]===a&&x[1]===b);info(b,`Arrived at step ${ps.li+1} of ${ps.legs.length}: ${byId[b].l}${e?" ("+e[4]+")":""}`)}}
+const cur=ps.legs[ps.li];if(cur&&ps.p>=1){const P=pos[cur[1]];tok.setAttribute("cx",P[0]);tok.setAttribute("cy",P[1])}
+anim=requestAnimationFrame(step)}
+function pauseToggle(){if(!ps)return;ps.paused=!ps.paused;setPB();if(!ps.paused){ps.last=null;anim=requestAnimationFrame(step)}else if(anim){cancelAnimationFrame(anim)}}
+const ro=new ResizeObserver(()=>{draw();if(ps&&ps.li<ps.legs.length){const t=svg.querySelector(".tok"),c=ps.legs[ps.li],A=pos[c[0]],B=pos[c[1]];if(t){t.setAttribute("cx",A[0]+(B[0]-A[0])*ps.p);t.setAttribute("cy",A[1]+(B[1]-A[1])*ps.p)}}});ro.observe(fig);info(sel);
+}
+
+/* ---------- map 1 ---------- */
+Net({svg:"net1",fig:"fig1",det:"det1",ctl:"ctl1",start:"mega",route:[["nvidia","mega","speed","alibaba","zlab"],["speed","china"]],
+N:[
+{id:"wh",l:"White House",s:"White House",k:"US government",x:.07,y:.1,nx:.05,ny:0,g:"gov",st:"c",role:"The US President and his administration.",what:["President Trump said he spoke to Nvidia's board 'directly and indirectly' and 'convinced them' to reinstate Huang, and that the board asked for, and got, national-security assurance (CNBC, 23 November).","Nvidia gave $25m to Trump's White House ballroom (Washington Post); Trump disclosed at least $12m of Nvidia stock; the government takes 25% of approved H200 chip sales to China."],why:"The government is Nvidia's regulator, its revenue partner on China sales and now a voice in who runs it. That mix is the core governance concern."},
+{id:"nvidia",l:"Nvidia",s:"Nvidia",k:"chipmaker (US)",x:.07,y:.42,nx:.35,ny:0,g:"co",st:"c",role:"The world's leading AI chipmaker, based in California.",what:["Designs the graphics processing units (GPUs) that train and run most advanced AI.","Sold to Megaspeed directly and through server makers, and made it an Nvidia Cloud Partner, a badge that brings priority access to scarce chips.","Put Megaspeed on its internal 'no sell' list in June 2025, after US investigators asked for sales records (Justice and Commerce departments' joint statement)."],why:"A seller cannot fully control where chips go after the sale. Regulators are asking whether Nvidia knew its customer."},
+{id:"aivres",l:"Aivres",s:"Aivres",k:"server maker, Inspur's US arm",x:.27,y:.2,nx:.05,ny:.12,g:"co",st:"c",role:"Server maker: the US subsidiary of Inspur, a Chinese server company.",what:["Server makers buy Nvidia chips and build them into complete computers. Most of Megaspeed's Nvidia servers came through Aivres (The New York Times, Malaysian trade records).","Sayari shows Aivres shipping to Speedmatrix, and flags it as owned by a company on the US export blacklist (the Entity List) and on the Defense Department's list of Chinese military companies."],why:"A US-registered seller owned by a blacklisted Chinese parent can sell legally, which shows how export rules hinge on paperwork.",sy:"AyIzhROGRdxVhVGRWL0WnQ"},
+{id:"giga",l:"Giga Computing",s:"Giga",k:"server maker (Taiwan)",x:.27,y:.45,nx:.35,ny:.12,g:"co",st:"c",role:"Server maker: the server unit of Taiwan's Gigabyte.",what:["Sayari customs records show it trading with Megaspeed International and Speedmatrix.","Reported as the source of Nvidia H100 chip servers for Megaspeed's Indonesian unit."],why:"Server makers sit between the chip and the end user, which makes them a key checkpoint.",sy:"uS70FSscYjnSmIHjz_I0rA"},
+{id:"smci",l:"Supermicro",s:"Supermicro",k:"server maker (US)",x:.27,y:.68,nx:.65,ny:.12,g:"co",st:"r",role:"Server maker: Super Micro Computer, a US company and close Nvidia partner.",what:["Singapore says it supplied Megaspeed but gave 'limited cooperation' to its inquiry.","Separate case: co-founder Wally Liaw was charged in March 2026 over about $2.5bn of Nvidia servers allegedly routed to China through a Thai firm. He pleads not guilty; Supermicro was not charged."],why:"Two separate smuggling cases run through the same partner network, which suggests a pattern rather than a one-off."},
+{id:"own7",l:"7Road (China)",s:"7Road",d:"7Road",k:"old parent",x:.34,y:.07,nx:.05,ny:.28,g:"own",st:"c",role:"Chinese gaming company with state-backed investors.",what:["Its Hong Kong unit owned 7Road International (Singapore) outright until 2023, per Sayari.","Sayari's ownership trace for that parent reaches an investment partnership flagged as owned by a Chinese state-owned company."],why:"Megaspeed began life as a Chinese company's subsidiary, and US rules turn on where a buyer's parent is headquartered."},
+{id:"hlltd",l:"Huang Le Ltd (British Virgin Islands)",s:"Huang Le Ltd",d:"Huang Le Ltd",k:"offshore firm",x:.5,y:.07,nx:.05,ny:.4,g:"own",st:"r",role:"Offshore company in the British Virgin Islands bearing Alice Huang's Chinese name.",what:["Bought 7Road International in March 2023, months after US chip controls began; it was renamed Megaspeed.","Sold it in November 2023 to Swiftdata."],why:"Offshore holding companies in secrecy-friendly places make it hard to see who really controls a buyer."},
+{id:"swift",l:"Swiftdata (Singapore)",s:"Swiftdata",d:"Swiftdata",k:"owner",x:.66,y:.07,nx:.05,ny:.52,g:"own",st:"c",role:"Megaspeed's sole owner since November 2023.",what:["Incorporated weeks before buying Megaspeed; Megaspeed became an Nvidia Cloud Partner four days after the switch (Bloomberg).","Its address led to an accounting firm; LinkedIn lists 2 to 10 staff. Sayari flags it under US export controls."],why:"A weeks-old owner with few staff controlling a firm that bought billions in chips is a classic shell-company signal.",sy:"suMpm_3sU-j4OqC5_21HYA"},
+{id:"tan",l:"Tan Yong Pong",s:"Tan Y.P.",k:"owner and CEO",x:.85,y:.07,nx:.05,ny:.64,g:"ppl",st:"c",role:"Singaporean owner of Swiftdata and Megaspeed's chief executive.",what:["Sayari shows him as Swiftdata's shareholder and a director of Megaspeed and Speedmatrix.","The New York Times reported he was living in Shanghai in 2025; staff at the listed office could not reach him."],why:"When the named owner is hard to find and others are reported to run the business, analysts ask whether he is a nominee.",sy:"UgBjqNy6EV40_Aq5bF6rng"},
+{id:"mega",l:"Megaspeed International",s:"Megaspeed",k:"cloud firm (Singapore)",x:.48,y:.4,nx:.42,ny:.34,g:"co",st:"c",role:"Singapore cloud-computing company at the centre of the case.",what:["Formerly 7Road International (registered 2015). Imported at least $4.6bn of Nvidia hardware, about 136,000 GPUs, by November 2025 (Bloomberg).","Its balance sheet jumped from $33m to $3bn in 2024 (Financial Times). Added to the US Entity List on 23 November 2026.","Sayari lists 13 directors over time, including Huang Le and Kang Kai, and flags recent 'financial crime' media coverage."],why:"It shows both routes China uses to reach banned chips: renting them remotely, and (allegedly) moving them physically.",sy:"FN6-5HO_izVKgXRmQfy1jg"},
+{id:"speed",l:"Speedmatrix (Malaysia)",s:"Speedmatrix",d:"Speedmatrix",k:"data centres (Malaysia)",x:.68,y:.3,nx:.42,ny:.54,g:"co",st:"c",role:"Megaspeed's Malaysian subsidiary, registered 7 February 2024.",what:["Sayari counts about 2,033 incoming shipment records, from suppliers including Aivres, Kaytus (an Inspur spin-off), H3C and Giga Computing.","Pledged its whole business as collateral for a loan from an Alibaba unit (Financial Times). Ran Nvidia chips for Alibaba at a data centre in Johor, Malaysia (The New York Times).","Now on the US Entity List. Its address in shipping records was a run-down storefront."],why:"This is where the chips physically landed: the best place to compare what was bought with what was ever installed.",sy:"mT36ZKxU6CJ3k_iSvPbE7g"},
+{id:"msid",l:"Megaspeed Indonesia",s:"MS Indonesia",k:"affiliate",x:.66,y:.55,nx:.42,ny:.72,g:"co",st:"r",role:"Indonesian unit, set up May 2024.",what:["A senior Indonesian official told the Straits Times police found server racks that looked never unpacked, but no GPUs, and that much hardware probably went on to China.","Indonesia's police chief later said no search had yet been done. The accounts conflict."],why:"Conflicting official accounts are normal in live cases. Record both, and wait for court papers.",sy:"PYinpvTxlr74auP7vyhhYA"},
+{id:"msth",l:"Megaspeed Thailand",s:"MS Thailand",k:"affiliate",x:.58,y:.78,nx:.2,ny:.88,g:"co",st:"c",role:"Thai affiliate.",what:["Sayari shows Speedmatrix shipping to it.","Added to the Entity List with Megaspeed on 23 November 2026."],why:"Spreading inventory across several countries makes audits harder.",sy:"hQbwuakMImkx8B3YhbGlcw"},
+{id:"alibaba",l:"Alibaba",s:"Alibaba",k:"customer and lender",x:.88,y:.28,nx:.92,ny:.62,g:"co",st:"r",role:"Chinese tech giant; Megaspeed's anchor customer and lender.",what:["Rented computing power from Megaspeed's Southeast Asian data centres, which is legal if the chip owner is not Chinese-headquartered.","Lent money to Speedmatrix through its Singapore unit Apex, which was itself added to the Entity List; Alibaba says that listing is a mistake."],why:"If a Chinese firm finances the hardware and is the main user, is the owner really 'not Chinese'? That is the remote-rental loophole."},
+{id:"zlab",l:"Zhejiang Lab",s:"Zhejiang Lab",k:"military-linked AI lab",x:.88,y:.52,nx:.92,ny:.76,g:"co",st:"r",role:"Chinese AI lab with documented military links.",what:["Co-founded by Alibaba; researchers worked on automating cyberattacks and war-game simulation (The New York Times, 18 November 2026).","Its director Wang Jian, Alibaba's former chief technology officer, is a longtime friend of Jensen Huang. It is unclear whether Megaspeed's chips reached the lab."],why:"Dual-use risk: the same computing that powers shopping recommendations can train military AI."},
+{id:"china",l:"Data centres in China",s:"China data centres",k:"suspected destination",x:.88,y:.8,nx:.92,ny:.9,g:"co",st:"a",role:"Sites in China tied to Alice Huang's network (see the Into China tab).",what:["Bloomberg found banned Nvidia H100 and H200 servers pledged as loan collateral at a Shanghai project linked to her sister and to Kang Wei.","Prosecutors reportedly hold airfreight records of Nvidia H200 chips flown from Malaysia to Hong Kong (The New York Times, 24 November). Megaspeed denies smuggling."],why:"This is the alleged physical leak. Nobody has been convicted; the case is with the Justice Department's National Security Division."},
+{id:"jensen",l:"Jensen Huang",s:"J. Huang",k:"Nvidia CEO",x:.07,y:.82,nx:.85,ny:0,g:"ppl",st:"c",role:"Nvidia co-founder and chief executive since 1993.",what:["Admitted an affair on 8 November 2026; resigned 12 November; reinstated 23 November after the board took input from senior US officials.","Owns about 3.6% of Nvidia, has about 60 direct reports and no named successor. Not charged with any wrongdoing."],why:"The whole industry's confidence moved with one person's job: key-person risk at national scale."},
+{id:"alice",l:"Alice Huang (Huang Le)",s:"Alice Huang",d:"Alice Huang",k:"Megaspeed figure",x:.34,y:.88,nx:.92,ny:.22,g:"ppl",st:"a",role:"Chinese businesswoman; Megaspeed's director in 2023 and, reports say, its leader after.",what:["US officials reportedly concluded she was in contact with an officer of China's Ministry of State Security from spring 2025 to autumn 2026 (The New York Times). On 24 November officials told Congress there was no evidence the ministry directed the affair.","Singapore barred her from re-entry in February 2026; Taiwan revoked her entry permit. Not charged. Megaspeed says she left in August 2025; China calls the spy claims groundless."],why:"Influence risk: a personal tie to a top executive can be worth more than any hack.",sy:"QH5wkoNhxbByZsUrtu4-Qw"},
+{id:"kangw",l:"Kang Wei",s:"Kang Wei",k:"her business partner",x:.52,y:.92,nx:.92,ny:.36,g:"ppl",st:"a",role:"Alice Huang's business partner, whom she introduced as her husband.",what:["Executive at Shanghai Hexi, a private-equity firm, and reported head of a Shanghai data-centre project.","US officials reportedly gathered evidence he also worked with Chinese intelligence (The New York Times). Not charged."],why:"Networks run on couples and families, which registries only partly capture."},
+{id:"kangk",l:"Kang Kai",s:"Kang Kai",k:"listed director",x:.74,y:.94,nx:.92,ny:.48,g:"ppl",st:"c",role:"Registered director of Megaspeed's overseas subsidiaries.",what:["Sayari's record gives his address as 66 Station Street, Seymour, Victoria, Australia. Reuters found that address is a small newsagent and lottery shop.","Sayari also lists him as a director of Megaspeed International."],why:"A director whose address is a corner shop far from the business is a textbook shell-company red flag.",sy:"k5QS4OL7gu9HO0uOSh9mQA"}
+],
+E:[["nvidia","mega","chips",0,"sold direct; Cloud Partner"],["nvidia","aivres","chips",0,"chips to server maker"],["nvidia","giga","chips",0,"chips"],["nvidia","smci","chips",0,"chips"],["aivres","speed","chips",0,"servers (most purchases)"],["giga","mega","chips",0,"servers"],["giga","speed","chips",0,"servers"],["smci","mega","chips",0,"servers"],["mega","speed","chips",0,"stock to subsidiary"],["mega","msid","chips",0,"stock to affiliate"],["speed","msth","chips",0,"shipments"],["speed","alibaba","chips",0,"rented computing (Johor)"],["alibaba","speed","chips",0,"loan; business as collateral"],["alibaba","zlab","chips",1,"computing support; link unclear"],["speed","china","chips",1,"airfreight to Hong Kong (alleged)"],["msid","china","chips",1,"suspected onward shipment"],["own7","mega","own",0,"former sole owner (to 2023)"],["hlltd","mega","own",0,"owner March–November 2023"],["swift","mega","own",0,"sole owner"],["tan","swift","own",0,"shareholder"],["mega","speed","own",0,"shareholder"],["jensen","nvidia","ppl",0,"CEO"],["wh","nvidia","ppl",0,"pressed board to reinstate Huang"],["nvidia","wh","chips",0,"$25m ballroom gift; 25% of approved H200 China sales"],["jensen","alice","ppl",0,"relationship (admitted affair)"],["alice","hlltd","ppl",0,"name on the company"],["alice","mega","ppl",0,"director 2023; reported leader"],["kangw","alice","ppl",0,"business partner"],["kangk","mega","ppl",0,"director"],["kangk","speed","ppl",1,"director of subsidiaries"],["tan","mega","ppl",0,"director and CEO"],["kangw","china","ppl",1,"Shanghai project"]]
+});
+
+/* ---------- map 2 (China) ---------- */
+Net({svg:"net2",fig:"fig2",det:"det2",ctl:"ctl2",start:"litong",route:null,
+N:[
+{id:"alice",l:"Alice Huang (Huang Le)",s:"Alice Huang",d:"Alice Huang",k:"Megaspeed figure",x:.1,y:.05,nx:.05,ny:0,g:"ppl",st:"a",role:"Chinese businesswoman at the centre of the Nvidia affair.",what:["Held 99% of Shanghai Yunxi Investment until 2017, then passed the stake to her sister (The New York Times, via Wikipedia).","Previously a director of a company that Century Huatong now owns 70% of (Reuters)."],why:"Ownership that moves between relatives can keep control in a family while names on the register change."},
+{id:"huangyu",l:"Huang Yu",s:"Huang Yu",k:"her sister",x:.38,y:.05,nx:.5,ny:0,g:"ppl",st:"r",role:"Alice Huang's sister (identified by The New York Times and The Information).",what:["Took over Shanghai Yunxi Investment after 2017. A December 2024 Hong Kong stock-exchange filing by 7Road Holdings says Wuxi Feiye Investment is ultimately controlled by her.","Reportedly held majority stakes in Wuhu Century Longteng and Shanghai Longteng through investment vehicles until early 2026 (Reuters, Bloomberg). Not charged."],why:"Relatives often act as the visible owners in networks whose real decision-maker is someone else; only evidence can tell."},
+{id:"kangw",l:"Kang Wei",s:"Kang Wei",k:"her partner",x:.66,y:.05,nx:.95,ny:0,g:"ppl",st:"a",role:"Alice Huang's business partner, whom she introduced as her husband.",what:["Named executive director of Century Longteng in a 2022 Shanghai government announcement (Reuters); reported president of the Yangtze River Delta supercomputing project.","Executive director at an investment firm in the historical ownership of New Century Lettall (The New York Times)."],why:"He links the family's holding companies to the operating data centres."},
+{id:"yunxi",l:"Shanghai Yunxi Investment",s:"Yunxi",d:"Shanghai Yunxi",k:"family holding firm",x:.1,y:.3,nx:.05,ny:.14,g:"own",st:"c",role:"Family investment company (上海韵禧投资管理咨询).",what:["Alice Huang held 99% until 2017, then Huang Yu (reported).","Sayari shows it as the 100% owner of Shanghai Longteng Zhisuan Cloud, and flags its address as shared by more than 1,000 companies."],why:"A mass-registration address is a common feature of holding shells.",sy:"kJYBZY8uLEttQCKUYU93pA"},
+{id:"feiye",l:"Wuxi Feiye Investment",s:"Wuxi Feiye",d:"Wuxi Feiye",k:"sister's holding firm",x:.36,y:.3,nx:.5,ny:.14,g:"own",st:"c",role:"Investment company (无锡飞叶投资) controlled by Huang Yu, per a 7Road Holdings filing.",what:["Sayari lists it as a shareholder of Shanghai Century Longteng.","Owned 27% of Century Longteng when Century Longteng set up Century Litong in June 2023 (Lettall filing, reported)."],why:"It ties the sister directly to the company that founded Nvidia Cloud Partner Century Litong.",sy:"7R8Abr3ZsD6nZMWkMQiezA"},
+{id:"songj",l:"Shanghai Songjiang Venture Investment",s:"State fund",d:"Songjiang state fund",k:"state-backed fund",x:.56,y:.3,nx:.95,ny:.14,g:"own",st:"c",role:"Venture fund of Shanghai's Songjiang district (上海松江创业投资).",what:["Former 10% shareholder of Century Longteng, per Sayari.","Sayari flags it as owned by a Chinese state-owned company."],why:"Local-government money in the chain shows how AI computing is treated as a state development priority in China.",sy:"vFM4QRunJO4-piCCz1huwA"},
+{id:"huatong",l:"Century Huatong (Zhejiang)",s:"Century Huatong",d:"Century Huatong",k:"listed gaming group",x:.8,y:.3,nx:.95,ny:.28,g:"own",st:"c",role:"Holding arm of Century Huatong, a listed Chinese gaming company in which Tencent holds about 10% (浙江世纪华通企业管理).",what:["Sayari shows it as Century Longteng's 100% owner today.","Developed the $6.3bn Yangtze River Delta AI supercomputing centre in Shanghai; owns 70% of a company where Alice Huang was a director; holds a stake in 7Road Holdings (Reuters)."],why:"A large listed company now sits on top of the network, which raises the stakes for disclosure and for its investors.",sy:"Fyki1_-eTTA0sxcXfn_-gQ"},
+{id:"road7",l:"7Road Holdings",s:"7Road",k:"Megaspeed's old parent",x:.95,y:.08,nx:.95,ny:.42,g:"own",st:"r",role:"Hong Kong-listed gaming company whose Singapore subsidiary became Megaspeed in 2023.",what:["Century Huatong holds a stake in it (Reuters).","Its December 2024 filing names Huang Yu as ultimate controller of Wuxi Feiye."],why:"It is the hinge between the China network and Megaspeed."},
+{id:"lzc",l:"Shanghai Longteng Zhisuan Cloud",s:"Longteng Cloud",d:"Longteng Zhisuan Cloud",k:"new cloud firm (Dec 2025)",x:.1,y:.55,nx:.05,ny:.28,g:"co",st:"c",role:"Computing-cloud company (上海珑腾智算云) registered on 31 December 2025.",what:["Sayari shows it 100% owned by Shanghai Yunxi Investment, the family holding firm.","Registered weeks before the sister reportedly gave up majority control of other network companies in early 2026."],why:"New companies appearing as old ones change hands is a pattern to watch in any restructuring under scrutiny.",sy:"ll1lGAjozvKMWWVOFI1OoA"},
+{id:"wuhu",l:"Wuhu Century Longteng",s:"Wuhu Longteng",d:"Wuhu Longteng",k:"inland data centre",x:.3,y:.68,nx:.05,ny:.42,g:"co",st:"r",role:"Data-centre company in Wuhu, Anhui province, about 300 km inland from Shanghai.",what:["Majority-owned by Huang Yu through investment vehicles until early 2026 (Reuters).","In April 2026 pledged 252 AI computing modules to Ping An Bank as collateral for a $70m loan; the documents did not say where the servers are."],why:"Loan collateral records reveal hardware that customs records cannot see."},
+{id:"lt",l:"Shanghai Century Longteng",s:"Century Longteng",d:"Century Longteng",k:"data-centre operator",x:.5,y:.52,nx:.5,ny:.36,g:"co",st:"c",role:"Shanghai data-centre operator (上海世纪珑腾数据科技), registered July 2021.",what:["Founded Century Litong in June 2023 and exited in June 2024. Kang Wei was named its executive director in 2022.","Sayari shows it owns 34% of a Shanghai cybersecurity firm and 8.7% of Shanghai Shuoyao Technology."],why:"It is the operating core of the network, linking family holding firms to computing rental.",sy:"CIaZZC3k1x5vuIHpIE-48g"},
+{id:"westone",l:"Westone (Shanghai) Network Security",s:"Cyber firm",d:"Cyber firm",k:"34% held",x:.7,y:.56,nx:.3,ny:.5,g:"co",st:"c",role:"Shanghai cybersecurity company (卫士通(上海)网络安全技术).",what:["Sayari shows Century Longteng holding 34%.","Sayari flags it as owned by a firm on the US Defense Department's list of Chinese military companies and by a Chinese state-owned company."],why:"A stake in a military-linked cybersecurity firm is exactly the kind of tie export-control officials look for.",sy:"8Y-5_wyiUjHrW5vMUj7hQA"},
+{id:"shuoyao",l:"Shanghai Shuoyao Technology",s:"Shuoyao",d:"Shuoyao",k:"8.7% held",x:.92,y:.56,nx:.95,ny:.56,g:"co",st:"r",role:"Shanghai technology company (上海硕曜科技).",what:["Sayari shows Century Longteng holding 8.7%.","Bloomberg called a company of this name 'something of Megaspeed's Chinese corporate twin', with job ads for Nvidia H100 and H200 work. The name match is strong but not proven to be the same company."],why:"If confirmed, it would link the China network directly to Megaspeed's operations.",sy:"6Pr8yRdrOHr7K9y1PlNxGQ"},
+{id:"mega",l:"Megaspeed network (Southeast Asia)",s:"Megaspeed",d:"Megaspeed network",k:"see Follow the chips",x:.06,y:.8,nx:.05,ny:.62,g:"co",st:"c",role:"Megaspeed and its subsidiaries in Singapore, Malaysia, Indonesia and Thailand.",what:["The Information reported some Nvidia hardware first bought by Speedmatrix later reached Century Litong.","Megaspeed's old parent, 7Road, is part-owned by Century Huatong."],why:"This is where the two maps join."},
+{id:"litong",l:"Shanghai Century Litong",s:"Century Litong",d:"Century Litong",k:"AI computing rental",x:.5,y:.8,nx:.5,ny:.72,g:"co",st:"c",role:"Shanghai AI computing-rental company (上海世纪利通数据服务), registered 1 June 2023.",what:["Became an Nvidia Cloud Partner in October 2023. Signed five leases in 2024 for up to 512 servers worth about $200m; four list the Yangtze River Delta supercomputing centre as location (Reuters).","Customers have included a unit of the state-owned China Electronics Technology Group (The New York Times). Sayari shows Jiangsu Lettall as its 100% owner."],why:"A Chinese firm with Nvidia's own partner badge, renting computing to a military-linked state group, is the policy dilemma in one company.",sy:"pPM6HYCscQuwPr9d6ecmPA"},
+{id:"lettall",l:"Jiangsu Lettall Electronic",s:"Lettall",d:"Jiangsu Lettall",k:"listed TV-parts maker",x:.7,y:.96,nx:.95,ny:.72,g:"own",st:"c",role:"Shanghai-listed maker of television parts (江苏利通电子).",what:["Agreed to invest ¥450m for 90% of Century Litong in 2023 and owned all of it by 2024 (company filing, reported).","Guaranteed Century Litong's equipment leases with financial institutions (Reuters)."],why:"A listed manufacturer pivoting into AI computing brings outside investors' money into the network.",sy:"Dnw8jAeEFnYKyF7gXRK96g"},
+{id:"ncl",l:"New Century Lettall Data Service (Hong Kong)",s:"New Century Lettall",d:"New Century Lettall",k:"Hong Kong trader",x:.26,y:.9,nx:.14,ny:.82,g:"co",st:"r",role:"Hong Kong company (新世紀利通數據服務), registered 16 September 2025, at an address in Jardine House.",what:["In April 2026 Nvidia applied to sell it more than 40,000 H200 chips (US lawmakers' release, via The New York Times). Its ownership history traces partly to a firm controlled by Huang Yu.","Sayari customs records show about 197 shipments from it to Indonesian importers."],why:"A months-old Hong Kong firm tied to the family was in line for tens of thousands of licensed chips.",sy:"R86Kg5xb-NPNrVN3WmJP-w"},
+{id:"yrd",l:"Yangtze River Delta AI supercomputing centre",s:"Shanghai centre",d:"Yangtze River Delta centre",k:"$6.3bn Shanghai site",x:.82,y:.8,nx:.5,ny:.9,g:"co",st:"r",role:"Large AI supercomputing centre in Shanghai developed by Century Huatong.",what:["Bloomberg found 193 servers pledged as collateral there in January 2025, including Supermicro servers with banned Nvidia H100 and H200 chips and Dell servers with H800 chips.","Inventories list more than 10,000 Nvidia networking cards at the facility (Reuters)."],why:"Banned chips inside China, documented by China's own loan registry: the clearest evidence that controls leaked."}
+],
+E:[["alice","huangyu","ppl",0,"sisters"],["kangw","alice","ppl",0,"partner"],["alice","yunxi","own",0,"held 99% until 2017"],["huangyu","yunxi","own",0,"took over after 2017"],["huangyu","feiye","own",0,"ultimate controller (7Road filing)"],["yunxi","lzc","own",0,"100%"],["feiye","lt","own",0,"27% in 2023 (former)"],["songj","lt","own",0,"former 10%"],["huatong","lt","own",0,"100% today"],["huatong","road7","own",0,"stake"],["huangyu","wuhu","own",0,"majority until early 2026"],["lt","litong","own",0,"founder; exited June 2024"],["lettall","litong","own",0,"100% since 2024"],["lt","westone","own",0,"34%"],["lt","shuoyao","own",0,"8.7%"],["huangyu","ncl","own",1,"ownership history traces to her firm"],["road7","mega","own",0,"former parent of Megaspeed"],["kangw","lt","ppl",0,"executive director (2022)"],["kangw","yrd","ppl",1,"reported project president"],["mega","litong","chips",1,"some hardware reached Litong (reported)"],["litong","yrd","chips",0,"leased servers located here"],["huatong","yrd","chips",0,"developer"]]
+});
+
+/* ---------- lenses ---------- */
+const L=[
+{k:"ns",t:"National security and export controls",lv:"h",p:"The US bans its best AI chips from China so they cannot boost China's military. Chips that leak through other countries weaken that wall.",w:"AI is now treated as a military technology. If controls leak, the US loses its main lever over how fast China's AI, including military AI, advances.",ev:["About 45% of the AI computing power China can use may come from smuggling and remote rental, more than China's own chip industry has produced (Institute for Progress estimate, via The Substrate).","Nvidia's general counsel emailed the Commerce Department agents investigating Megaspeed in August 2025, citing permission from the agency's head; the case later moved to the Justice Department (The New York Times).","The 23 November blacklisting only bars exports from the US; most Nvidia chips are made in Taiwan, so critics call it more symbolic than effective."],sig:"New rules on remote rental; the outcome of the Megaspeed criminal case.",q:"Can export controls work while renting chips to Chinese firms from data centres next door stays legal?"},
+{k:"ci",t:"Insider threat and counterintelligence",lv:"h",p:"Spy agencies target the people who run strategic companies, not just their computers. A personal relationship can become a security gap.",w:"As AI firms become national assets, their leaders become intelligence targets. Companies and governments must protect executives the way they protect secrets.",ev:["US officials told The New York Times that Huang was captured on electronic surveillance aimed at Alice Huang, and that Taiwan monitored her visits from 2024 at US request.","Senator John Cornyn asked whether the Federal Bureau of Investigation (FBI) had warned Huang of the risk in a 'defensive briefing', and if so whether he ignored it.","Officials told Congress on 24 November there was no evidence China's Ministry of State Security directed the affair, and the Wall Street Journal reported no sign she disclosed significant intelligence."],sig:"Whether Nvidia sets up an executive counterintelligence programme; answers on the FBI briefing.",q:"How should companies that build strategic technology protect their leaders without intruding on private life?"},
+{k:"sh",t:"Shell companies and hidden ownership",lv:"h",p:"A shell company exists mostly on paper. It can hide who is really in charge or where goods really go.",w:"Every control on chips, money or sanctions depends on knowing the real buyer. Shells defeat that at almost no cost.",ev:["Megaspeed changed hands from an offshore company in Alice Huang's name to a weeks-old Singapore firm, then became an Nvidia Cloud Partner four days later.","Sayari shows a subsidiary director at a newsagent's address in rural Australia, and several directors flagged for holding unusually many company roles.","In China, ownership passed from Alice Huang to her sister and through holding firms at mass-registration addresses."],sig:"Whether chip sellers adopt bank-style checks on cloud partners' true owners.",q:"Should chip sellers have to verify their customers' real owners the way banks must?"},
+{k:"gv",t:"Company governance",lv:"h",p:"The board is meant to supervise the CEO for shareholders. Here it had no independent chair until the crisis and changed its mind within a week.",w:"Boards are the main check on powerful founders. If they fold under pressure, investors and the public lose that check.",ev:["Board chair Harvey Jones said on 17 November the board 'does not intend to reinstate' Huang; six days later it did, citing 'input from senior levels' of the US government.","The reversal came before Huang had answered Congress and before the board's own investigation had finished; it has not named the officials who gave its input.","A reported second relationship with a direct report (unconfirmed) raises conflict-of-interest questions."],sig:"Whether the independent investigation is published; whether a deputy CEO is named.",q:"Can a founder-led board discipline its founder?"},
+{k:"pol",t:"Political intervention: the Trump factor",lv:"h",p:"The US President personally pushed a private company's board to rehire its CEO. Supporters say he protected a national asset; critics say it blurs the line between government and business.",w:"When governments pick company leaders, markets and foreign partners start treating firms as arms of the state, and open investigations become harder to trust.",ev:["Trump told CNBC: 'I spoke to them… and I convinced them.' He said the board 'did ask for assurance on the national security threat' and 'we gave them assurance', and that the stock's fall 'probably' influenced him.","Financial ties critics point to: Nvidia gave $25m to Trump's White House ballroom; Trump disclosed at least $12m of Nvidia stock; since December 2025 the US takes a 25% cut of approved H200 sales to China.","Mixed signals: Trump called Huang 'exonerated', but the board says its investigation will run to the end, and Attorney General Todd Blanche declined to say Huang had been cleared.","Pushback from both parties: Republicans Cornyn ('No national security risk? Based on what?'), Curtis, Bacon and Ricketts; Democrats Warren ('reckless') and Schumer."],imp:["Board independence: the board credits government 'input' for a decision it had ruled out six days earlier.","Investigation credibility: once the President says the matter is closed, the Justice Department, regulators and the board's probe must work harder to look independent.","'Too big to fail': the American Economic Liberties Project argued Nvidia is now treated as too important to discipline.","Political-patron risk: Nvidia's leadership now also depends on one politician; a change of administration could flip support into pressure.","Abroad: foreign customers may read Nvidia as an arm of US policy, inviting retaliation."],pro:["Huang has not been charged, and officials told Congress there was no evidence Chinese intelligence directed the affair.","Thousands of employees and 185,000+ petition signers asked for his return; the market added about 30% on the day.","Trump and Vice President JD Vance reportedly saw Huang as vital to US AI competitiveness; Trump said 'it's a threat to lose him'."],sig:"Which officials gave the board 'input'; congressional investigations from January 2027.",q:"When a government is a company's regulator, revenue partner and cheerleader at once, who checks whom?"},
+{k:"km",t:"Key-person risk",lv:"h",p:"Key-person risk is when a company depends so much on one person that losing them could hurt it badly.",w:"Nvidia supplies most of the world's AI computing. If one person's exit can move its value by a trillion dollars, the whole AI industry carries that risk.",ev:["The company's value swung by roughly a trillion dollars between his exit and return (see the Timeline tab).","He has about 60 direct reports and no named successor; Nvidia's own annual report lists dependence on its long-standing management as a risk.","After returning he reportedly told staff Nvidia does not need a succession plan; the stock fell 6% that day."],sig:"A named successor or chief operating officer.",q:"What happens to AI progress when the most important supplier depends on one founder?"},
+{k:"ai",t:"AI development dependency",lv:"h",p:"Nearly every big AI lab runs on Nvidia chips, and Nvidia depends on one manufacturer in Taiwan. A shock anywhere in this chain is felt by everyone.",w:"Concentration gives a few firms, and the governments around them, outsized power over who can build advanced AI and how fast.",ev:["Taiwan Semiconductor Manufacturing Company (TSMC) makes virtually all of Nvidia's leading-edge chips; Nvidia reportedly booked about half or more of TSMC's advanced chip-packaging capacity for 2026.","High-bandwidth memory, a key component, comes mainly from SK Hynix, with Micron and Samsung, and was reported sold out through 2026.","Nvidia guaranteed up to $118bn of partners' data-centre obligations as of October 2026, $105bn of it for one Ohio campus leased to OpenAI (Nvidia filing)."],sig:"Output at TSMC's Arizona plants; second suppliers for packaging and memory.",q:"Is the AI industry building on a single point of failure, and who pays if it breaks?"},
+{k:"hr",t:"Human rights and misuse",lv:"m",p:"Powerful chips can be used to watch and control people, and the minerals inside them can come from war zones.",w:"The same technology that powers helpful AI can power mass surveillance. Firms that supply it share responsibility for foreseeable misuse.",ev:["In 2020 US lawmakers asked Nvidia about its chips powering a supercomputer used to monitor Uyghurs in Xinjiang (Congressional-Executive Commission on China).","Alibaba, Megaspeed's anchor customer, co-founded Zhejiang Lab, whose researchers worked on automating cyberattacks; Century Litong's customers included a unit of a state military-electronics group.","Global Witness (June 2026) found minerals from armed-group mines in the Democratic Republic of Congo may reach supply chains linked to Nvidia."],sig:"Mandatory, not voluntary, chip location tracking; audits of rented-compute customers.",q:"Who is responsible for how AI computing is used once it is rented by the hour to unknown users?"},
+{k:"et",t:"Ethics and workplace culture",lv:"m",p:"Beyond the law: how a company treats its staff, its critics and investigators shows its culture.",w:"Culture decides whether problems are reported early or buried. In a firm this powerful, silence has industry-wide costs.",ev:["The New York Times (20 November) reported two decades of public humiliation of staff by Huang; a former human resources head who objected was fired and later got a confidential settlement of over $1m. Huang denied those claims at the time.","For years Huang said there was 'no evidence' of chip diversion; Nvidia called Anthropic's smuggling warnings 'tall tales' (May 2025).","The Information reported Nvidia tried to sideline think-tank critics of chip exports."],sig:"The board's findings on conduct; senior staff departures.",q:"When one firm controls a scarce resource, do customers and critics feel free to speak up?"},
+{k:"fi",t:"Financial reporting and disclosure",lv:"m",p:"Investors rely on honest numbers. Investigators now ask whether Nvidia's reports showed the China risk clearly.",w:"If investors could not see where chips ended up, markets mispriced the risk, and researchers relying on company reports were misled too.",ev:["Reuters reported on 20 November that staff at the Securities and Exchange Commission (SEC), the US markets regulator, are examining potential accounting issues; no wrongdoing is established.","California's attorney general subpoenaed Nvidia on 19 November over possible chip transfers to China and investor disclosures; shareholders filed a class action on 9 November.","Nvidia reports sales by customer headquarters, not shipping location; the Financial Times reported about $104bn of 2025 revenue booked through its Singapore unit."],sig:"Nvidia's quarterly report (Form 10-Q), due about 4 December.",q:"Should chip companies report where chips end up, not just who paid?"}
+];
+const lensName=Object.fromEntries(L.map(x=>[x.k,x.t]));
+const tiles=document.getElementById("tiles"),lensd=document.getElementById("lensd");
+tiles.innerHTML=L.map((x,i)=>`<button type="button" class="${x.lv==="h"?"hi":""}" data-k="${x.k}" aria-pressed="${i===0}"><span>${esc(x.t)}</span><span class="lvl ${x.lv}">${x.lv==="h"?"High":"Medium"}</span></button>`).join("");
+function lens(k){const x=L.find(l=>l.k===k);tiles.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k?"true":"false"));
+lensd.innerHTML=`<span class="lvl ${x.lv}">${x.lv==="h"?"High risk":"Medium risk"}</span><h3>${esc(x.t)}</h3><p class="lead">${esc(x.p)}</p><p class="why"><strong>Why it matters:</strong> ${esc(x.w)}</p>${x.imp?`<div class="two"><div><h4>What happened</h4>${ul(x.ev)}</div><div><h4>Perceived impact and governance concerns</h4>${ul(x.imp)}<h4>The case made for the intervention</h4>${ul(x.pro)}</div></div>`:`<h4>The evidence</h4>${ul(x.ev)}`}<div class="two"><div><h4>Signal to watch</h4><p>${esc(x.sig)}</p></div><div><h4>Foresight question</h4><p><strong>${esc(x.q)}</strong></p></div></div>`;
+lensd.style.animation="none";void lensd.offsetWidth;lensd.style.animation="rise .28s ease both"}
+tiles.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){lens(b.dataset.k);lensd.scrollIntoView({block:"nearest",behavior:"smooth"})}});
+lens("ns");
+
+/* ---------- timeline ---------- */
+const SHORT={ns:"National security",ci:"Counterintelligence",sh:"Shell companies",hr:"Human rights",et:"Ethics",gv:"Governance",pol:"Trump factor",km:"Key-person",ai:"AI dependency",fi:"Financial"};
+const T=[
+["2020","Lawmakers ask Nvidia about chips in a Xinjiang surveillance supercomputer","After a New York Times report, the Congressional-Executive Commission on China writes to Nvidia and Intel.",["hr"],"r",0],
+["Oct 2022","US bans top AI chips for China","Nvidia designs slower versions for China; the gap is closed in October 2023 and a further cut-down chip follows.",["ns"],"c",0],
+["Mar 2023","Offshore firm in Alice Huang's name buys 7Road International","The Singapore gaming subsidiary is renamed Megaspeed. She is its director until November.",["sh"],"c",0],
+["Jun 2023","Century Litong set up in Shanghai to rent AI computing","Founded by Century Longteng, 27% owned at the time by the sister's firm; it becomes an Nvidia Cloud Partner in October.",["sh","ns"],"r",0],
+["Nov 2023","Megaspeed moves to a weeks-old owner; Cloud Partner badge four days later","Swiftdata, owned by Tan Yong Pong, buys Megaspeed (Bloomberg).",["sh","gv"],"r",0],
+["Dec 2023","Huang meets Alice Huang in Singapore and announces a Malaysian data centre","Speedmatrix later runs Nvidia chips for Alibaba at that Johor site (The New York Times).",["ns"],"r",0],
+["2024","Megaspeed's balance sheet goes from $33m to $3bn","Alibaba's Singapore unit lends to Speedmatrix, taking its whole business as collateral (Financial Times).",["fi","sh"],"r",0],
+["Jun 2024","Photographed together at a Taipei bar during Computex, a trade show","Weeks later multimillion-dollar Nvidia shipments to Megaspeed begin.",["ci","gv"],"r",0],
+["Sep 2024","US official finds Nvidia gear still in boxes at a Megaspeed site","Unpacked gear can mean equipment is staged for inspection before moving on.",["ns"],"r",0],
+["Jan 2025","Banned Nvidia servers pledged as collateral at a Shanghai supercomputing centre","Found in China's central-bank loan registry by Bloomberg.",["ns","sh"],"r",0],
+["Feb 2025","Singapore opens false-declaration probe into server buyers","Megaspeed and its controllers are among those investigated.",["sh","ns"],"c",0],
+["May 2025","Huang: 'no evidence of any AI chip diversion'","Nvidia calls Anthropic's smuggling claims 'tall tales'.",["et"],"c",0],
+["Jun 2025","Nvidia puts Megaspeed on its 'no sell' list","After a Commerce Department request for records.",["ns"],"c",0],
+["Aug 2025","Nvidia and AMD agree to give the US 15% of their China chip sales","An almost unprecedented revenue-sharing deal between government and company.",["pol","ns"],"r",0],
+["Aug 2025","Nvidia's top lawyer contacts the agents investigating Megaspeed","The case is later transferred to the Justice Department.",["et","gv"],"r",0],
+["Oct 2025","Huang acknowledges an Nvidia gift to Trump's White House ballroom","The Washington Post later reports it was $25m.",["pol","gv"],"r",0],
+["Dec 2025","US allows H200 sales to China, with a 25% cut for the government","Announced by Trump after heavy lobbying by Nvidia.",["ns","pol"],"c",0],
+["Feb 2026","Singapore bars Alice Huang from re-entry","Insufficient evidence on false declarations, but she gave inaccurate information, police say.",["ns","ci"],"c",0],
+["Mar 2026","Supermicro co-founder charged over $2.5bn of servers to China","Pleads not guilty; trial moved to March 2027.",["ns"],"c",0],
+["May–Nov 2026","Trump approves action on chip diversion three times; Commerce stalls","Axios, citing six sources; Commerce Secretary Howard Lutnick warned of a trade war.",["pol","ns"],"r",0],
+["Jun 2026","Conflict minerals may reach Nvidia supply chains","Global Witness investigation into Rwanda and the Democratic Republic of Congo.",["hr"],"r",0],
+["30 Oct 2026","China calls the spy claims 'groundless speculation'","Foreign ministry response to The New York Times's first report.",["ci"],"c",0],
+["8 Nov 2026","Huang admits an affair; board opens independent investigation","It says it has no reason to believe secrets were compromised.",["gv"],"c",1],
+["9 Nov","Shareholder class action filed; stock −4.3%","China's foreign ministry again rejects the spy allegation.",["fi","km"],"c",1],
+["10 Nov","Board hires former acting US Attorney Joon Kim and law firm Wachtell Lipton","Signals the probe is not a rubber stamp.",["gv"],"c",1],
+["11 Nov","The New York Times reports a second relationship, with a direct report","Kimberly Powell, head of healthcare. Not confirmed by Huang, Powell or Nvidia.",["gv"],"a",1],
+["12 Nov","Huang resigns as CEO, president and director","Chief financial officer Colette Kress becomes interim CEO; Harvey Jones becomes the board's first chair.",["km","gv"],"c",1],
+["16 Nov","Justice and Commerce departments confirm a criminal investigation of Megaspeed","",["ns"],"c",1],
+["17 Nov","Record quarter ($115.8bn revenue); board says no return","The Wall Street Journal reports a Securities and Exchange Commission probe the same day.",["fi","gv"],"c",1],
+["18 Nov","Alibaba linked to a military-linked AI lab","Zhejiang Lab; unclear whether Megaspeed chips reached it.",["hr","ns"],"r",1],
+["18–19 Nov","Trump meets Xi Jinping in Shenzhen, then gets more involved","Reports describe a push for Huang's return led by Trump and Vice President JD Vance.",["pol"],"r",1],
+["19 Nov","California subpoenas Nvidia","Nvidia had applied to sell 40,000+ H200s to a Hong Kong firm tied to the family network.",["fi","ns"],"c",1],
+["20 Nov","Workplace investigation published; Securities and Exchange Commission accounting report; stock −14%","Shares close at $125.53.",["et","fi"],"r",1],
+["22 Nov","Report: Alice Huang was in contact with a Chinese intelligence officer, 2025–26","Trump publicly urges Huang's reinstatement the same day.",["ci","pol"],"r",1],
+["23 Nov","Board reinstates Huang; Megaspeed blacklisted the same day","Unanimous vote after US government input; stock +31%. Trump: 'I convinced them.'",["gv","km","ns","pol"],"c",1],
+["24 Nov","Officials tell Congress: no evidence China's intelligence service directed the affair","Huang reportedly tells staff Nvidia needs no succession plan; stock −6%.",["km","ci"],"r",1],
+["25 Nov","Reuters: Huang-linked firms raised loans against $270m of AI servers in China","From China's central-bank credit registry.",["ns","sh"],"r",1],
+["1 and 3 Dec 2026","Huang's closed-door interviews with House committees","Scheduled. How much did Nvidia know about Megaspeed, and when?",["gv","ci","ns"],"s",2],
+["2 Dec","Nvidia general counsel Tim Teter before the same committees","Scheduled. Why did Nvidia's lawyer contact the investigators?",["et","gv"],"s",2],
+["About 4 Dec","Nvidia's quarterly report (Form 10-Q) due","Estimated date. Will disclosures describe China and diversion risk differently?",["fi"],"s",2],
+["Jan 2027","Democrats take control of both chambers of Congress","Senator Elizabeth Warren is set to chair the Senate Banking Committee, with subpoena power; Senator Chuck Schumer promises investigations.",["pol","ns","gv"],"s",2],
+["Mar 2027","Trial of Supermicro co-founder Wally Liaw","How do diversion schemes beat compliance checks?",["ns"],"s",2]
+];
+let tlL="all",tlW="all";
+const tlw=document.getElementById("tlw"),tll=document.getElementById("tll");
+tlw.innerHTML=[["all","Whole story"],["0","Build-up (2020–Oct 2026)"],["1","Crisis weeks"],["2","Coming up"]].map(([k,t])=>`<button type="button" data-w="${k}" aria-pressed="${k==="all"}">${esc(t)}</button>`).join("");
+tll.innerHTML=[["all","All lenses"],...L.map(x=>[x.k,SHORT[x.k]])].map(([k,t])=>`<button type="button" data-l="${k}" aria-pressed="${k==="all"}">${esc(t)}</button>`).join("");
+const stTag={c:["t-c","confirmed"],r:["t-r","reported"],a:["t-a","alleged"],s:["t-s","scheduled"]};
+function drawTL(){document.getElementById("tl").innerHTML=T.map(e=>{const show=(tlL==="all"||e[3].includes(tlL))&&(tlW==="all"||String(e[5])===tlW);return `<li class="${e[5]===1?"hot":e[5]===2?"next":""}"${show?"":" hidden"}><span class="d">${esc(e[0])}</span> <span class="tag ${stTag[e[4]][0]}">${stTag[e[4]][1]}</span><br><strong>${esc(e[1])}</strong>${e[2]?`<br><span>${esc(e[2])}</span>`:""}<div class="who">${e[3].map(k=>esc(SHORT[k])).join(" · ")}</div></li>`}).join("")}
+tlw.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;tlW=b.dataset.w;tlw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));drawTL()});
+tll.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;tlL=b.dataset.l;tll.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));drawTL()});
+drawTL();
+const MV=[["5 Nov","Before the scandal: worries about AI spending",-9,"−$445bn|est.",1],["9 Nov","Affair admitted, board probe; chip stocks overall +7%",-4.3,"−$250bn|reported",0],["10 Nov","Probe widens",-5.5,"−$235bn|est.",0],["12 Nov","Huang resigns (reported as 'over 13%')",-13,"−$545bn|est.",0],["20 Nov","Report of a Securities and Exchange Commission accounting probe",-14,"−$490bn|reported",0],["23 Nov","Board reinstates Huang",31,"+$940bn|est.",0],["24 Nov","'No succession plan needed'",-6,"−$240bn|est.",0]];
+document.getElementById("moves").innerHTML=MV.map(([d,t,v,m,c])=>`<div class="mv${c?" ctx":""}"><span><strong>${esc(d)}</strong><br><span class="small${c?"":" mute"}">${esc(t)}</span></span><span class="bar" aria-hidden="true"><i style="${v<0?`right:50%;width:${Math.abs(v)/31*50}%;background:${c?"var(--mute)":"var(--bad)"}`:`left:50%;width:${v/31*50}%;background:var(--ok)`}"></i></span><b class="${c?"":v>0?"up":"dn"}">${v>0?"+":"−"}${Math.abs(v)}%</b><span class="val ${v>0?"up":"dn"}" style="color:${c?"var(--mute)":v>0?"var(--ok)":"var(--bad)"}">≈ ${esc(m.split("|")[0])}<small>${esc(m.split("|")[1])}</small></span></div>`).join("");
+
+/* ---------- players ---------- */
+const INC=[["White House","A strong US AI champion, rising markets, chip-sales revenue","Keeps a close ally running a company it calls vital","Accusations of favouritism; investigations by both parties"],["Nvidia's board","Stability, share price, avoiding blame","Ends the slide in the stock; government cover for the decision","Looks less independent; liability if the probe finds problems"],["Shareholders","The value of their shares","About +30% on the day","Key-person and political-patron risk remain"],["Employees","Familiar leadership; the value of their stock","Many signed letters asking for his return","Questions about culture and conduct go unresolved"],["Congress","Answers, and tighter export controls","Little: both parties criticised the move","Must pass laws to change the rules"],["Beijing","Access to advanced chips, but also self-reliance","A CEO who lobbies against export limits stays in charge","Its firms are pushed to buy Chinese chips instead"],["Alibaba and Chinese AI firms","Computing power at any price","Remote rental remains legal for now","Megaspeed's channel and Alibaba's Apex unit are blacklisted"],["Rival chipmakers and AI labs","A fair share of supply; open debate","Supply stays predictable","One supplier's leverage over them grows"]];
+document.querySelector("#inc tbody").innerHTML=INC.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+/* ---------- watch ---------- */
+const WA=[["1 and 3 Dec 2026","Huang's closed-door interviews with three House committees","How much did Nvidia know about Megaspeed, and when?"],["2 Dec 2026","General counsel Tim Teter before the same committees","Why did Nvidia's lawyer contact the investigators?"],["About 4 Dec 2026","Nvidia's quarterly report (Form 10-Q)","Do disclosures now describe China and diversion risk differently?"],["January 2027","Democrats take both chambers; Senate Banking Committee gains subpoena power under Warren","Will Congress close the remote-rental loophole and investigate the White House's role?"],["March 2027","Trial of Supermicro co-founder Wally Liaw","How do diversion schemes beat compliance checks?"],["Open","The board's independent investigation (Wachtell Lipton)","Will findings be published, and will governance change?"],["Open","Justice Department criminal case on Megaspeed","Will anyone be charged, and will chip counts be made public?"]];
+document.querySelector("#watch tbody").innerHTML=WA.map(r=>`<tr><td style="white-space:nowrap"><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+/* ---------- quiz ---------- */
+const Q=[
+["A company receives a priority-buyer badge from the world's top chipmaker four days after it changes owner.","sh",["gv","ns"],"Ask: who checked the new owner, and why was speed more important than checks?"],
+["The registered director of a chip-buying firm's subsidiaries gives a small-town newsagent and lottery shop as his address.","sh",["ns"],"Ask: who actually runs the company day to day, and where?"],
+["Most servers a Malaysian firm bought came from the US arm of a Chinese company on a US blacklist.","ns",["sh"],"Ask: does the law look at where a seller is registered, or who controls it?"],
+["US intelligence reportedly picked up a top CEO on surveillance aimed at someone close to him.","ci",["gv"],"Ask: was he warned, and what safeguards did the company have for its leaders?"],
+["The board says it will not bring the CEO back, then reverses itself six days later after input from the White House.","gv",["pol","km"],"Ask: what new facts arrived in those six days, and who supplied them?"],
+["A head of government says he 'convinced' a company's board to rehire its CEO, while the government takes 25% of that company's approved chip sales to China.","pol",["gv","ns"],"Ask: can the investigations still open now be seen as independent?"],
+["The CEO has about 60 direct reports and no named successor.","km",["gv"],"Ask: who could run the company tomorrow, and does the market believe it?"],
+["One company in Taiwan makes virtually all of the leading-edge chips, and one customer books about half its advanced packaging.","ai",["ns"],"Ask: what happens to every AI lab if that factory stops for a month?"],
+["A Shanghai firm with the chipmaker's own partner badge rents computing to a unit of a state military-electronics group.","hr",["ns"],"Ask: what checks exist on who uses rented computing, and for what?"],
+["A former human resources chief who objected to how the CEO treated staff was fired and later paid over $1m in a confidential settlement.","et",["gv"],"Ask: did the board know, and what stops it happening again?"],
+["Sales are reported by where customers are headquartered, and about $104bn of revenue was booked through a Singapore unit.","fi",["ns"],"Ask: could investors tell how much hardware physically ended up in or near China?"]
+];
+let qi=0,score=0,done=false;const quiz=document.getElementById("quiz");
+function drawQ(){if(qi>=Q.length){quiz.innerHTML=`<p><strong>You finished: ${score} of ${Q.length} right on the first try.</strong></p><p>Notice how often one fact touched two or three lenses. That overlap is the point: real risks travel together.</p><button type="button" id="qr">Start again</button>`;document.getElementById("qr").addEventListener("click",()=>{qi=0;score=0;drawQ()});return}
+done=false;quiz.innerHTML=`<p class="small mute">Fact ${qi+1} of ${Q.length} · score ${score}</p><p class="fact">${esc(Q[qi][0])}</p><div class="opts">${L.map(x=>`<button type="button" data-k="${x.k}">${esc(SHORT[x.k])}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div>`;
+quiz.querySelectorAll(".opts button").forEach(b=>b.addEventListener("click",()=>answer(b)))}
+function answer(b){if(done)return;done=true;const [,k,also,ask]=Q[qi];const ok=b.dataset.k===k;if(ok)score++;quiz.querySelectorAll(".opts button").forEach(x=>{if(x.dataset.k===k)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+document.getElementById("fb").innerHTML=`<p><strong>${ok?"Right.":"Close, but the main lens is "+esc(lensName[k])+"."}</strong> It also touches ${also.map(a=>esc(lensName[a])).join(" and ")}.</p><p>${esc(ask)}</p><button type="button" id="qn">Next fact</button>`;document.getElementById("qn").addEventListener("click",()=>{qi++;drawQ()})}
+drawQ();
+
+/* ---------- precedents ---------- */
+const PR=[["Apple, October 2006", "The board kept Steve Jobs through an inquiry into backdated stock options", "The founder was seen as irreplaceable", "Shares rose 4.9% that day"], ["Wynn Resorts, February 2018", "Founder Steve Wynn resigned amid misconduct allegations", "Regulators and the press", "Founders can be removed, at a market cost"], ["Intel, June 2018", "CEO Brian Krzanich left over a past relationship with an employee", "Company conduct policy", "Shares fell the next day and were lower six months on"], ["McDonald's, November 2019", "CEO Steve Easterbrook dismissed over a relationship with an employee", "Company conduct policy", "Boards can act on conduct alone"], ["OpenAI, November 2023", "The board of the non-profit that controls OpenAI fired CEO Sam Altman, saying he had not been 'consistently candid' with it. The firing reflected tension between the board's safety-first mission and the push to commercialise fast. He was back within five days, and most of the board left.", "More than 700 of about 770 staff threatened to quit; Microsoft, the biggest investor, offered to hire them", "When staff and the key partner back the founder, boards fold"], ["Nvidia, November 2026", "Board accepted his resignation, ruled out a return, then reinstated him within 11 days", "The US President, who says he 'convinced' the board", "Government pressure is now a factor in corporate governance"]];
+document.querySelector("#prec tbody").innerHTML=PR.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+/* ---------- ledger ---------- */
+const LD=[["Huang had an extramarital affair with Alice Huang","Confirmed","Huang's email to staff, 8 November"],["Huang resigned 12 November and was reinstated 23 November","Confirmed","Nvidia's filings with the Securities and Exchange Commission"],["Trump personally pushed the board to reinstate Huang","Confirmed","Trump's own interview with CNBC, 23 November"],["Megaspeed and linked firms are on the US Entity List","Confirmed","Bureau of Industry and Security rule, 23 November"],["The Justice Department is running a criminal probe of Megaspeed","Confirmed","Joint Justice and Commerce statement, 16 November"],["Megaspeed's and the China network's ownership and directors","Records","Registry data from Singapore, Malaysia, Australia, Hong Kong and China, via Sayari"],["Megaspeed rented Nvidia computing to Alibaba from Southeast Asia","Reported","The New York Times, Financial Times, Wall Street Journal; legal under current rules if the owner is not Chinese-headquartered"],["Banned Nvidia servers sat in Shanghai as loan collateral","Reported","Bloomberg and Reuters, from China's central-bank credit registry"],["Alice Huang was in contact with Chinese intelligence","Alleged","Anonymous officials cited by The New York Times; no charges; China denies; Singapore says it never investigated her for espionage"],["Chips were physically smuggled into China via Megaspeed","Alleged","Airfreight records reported by The New York Times; Indonesian accounts conflict; Megaspeed denies"],["China's intelligence service directed the affair","Not supported","Officials told Congress on 24 November there was no evidence of this"],["A relationship with a direct report, Kimberly Powell","Alleged","The New York Times citing five former staff; not confirmed by those involved"],["Two decades of humiliation of staff","Reported","The New York Times interviews and court records; Huang denied a former human resources head's claims"],["The Securities and Exchange Commission is examining Nvidia's accounting","Reported","Reuters and the Wall Street Journal citing people briefed; the agency declined to comment"],["Trump dialled into a board meeting","Reported","Rolling Stone and The Hill, describing his CNBC remarks"],["Huang was 'exonerated'","Disputed","Trump's claim; the board says its investigation continues"],["The ballroom donation influenced Trump's support","Claimed by critics","Lawmakers' statements; no finding by any authority"]];
+const lc={"Confirmed":"t-c","Records":"t-c","Reported":"t-r","Alleged":"t-a","Disputed":"t-a","Not supported":"t-a","Claimed by critics":"t-a"};
+document.querySelector("#led tbody").innerHTML=LD.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="tag ${lc[r[1]]}">${esc(r[1])}</span></td><td class="small">${esc(r[2])}</td></tr>`).join("");
+
+/* ---------- glossary ---------- */
+const GL=[["Export controls","Government rules that stop certain goods, such as top AI chips, being sold to certain countries."],["Entity List","A US blacklist kept by the Commerce Department's Bureau of Industry and Security. Selling US technology to a listed company needs a licence, usually refused."],["Remote rental (the loophole)","Renting computing power over the internet from a data centre abroad. Often legal even when buying the chips would not be."],["Shell company","A company that exists mostly on paper, sometimes used to hide who is in charge or where goods go."],["Beneficial owner","The real person who ultimately owns or controls a company, behind any layers of holding firms."],["Nominee director","Someone named as a director on paper while others make the decisions."],["Cloud Partner","Nvidia's badge for approved cloud firms; it brings priority access to scarce chips."],["Server maker","A company that builds chips into complete computers (servers) for data centres, such as Aivres, Giga Computing or Supermicro."],["GPU","Graphics processing unit: the kind of chip Nvidia makes, now mainly used for AI."],["H100, H200, Blackwell","Names of Nvidia AI chip models and families, from older to newer."],["Key-person risk","The danger that losing one person badly hurts a company."],["Independent board","Directors meant to supervise the CEO on shareholders' behalf, free of the CEO's and outsiders' influence."],["Diversion","When goods sold legally to one buyer are passed on to a banned buyer."],["Dual-use","Technology with both everyday and military uses, like AI chips."],["Counterintelligence","Efforts to detect and stop foreign spying, including on company leaders."],["Defensive briefing","When the FBI warns a person they may be targeted by a foreign spy service."],["Form 10-Q","A company's required quarterly financial report to the Securities and Exchange Commission."],["Class action","A lawsuit brought by a group, here shareholders, who say they were harmed in the same way."],["Chip packaging and high-bandwidth memory","The two bottlenecks in making AI chips: joining chip parts together, and fast stacked memory."]];
+document.getElementById("gloss").innerHTML=GL.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("");
+
+/* ---------- sources ---------- */
+const S=[["Megaspeed (Wikipedia, citing The New York Times, Wall Street Journal, Financial Times, Bloomberg, Reuters)","https://en.wikipedia.org/wiki/Megaspeed"],["Alice Huang (executive) (Wikipedia)","https://en.wikipedia.org/wiki/Alice_Huang_(executive)"],["The Substrate: Jensen Huang, Megaspeed and export controls","https://www.the-substrate.net/p/whats-going-on-with-jensen-huang"],["The New York Times: Nvidia asked to sell chips to companies tied to Chinese military and Megaspeed","https://www.nytimes.com/2026/11/19/business/economy/nvidia-chips-commerce-china-huang.html"],["The New York Times: How Nvidia chips ended up within reach of China's military","https://www.nytimes.com/2026/11/18/technology/nvidia-alibaba-china-military.html"],["Reuters via WHTC: Alice Huang-linked firms listed $270m in AI servers in China","https://whtc.com/2026/11/25/exclusive-alice-huang-linked-firms-listed-270-million-in-ai-servers-in-china-records-show"],["Indiatimes: Huang Yu's Shanghai company trail","https://www.indiatimes.com/trending/what-is-alice-huangs-sister-hiding-huang-yus-shanghai-company-trail-leads-to-nvidias-network-amid-jensen-huang-alleged-affair-with-chinese-spy/articleshow/135728136.html"],["The Star: China dismisses report as 'groundless'","https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/30/china-dismisses-us-report-of-suspected-spy-targeting-nvidia-ceo-jensen-huang-as-groundless"],["The Online Citizen: China refutes spy claims, 9 November","https://news.theonlinecitizen.com/2026/11/09/china-refutes-nvidia-spy-claims-as-groundless-smear-after-jensen-huang-admits-affair-board-opens-probe"],["AIToolsReview: Beijing and H200 chips in Hong Kong (citing Reuters)","https://aitoolsreview.co.uk/insights/nvidia-h200-china-megaspeed-probe"],["24/7 Wall St.: the Entity List loophole","https://247wallst.com/cards/the-export-curb-on-megaspeed-only-bars-shipments-leaving-the-nvda-podcast-episode-01m874njk3depar213s3mwbs61"],["Tai Semicon: seven firms listed, including Alibaba's Apex","https://tai-semicon.medium.com/us-blacklists-megaspeed-and-6-others-why-export-controls-now-reach-even-cheap-commodity-chips-512e695d34b8"],["NBC News: ex-prosecutor to lead Nvidia probe","https://www.nbcnews.com/business/corporations/ex-prosecutor-probe-jensen-huang-chinese-spy-affair-nvidia-rcna608628"],["TechCity: Huang reinstated, what changed","https://www.techcityng.com/jensen-huang-reinstated-nvidia-ceo"],["InsiderFinance: reinstatement filing","https://www.insiderfinance.io/news/nvidia-reinstates-jensen-huang-as-ceo"],["BBC: Trump says he 'convinced' Nvidia","https://www.bbc.com/news/articles/cq5y1k8ez407o"],["CBS News: Trump spoke to Nvidia board","https://www.cbsnews.com/news/nvidia-jensen-huang-trump-comment-national-security-risk"],["Korea JoongAng Daily: 'I made the deal'","https://www.koreajoongangdaily.com/business/i-made-the-deal-trump-says-he-pushed-nvidia-to-bring-jensen-huang-back-as-ceo-after-meeting-with-xi-jinping/12987125"],["The Hill: Republicans decry White House involvement","https://thehill.com/homenews/senate/6237271-republicans-investigate-nvidia-national-security/amp"],["CNBC: Congress blasts reinstatement","https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-congress-trump.html"],["Implicator: lawmakers criticise; 1 December interview","https://www.implicator.ai/lawmakers-criticize-nvidia-huang-reinstatement"],["Yahoo/Fortune: Nvidia gave $25m to the ballroom","https://finance.yahoo.com/technology/ai/articles/jensen-huang-faces-congress-trump-201634761.html"],["PCMag: US to take 25% of H200 sales to China","https://au.pcmag.com/graphics-cards/114680/trump-nvidia-can-sell-h200-ai-chips-to-china-but-us-will-get-a-25-cut"],["Pearls & Irritations: Trump's Nvidia stock and pledges","https://pearlsandirritations.com/post/2026/11/trump-gets-nvidias-ceo-reinstated-now-democrats-want-answers"],["Fortune: 2 scandals, 1 destination","https://fortune.com/2026/11/10/2-scandals-1-destination-why-nvidia-cant-shake-china-smuggling-allegations"],["Fortune: Before Megaspeed, there was Supermicro","https://fortune.com/2026/11/12/jensen-huang-affair-megaspeed-supermicro-nvidia-smuggling-doj"],["IBTimes: report of second relationship","https://www.ibtimes.com.au/nvidia-board-meeting-jensen-huang-removal-1878446"],["Seoul Economic Daily: workplace report","https://en.sedaily.com/world/2026/11/21/jensen-huang-berated-nvidia-staff-for-20-years-nyt-reports"],["Vandata: SEC probe timeline","https://vandatateam.com/blog/nvidia-sec-probe"],["FinanceTrendWire: Nvidia's guarantees","https://financetrendwire.com/articles/nvidia-sec-accounting-probe-reuters-report-november-2026"],["Securities.io: California subpoena","https://www.securities.io/california-subpoenas-nvidia-over-china-chips-and-investor-disclosures"],["Lipi: market value after 20 November","https://lipi.com.np/news/nvidia-sec-accounting-probe-november-2026"],["Note: 9 November fall versus chip index","https://note.com/hirokimiyano/n/nda97726ac487?hl=en"],["Motley Fool: 24% fall during absence","https://www.fool.com/investing/2026/11/25/nvidia-s-jensen-huang-should-do-this-1-thing-now"],["Yahoo/TIKR: no succession plan","https://finance.yahoo.com/markets/stocks/articles/jensen-huang-vows-better-ceo-181139737.html"],["Yahoo Finance: past board reviews of CEOs","https://finance.yahoo.com/markets/stocks/articles/nvidia-board-just-opened-investigation-010700633.html"],["Quartz: OBON and the Supermicro case","https://qz.com/obon-corp-nvidia-chips-alibaba-smuggling-thailand-050826"],["Congressional-Executive Commission on China: letters on Xinjiang","https://www.cecc.gov/media-center/press-releases/chairs-ask-ceos-of-intel-and-nvidia-about-possible-involvement-in-human"],["Mining.com: conflict coltan (Global Witness)","https://www.mining.com/conflict-coltan-from-congo-linked-to-sony-microsoft-nvidia-supply-chains"],["AlphaOS: Nvidia's supply chain","https://alphaos.finance/answers/what-companies-are-in-nvidia-s-supply-chain"],
+["Sayari: Megaspeed International",SY("FN6-5HO_izVKgXRmQfy1jg")],["Sayari: Speedmatrix",SY("mT36ZKxU6CJ3k_iSvPbE7g")],["Sayari: Swiftdata",SY("suMpm_3sU-j4OqC5_21HYA")],["Sayari: Aivres Systems",SY("AyIzhROGRdxVhVGRWL0WnQ")],["Sayari: Kang Kai",SY("k5QS4OL7gu9HO0uOSh9mQA")],["Sayari: Shanghai Century Litong",SY("pPM6HYCscQuwPr9d6ecmPA")],["Sayari: Shanghai Century Longteng",SY("CIaZZC3k1x5vuIHpIE-48g")],["Sayari: Shanghai Longteng Zhisuan Cloud",SY("ll1lGAjozvKMWWVOFI1OoA")],["Sayari: Shanghai Yunxi Investment",SY("kJYBZY8uLEttQCKUYU93pA")],["Sayari: Wuxi Feiye Investment",SY("7R8Abr3ZsD6nZMWkMQiezA")],["Sayari: Jiangsu Lettall Electronic",SY("Dnw8jAeEFnYKyF7gXRK96g")],["Sayari: New Century Lettall Data Service",SY("R86Kg5xb-NPNrVN3WmJP-w")]];
+document.getElementById("srcs").innerHTML=S.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("");
+
+/* ---------- brief ---------- */
+const DQ=["Should a chip seller be responsible for where its chips end up after resale or rental? Where should the line be?","Renting computing power to Chinese firms from abroad is often legal. Should it be, and what would closing that gap cost cloud firms and researchers?","Was Nvidia's board right to reinstate Huang before its own investigation finished? What would you have needed to know?","Is it appropriate for a head of government to influence who runs a private company seen as strategically vital? Would your answer change with a different country or party in power?","How should researchers weigh anonymous intelligence claims against official denials?","Is dependence on one founder a governance failure, or the natural price of founder-led innovation?","Which single chokepoint in the AI supply chain worries you most, and why?","What responsibility do chip and cloud firms have for human-rights misuse of rented computing?","Compare this case with OpenAI in 2023. What is similar and different about outside pressure on boards?","What warning signs were visible before November 2026, and who should have acted on them?"];
+
+document.getElementById("copyb").addEventListener("click",async()=>{const m=document.getElementById("copym");try{await navigator.clipboard.writeText(document.getElementById("briefdoc").innerText);m.textContent="Copied."}catch(e){m.textContent="Copy was blocked here; select the text and copy it instead."}});
+
+show(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+[
+  {
+    "fact": "A company receives a priority-buyer badge from the world's top chipmaker four days after it changes owner.",
+    "answer": "sh",
+    "also": [
+      "gv",
+      "ns"
+    ],
+    "ask": "Ask: who checked the new owner, and why was speed more important than checks?"
+  },
+  {
+    "fact": "The registered director of a chip-buying firm's subsidiaries gives a small-town newsagent and lottery shop as his address.",
+    "answer": "sh",
+    "also": [
+      "ns"
+    ],
+    "ask": "Ask: who actually runs the company day to day, and where?"
+  },
+  {
+    "fact": "Most servers a Malaysian firm bought came from the US arm of a Chinese company on a US blacklist.",
+    "answer": "ns",
+    "also": [
+      "sh"
+    ],
+    "ask": "Ask: does the law look at where a seller is registered, or who controls it?"
+  },
+  {
+    "fact": "US intelligence reportedly picked up a top CEO on surveillance aimed at someone close to him.",
+    "answer": "ci",
+    "also": [
+      "gv"
+    ],
+    "ask": "Ask: was he warned, and what safeguards did the company have for its leaders?"
+  },
+  {
+    "fact": "The board says it will not bring the CEO back, then reverses itself six days later after input from the White House.",
+    "answer": "gv",
+    "also": [
+      "pol",
+      "km"
+    ],
+    "ask": "Ask: what new facts arrived in those six days, and who supplied them?"
+  },
+  {
+    "fact": "A head of government says he 'convinced' a company's board to rehire its CEO, while the government takes 25% of that company's approved chip sales to China.",
+    "answer": "pol",
+    "also": [
+      "gv",
+      "ns"
+    ],
+    "ask": "Ask: can the investigations still open now be seen as independent?"
+  },
+  {
+    "fact": "The CEO has about 60 direct reports and no named successor.",
+    "answer": "km",
+    "also": [
+      "gv"
+    ],
+    "ask": "Ask: who could run the company tomorrow, and does the market believe it?"
+  },
+  {
+    "fact": "One company in Taiwan makes virtually all of the leading-edge chips, and one customer books about half its advanced packaging.",
+    "answer": "ai",
+    "also": [
+      "ns"
+    ],
+    "ask": "Ask: what happens to every AI lab if that factory stops for a month?"
+  },
+  {
+    "fact": "A Shanghai firm with the chipmaker's own partner badge rents computing to a unit of a state military-electronics group.",
+    "answer": "hr",
+    "also": [
+      "ns"
+    ],
+    "ask": "Ask: what checks exist on who uses rented computing, and for what?"
+  },
+  {
+    "fact": "A former human resources chief who objected to how the CEO treated staff was fired and later paid over $1m in a confidential settlement.",
+    "answer": "et",
+    "also": [
+      "gv"
+    ],
+    "ask": "Ask: did the board know, and what stops it happening again?"
+  },
+  {
+    "fact": "Sales are reported by where customers are headquartered, and about $104bn of revenue was booked through a Singapore unit.",
+    "answer": "fi",
+    "also": [
+      "ns"
+    ],
+    "ask": "Ask: could investors tell how much hardware physically ended up in or near China?"
+  }
+]

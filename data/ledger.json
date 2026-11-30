@@ -1,0 +1,87 @@
+[
+  {
+    "claim": "Huang had an extramarital affair with Alice Huang",
+    "status": "Confirmed",
+    "basis": "Huang's email to staff, 8 November"
+  },
+  {
+    "claim": "Huang resigned 12 November and was reinstated 23 November",
+    "status": "Confirmed",
+    "basis": "Nvidia's filings with the Securities and Exchange Commission (SEC)"
+  },
+  {
+    "claim": "Trump personally pushed the board to reinstate Huang",
+    "status": "Confirmed",
+    "basis": "Trump's own interview with CNBC, 23 November"
+  },
+  {
+    "claim": "Megaspeed and linked firms are on the US Entity List",
+    "status": "Confirmed",
+    "basis": "Bureau of Industry and Security rule, 23 November"
+  },
+  {
+    "claim": "The Justice Department is running a criminal probe of Megaspeed",
+    "status": "Confirmed",
+    "basis": "Joint Justice and Commerce statement, 16 November"
+  },
+  {
+    "claim": "Megaspeed's and the China network's ownership and directors",
+    "status": "Records",
+    "basis": "Registry data from Singapore, Malaysia, Australia, Hong Kong and China, via Sayari"
+  },
+  {
+    "claim": "Megaspeed rented Nvidia computing to Alibaba from Southeast Asia",
+    "status": "Reported",
+    "basis": "The New York Times, Financial Times, Wall Street Journal; legal under current rules if the owner is not Chinese-headquartered"
+  },
+  {
+    "claim": "Banned Nvidia servers sat in Shanghai as loan collateral",
+    "status": "Reported",
+    "basis": "Bloomberg and Reuters, from China's central-bank credit registry"
+  },
+  {
+    "claim": "Alice Huang was in contact with Chinese intelligence",
+    "status": "Alleged",
+    "basis": "Anonymous officials cited by The New York Times; no charges; China denies; Singapore says it never investigated her for espionage"
+  },
+  {
+    "claim": "Chips were physically smuggled into China via Megaspeed",
+    "status": "Alleged",
+    "basis": "Airfreight records reported by The New York Times; Indonesian accounts conflict; Megaspeed denies"
+  },
+  {
+    "claim": "China's intelligence service directed the affair",
+    "status": "Not supported",
+    "basis": "Officials told Congress on 24 November there was no evidence of this"
+  },
+  {
+    "claim": "A relationship with a direct report, Kimberly Powell",
+    "status": "Alleged",
+    "basis": "The New York Times citing five former staff; not confirmed by those involved"
+  },
+  {
+    "claim": "Two decades of humiliation of staff",
+    "status": "Reported",
+    "basis": "The New York Times interviews and court records; Huang denied a former human resources head's claims"
+  },
+  {
+    "claim": "The Securities and Exchange Commission is examining Nvidia's accounting",
+    "status": "Reported",
+    "basis": "Reuters and the Wall Street Journal citing people briefed; the agency declined to comment"
+  },
+  {
+    "claim": "Trump dialled into a board meeting",
+    "status": "Reported",
+    "basis": "Rolling Stone and The Hill, describing his CNBC remarks"
+  },
+  {
+    "claim": "Huang was 'exonerated'",
+    "status": "Disputed",
+    "basis": "Trump's claim; the board says its investigation continues"
+  },
+  {
+    "claim": "The ballroom donation influenced Trump's support",
+    "status": "Claimed by critics",
+    "basis": "Lawmakers' statements; no finding by any authority"
+  }
+]

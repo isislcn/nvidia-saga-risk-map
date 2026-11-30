@@ -1,0 +1,213 @@
+# Build specification
+
+This is the technical specification for rebuilding `reference/index.html` as a maintainable, data-driven static site for GitHub Pages. **The reference file is the source of truth for content, wording, layout and behaviour.** This spec describes how to restructure it, not how to redesign it.
+
+---
+
+## 1. Goals and constraints
+
+- **Static only.** Plain HTML, CSS and JavaScript (ES modules). No framework and no build step. The only external resource is Google Fonts (Manrope).
+- **Content separated from code.** Every word, number, date and link lives in `data/*.json`. JavaScript only renders it.
+- **Feature parity.** Every tab, table, filter, map, animation, quiz and the copy button behave as in the reference.
+- **Works under a subpath.** All URLs are relative (`./data/...`, `./assets/...`), because GitHub Pages serves the site at `/<repo>/`.
+- **Accessible and responsive.** It must work at 360 px, 720 px and 1300 px wide, with no sideways page scroll. It supports light and dark mode, reduced motion and keyboard use.
+- **Safe rendering.** All data is inserted as text: use `textContent`, or escape `& < > " '` before building HTML strings. Only `https://` URLs from `sources.json`, or URLs built from Sayari entity IDs, become links.
+
+## 2. Page shell (`index.html`)
+
+- `<title>Nvidia Saga Risk Map</title>`, viewport meta, preconnect plus a Google Fonts link for Manrope 400–800.
+- A masthead with the site name and a **"Last updated {date} · developing story"** badge, filled from `meta.json`.
+- A sticky tab bar, `<nav role="tablist">`, with links in this order:
+  1. `#brief` One-pager *(default when there is no hash)*
+  2. `#overview` Overview
+  3. `#timeline` Timeline
+  4. `#chips` Follow the chips
+  5. `#china` Into China
+  6. `#lens` Risk lens
+  7. `#players` Who wants what
+  8. `#watch` What to watch
+  9. `#method` How to dissect a scandal
+  10. `#evidence` Evidence and glossary
+- One `<section class="panel" id="p-{id}" role="tabpanel">` per tab, containing static headings and empty containers that the JavaScript fills.
+- A footer disclaimer, taken from `meta.json`.
+- A `<noscript>` message pointing to `reference/index.html`.
+
+## 3. Routing and transitions (`app.js`)
+
+- Hash routing with plain ASCII ids only (no `#/path` and no query strings). Do not use reserved ids (`settings`, `sidebar`, `customize`, `upgrade`, `downloads`, `comment-*`).
+- On load and on `hashchange`, show the matching panel, or the first tab if the hash doesn't match. Set `aria-selected` on the matching tab and scroll it into view horizontally.
+- **Transition:** the panel fades and rises over 0.32 s. When switching tabs, if the reader has scrolled past the tab bar, scroll smoothly back to it. Under `prefers-reduced-motion`, turn off all animation and smooth scrolling.
+- Each panel ends with **"← Previous tab"** and **"Next: {tab} →"** links, generated from the tab order.
+- Overview includes a "How to use this site" grid of tab cards. It lists every tab except Overview itself.
+- **Data loading:** fetch all JSON files in parallel with `Promise.all`, then render. If loading fails, show a visible error that links to `reference/index.html`.
+
+## 4. Components
+
+### 4.1 Network map (`network.js`)
+A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
+
+- Draw it in an absolutely positioned SVG inside `.fig`, sized from `clientWidth`/`clientHeight` and redrawn by a `ResizeObserver`.
+- **Two layouts per node.** Desktop uses `x,y`; narrow screens (width < 620 px) use `nx,ny`. Both are fractions from 0 to 1.
+- **Node style by group:**
+  - `co` (company): blue ring
+  - `own` (owner or holding company): slate ring
+  - `ppl` (person): claret ring
+  - `gov` (government): ink ring
+- **Node labels:** the name, plus a second, muted line with the node's role (`k`) on desktop only. Labels flip above the node near the bottom edge. Alleged nodes (`st:"a"`) get a small claret dot.
+- **Edges:** `[from, to, type, suspected(0|1), label]`.
+  - Types and line styles: `chips` (blue, solid), `own` (slate, dashed), `ppl` (claret, dotted).
+  - Suspected edges are drawn at 38% opacity.
+  - Arrowheads use `markerUnits="userSpaceOnUse"` so they don't grow when a line is highlighted.
+  - Reverse or overlapping edges are offset by 14 px.
+- **Selection:** clicking a node, or pressing Enter or Space on it, highlights it in yellow, emphasises its edges, fades the rest, and fills the detail panel. The panel shows a status tag, name, role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
+- **Filters:** All links / Chips and money / Ownership / People, as toggle buttons with `aria-pressed`.
+- **Route playback** (map 1 only):
+  - The route lists node ids, e.g. `nvidia → mega → speed → alibaba → zlab` then `speed → china`.
+  - A yellow token travels each leg in 1.6 s, then pauses 3.2 s on the node.
+  - A caption at the top of the detail panel shows `Step n of N: A → B (edge label)`.
+  - **Pause/Resume** toggles without losing position; the button is disabled when nothing is playing.
+  - Clicking a node stops playback. Under reduced motion the token jumps between nodes, but the pauses stay.
+  - Below the map, a note explains that most servers went from Aivres straight to Speedmatrix.
+
+### 4.2 Timeline (`timeline.js`)
+- Two filter rows:
+  - **Period:** Whole story / Build-up / Crisis weeks / Coming up. These match each event's `period` value of 0, 1 or 2.
+  - **Lens:** All lenses plus the 10 short lens names.
+- Each event shows the date, a status tag (`c` confirmed is green, `r` reported is amber, `a` alleged is claret, `s` scheduled is blue), the title, a detail line and its lens names. Crisis-week dots are yellow; upcoming dots are blue.
+- **Stock-move table:**
+  - Columns: Day and trigger | diverging bar | price change % | **company value change (±$, labelled "reported" or "est.")**.
+  - Bars are scaled to the largest move. Rises are green and to the right; falls are red and to the left. Context rows (`ctx:true`) are grey.
+  - Above the table, a "How to read this" paragraph; below it, a numbered "Three things it tells us" list (from data).
+
+### 4.3 Risk lens (`lens.js`)
+- A tile grid sorted **High first, then Medium**, keeping the data order within each level.
+- **High tiles** are fully yellow (`#ffd84a`) with a 2 px black outline and a black-outlined "High" badge. **Medium tiles** are white with a grey outline.
+- **Selected tile:** a High tile gets a double ring (`box-shadow: 0 0 0 3px bg, 0 0 0 6px #101418`); a Medium tile is inverted to ink.
+- **Detail panel**, in this order:
+  - risk badge
+  - title
+  - short description (lead)
+  - **"Why it matters"**, with a yellow left border
+  - **Evidence**
+  - **Signal to watch** and **Foresight question**, side by side
+- The political-intervention lens also has the columns "Perceived impact and governance concerns" and "The case made for the intervention".
+
+### 4.4 Quiz, "Spot the red flag" (`quiz.js`)
+- Shows one fact at a time, with all 10 lens buttons (short names).
+- **On answer:** the correct button turns green and a wrong pick is outlined in red. The feedback says "Right." or "Close, but the main lens is X.", followed by "It also touches Y and Z.", the analyst's follow-up question, and a "Next fact" button.
+- At the end it shows the score and a "Start again" button.
+- Introductory text explains what the game does.
+
+### 4.5 Tables (`tables.js`)
+- These tables use the `.stack` pattern: below 600 px each row becomes a card, with labels from `data-l` attributes generated by script:
+  - incentives
+  - watch list
+  - **precedents (sorted by date ascending)**
+  - evidence ledger
+  - who's who
+  - shell-company signs
+  - one-pager risks
+- Ledger statuses map to tags: Confirmed or Records = green; Reported = amber; Alleged, Disputed, Not supported or Claimed by critics = claret.
+
+### 4.6 One-pager (first tab)
+- **Header line:** "Executive summary · last updated {date} · developing story".
+- **Bottom line:** a yellow box with a black 2 px outline.
+- Two columns: *What happened* and *Why it matters*.
+- A top-risks table (Risk | Rating badge | In one line).
+- Two columns: *What to watch* (a date table with dates that don't wrap) and *What we still don't know*.
+- Discussion questions grouped into *Policy and security*, *Governance* and *Research method*, numbered continuously.
+- A "Copy the one-pager as text" button using `navigator.clipboard.writeText(el.innerText)`. If the copy is blocked, show a visible fallback message.
+
+## 5. Data schemas
+
+All files are UTF-8 JSON. Dates are display strings, kept exactly as in the reference ("23 Nov", "About 4 Dec").
+
+```jsonc
+// meta.json
+{ "title": "...", "lastUpdated": "29 November 2026", "headline": "...", "lead": "...",
+  "method": "...", "figures": [{ "value": "11 days", "label": "...", "key": true }],
+  "storyInBrief": "...", "disclaimer": "...",
+  "tabs": [{ "id": "brief", "label": "One-pager", "blurb": "..." }],      // "How to use this site" cards
+  "scenarios": [{ "title": "Patch and move on", "text": "..." }] }        // "Three futures to think with"
+
+// timeline.json
+[{ "date": "23 Nov", "title": "...", "detail": "...", "lenses": ["gv","km"], "status": "c|r|a|s", "period": 0 }]
+
+// stock-moves.json
+{ "howToRead": "...", "rows": [{ "date": "23 Nov", "trigger": "...", "pct": 31, "value": "+$940bn", "basis": "est.|reported", "ctx": false }],
+  "takeaways": [{ "lead": "...", "text": "..." }], "note": "..." }
+
+// network-*.json
+{ "start": "mega", "route": [["nvidia","mega","speed","alibaba","zlab"],["speed","china"]] /* or null */,
+  "routeNote": "...", "legend": [{ "title": "...", "text": "..." }],
+  "nodes": [{ "id": "mega", "label": "Megaspeed International", "short": "Megaspeed", "display": "Megaspeed International",
+              "kind": "cloud firm (Singapore)", "x": 0.48, "y": 0.4, "nx": 0.42, "ny": 0.34,
+              "group": "co|own|ppl|gov", "status": "c|r|a", "role": "...", "facts": ["..."], "why": "...", "sayari": "FN6-5HO_izVKgXRmQfy1jg" }],
+  "edges": [["nvidia","mega","chips",0,"sold direct; Cloud Partner"]] }
+
+// lenses.json  (key = short id used everywhere: ns, ci, sh, gv, pol, km, ai, hr, et, fi)
+[{ "key": "ns", "title": "...", "short": "National security", "level": "high|medium",
+   "description": "...", "why": "...", "evidence": ["..."], "impact": ["..."], "caseFor": ["..."],
+   "signal": "...", "question": "..." }]
+
+// quiz.json
+[{ "fact": "...", "answer": "sh", "also": ["gv","ns"], "ask": "..." }]
+
+// precedents.json
+[{ "case": "OpenAI, November 2023", "sortDate": "2023-11", "what": "...", "pressure": "...", "lesson": "..." }]
+
+// people.json / shells.json / incentives.json / watch.json / ledger.json / glossary.json
+// arrays of objects with one key per table column; shells.json adds "level": "strong|mixed|some|operating|not"
+
+// china-response.json  (bold lead-ins are separate fields)
+{ "records": [{ "lead": "A family relay of ownership.", "text": "..." }], "recordsNote": "...",
+  "china": ["..."], "region": [{ "place": "Singapore", "text": "says it never..." }] }
+
+// sources.json
+[{ "title": "...", "url": "https://...", "type": "news|records|analysis" }]
+```
+
+**Expected item counts** (they must match the reference): timeline 42, stock rows 7, network-sea 20 nodes, network-china 18 nodes, lenses 10, incentives 8, watch 7, quiz 11, precedents 6, ledger 17, glossary 19, sources 52.
+
+## 6. Design system
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | `#ffffff` | `#101418` |
+| `--ink` | `#101418` | `#eef1f4` |
+| `--mute` | `#5b6573` | `#a3adba` |
+| `--line` | `#dde2e8` | `#2a323c` |
+| `--panel` | `#f5f7f9` | `#171d24` |
+| `--y` (key yellow) | `#ffd84a` | `#ffd84a` |
+| `--chip` (blue) | `#2251c9` | `#7fa2ff` |
+| `--own` (slate) | `#5b6573` | `#a3adba` |
+| `--ppl` (claret) | `#a3214a` | `#ff8fb0` |
+| `--ok` | `#1d7a46` | `#6fd39a` |
+| `--warn` | `#9a5b00` | `#ffc35a` |
+
+- **Implementation:** use `color-scheme: light dark` with `light-dark()`. `:root[data-theme=light|dark]` must override, because some hosts set this attribute.
+- **Type:** Manrope. Titles are 800 weight with tracking −0.02em and line-height 1.08. Body text is 16–17 px; nothing is smaller than 13 px.
+- **Yellow** is used only for: the key figure, the last-updated badge, the bottom-line box, High risk tiles and badges, selected map nodes and the route token.
+- **Controls** are at least 44 px tall with a visible focus ring (`outline: 3px solid var(--chip)`). Pressed state uses `aria-pressed`.
+- **Layout:** content max-width 1240 px, gutter `max(5vw,16px)`. Every grid uses `minmax(0,1fr)` tracks. Wide tables sit in `overflow-x:auto` wrappers.
+
+## 7. Accessibility
+
+- The tab bar uses `role="tablist"` and each panel uses `role="tabpanel"` with an `aria-label`.
+- Map nodes have `role="button"`, `tabindex="0"` and an `aria-label` combining the name and role. The detail panel is `aria-live="polite"`.
+- Colour is never the only signal: status tags carry words, and suspected edges are explained in the legend.
+- Every animation is off under `prefers-reduced-motion`.
+
+## 8. Acceptance checklist
+
+- [ ] With no hash, the site opens on the **One-pager**; each tab's hash deep-links and the browser back button works.
+- [ ] The prev/next links on every tab follow the tab order.
+- [ ] Map 1 route passes through Megaspeed; Pause/Resume holds position; the step caption updates.
+- [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping labels.
+- [ ] Risk tiles are sorted High first, High tiles are fully yellow with a black outline, and the detail panel shows "Why it matters".
+- [ ] The stock table shows a signed company-value column with "reported"/"est." labels.
+- [ ] The past-cases table runs from oldest to newest.
+- [ ] The last-updated date appears in the masthead and the one-pager, both from `meta.json`.
+- [ ] Item counts match section 5, and `node scripts/validate-data.mjs` passes.
+- [ ] No horizontal page scroll at 360 px. Light and dark mode both read well. There are no console errors.
+- [ ] Every abbreviation is written out in full at first use on each tab (see the editorial guide).

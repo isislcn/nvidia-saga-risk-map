@@ -1,0 +1,107 @@
+{
+  "title": "The Nvidia saga: a supply-chain risk map",
+  "lastUpdated": "29 November 2026",
+  "headline": "A CEO's affair exposed how the AI chip supply chain can leak",
+  "lead": "Jensen Huang, co-founder and chief executive officer (CEO) of Nvidia, the world's leading maker of artificial intelligence (AI) chips, resigned on 12 November 2026 and was back 11 days later. The personal scandal is the doorway. Behind it sits a web of thinly staffed companies that bought billions of dollars of Nvidia hardware, a board that reversed itself after hearing from the White House, and an AI industry that leans on one company and one man.",
+  "method": "Built from news reporting (searched with Tavily) and company registry and customs records (from Sayari, a corporate-records database). Many claims are still allegations; each one is labelled.",
+  "figures": [
+    {
+      "value": "11 days",
+      "label": "Huang out as CEO (12–23 November 2026)",
+      "key": true
+    },
+    {
+      "value": "≈ $1 trillion",
+      "label": "swing in Nvidia's market value between his exit and return",
+      "key": false
+    },
+    {
+      "value": "$4.6bn+",
+      "label": "Nvidia hardware imported by Megaspeed, a Singapore cloud firm, 2023 to November 2025",
+      "key": false
+    },
+    {
+      "value": "~50,000",
+      "label": "chips Nvidia could not locate in its first Megaspeed audit (it later said it found them)",
+      "key": false
+    },
+    {
+      "value": "7 firms",
+      "label": "Megaspeed and linked firms added to the United States (US) export blacklist on 23 November",
+      "key": false
+    },
+    {
+      "value": "9+",
+      "label": "investigations under way, from the US Justice Department to Singapore, Malaysia, Indonesia and Taiwan",
+      "key": false
+    }
+  ],
+  "storyInBrief": "America bans its best AI chips from going to China because they can help China's military. Nvidia makes those chips. A little-known company in Singapore, Megaspeed, bought billions of dollars' worth and rented them out to Chinese firms from data centres next door, and investigators think some may have been smuggled into China itself. A senior figure in that company, Alice Huang, had an affair with Nvidia's boss, and US officials believe she was in contact with Chinese intelligence (she has not been charged, and China denies it). That turned a private mistake into a national-security question, and it showed how much the AI world depends on one chipmaker and one man. Then the US President pressed the board to bring him back, which raised a new question: who really runs a company the government sees as vital?",
+  "disclaimer": "Prepared for academic study. Nothing here alleges wrongdoing beyond what the cited sources state. Alice Huang, Jensen Huang, Kimberly Powell, Huang Yu, Kang Wei and the companies named have not been found liable for the matters described; several deny the allegations, and China's foreign ministry has called the spying claims groundless.",
+  "tabs": [
+    {
+      "id": "brief",
+      "label": "One-pager",
+      "blurb": "Executive summary and discussion questions."
+    },
+    {
+      "id": "overview",
+      "label": "Overview",
+      "blurb": "Key figures and the story in brief."
+    },
+    {
+      "id": "timeline",
+      "label": "Timeline",
+      "blurb": "From 2020 to the hearings coming up, plus what the stock market did."
+    },
+    {
+      "id": "chips",
+      "label": "Follow the chips",
+      "blurb": "Map 1: how Nvidia hardware reached Megaspeed and beyond."
+    },
+    {
+      "id": "china",
+      "label": "Into China",
+      "blurb": "Map 2: the family network in China, and how Beijing responded."
+    },
+    {
+      "id": "lens",
+      "label": "Risk lens",
+      "blurb": "Ten kinds of risk the case reveals, and why each matters."
+    },
+    {
+      "id": "players",
+      "label": "Who wants what",
+      "blurb": "Each player's incentives: why the board reversed itself."
+    },
+    {
+      "id": "watch",
+      "label": "What to watch",
+      "blurb": "Dates coming up and three possible futures."
+    },
+    {
+      "id": "method",
+      "label": "How to dissect a scandal",
+      "blurb": "A six-step method, a practice game and past cases."
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence and glossary",
+      "blurb": "What is confirmed versus alleged, plain-English terms and sources."
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Patch and move on",
+      "text": "Investigations end with fines and a few individual charges; Nvidia names a deputy; remote-rental rules stay loose. The AI industry's chokepoints stay concentrated, and enforcement relies on one company policing its own customers."
+    },
+    {
+      "title": "The rules tighten",
+      "text": "Congress closes the remote-rental gap and requires chip location tracking; cloud firms must check customers the way banks do. Computing power becomes regulated like finance, raising costs for everyone, researchers included."
+    },
+    {
+      "title": "Trust breaks",
+      "text": "Accounting or disclosure problems are found, or diversion proves large and known. A single point of failure in the AI stack moves markets and national policy at once."
+    }
+  ]
+}

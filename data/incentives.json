@@ -1,0 +1,50 @@
+[
+  {
+    "player": "White House",
+    "want": "A strong US AI champion, rising markets, chip-sales revenue",
+    "whyReturn": "Keeps a close ally running a company it calls vital",
+    "cost": "Accusations of favouritism; investigations by both parties"
+  },
+  {
+    "player": "Nvidia's board",
+    "want": "Stability, share price, avoiding blame",
+    "whyReturn": "Ends the slide in the stock; government cover for the decision",
+    "cost": "Looks less independent; liability if the probe finds problems"
+  },
+  {
+    "player": "Shareholders",
+    "want": "The value of their shares",
+    "whyReturn": "About +30% on the day",
+    "cost": "Key-person and political-patron risk remain"
+  },
+  {
+    "player": "Employees",
+    "want": "Familiar leadership; the value of their stock",
+    "whyReturn": "Many signed letters asking for his return",
+    "cost": "Questions about culture and conduct go unresolved"
+  },
+  {
+    "player": "Congress",
+    "want": "Answers, and tighter export controls",
+    "whyReturn": "Little: both parties criticised the move",
+    "cost": "Must pass laws to change the rules"
+  },
+  {
+    "player": "Beijing",
+    "want": "Access to advanced chips, but also self-reliance",
+    "whyReturn": "A CEO who lobbies against export limits stays in charge",
+    "cost": "Its firms are pushed to buy Chinese chips instead"
+  },
+  {
+    "player": "Alibaba and Chinese AI firms",
+    "want": "Computing power at any price",
+    "whyReturn": "Remote rental remains legal for now",
+    "cost": "Megaspeed's channel and Alibaba's Apex unit are blacklisted"
+  },
+  {
+    "player": "Rival chipmakers and AI labs",
+    "want": "A fair share of supply; open debate",
+    "whyReturn": "Supply stays predictable",
+    "cost": "One supplier's leverage over them grows"
+  }
+]

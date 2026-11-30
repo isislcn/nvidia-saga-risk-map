@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "lead": "A family relay of ownership.",
+      "text": "Alice Huang held 99% of Shanghai Yunxi Investment until 2017, then her sister took it over. Yunxi now owns a computing-cloud firm registered on 31 December 2025, weeks before the sister reportedly gave up majority control of other companies in early 2026."
+    },
+    {
+      "lead": "Listed companies and a state fund in the chain.",
+      "text": "A Shanghai state-backed venture fund once held 10% of Century Longteng; Century Huatong, a listed gaming company in which Tencent holds about 10%, now owns all of it; and Jiangsu Lettall, a listed television-parts maker, bought the computing-rental firm Century Litong."
+    },
+    {
+      "lead": "Sensitive holdings.",
+      "text": "Sayari records show Century Longteng owns 34% of a Shanghai cybersecurity company that Sayari flags as owned by a firm on the US Defense Department's list of Chinese military companies, and 8.7% of Shanghai Shuoyao Technology, the name Bloomberg gave to Megaspeed's \"Chinese corporate twin\"."
+    },
+    {
+      "lead": "Collateral as evidence.",
+      "text": "China's central-bank credit registry shows Huang-linked firms raised loans against up to 764 AI servers and computing modules worth about $270 million (Reuters, 25 November). Loan collateral is often the only public trace of where servers sit."
+    }
+  ],
+  "recordsNote": "Name matches between registry records and news reports are flagged where they are not certain. None of these companies or people has been charged.",
+  "china": [
+    "The foreign ministry (spokesperson Guo Jiakun, 30 October and 9 November) called the spying claims \"groundless speculation\" meant to smear China, and urged the US to stop using such stories to justify \"technological blockades\".",
+    "Beijing is steering Alibaba, ByteDance, Tencent and DeepSeek towards Chinese-made chips; Reuters reported about 600,000 approved H200 chips sitting in Hong Kong in early November awaiting Chinese import permission.",
+    "Alibaba said its Singapore unit Apex, added to the blacklist with Megaspeed, never diverted controlled chips and that the listing is a mistake."
+  ],
+  "region": [
+    {
+      "place": "Singapore",
+      "text": "says it never investigated Alice Huang for espionage, only for false import declarations; it barred her from re-entry in February 2026 and is checking whether Megaspeed broke local law."
+    },
+    {
+      "place": "Malaysia",
+      "text": "is checking whether chips Speedmatrix brought in were re-exported, and says it never cleared Megaspeed."
+    },
+    {
+      "place": "Indonesia",
+      "text": "gave conflicting accounts of a police search of Megaspeed's office."
+    },
+    {
+      "place": "Taiwan",
+      "text": "revoked her entry permit and had monitored her visits since 2024 at US request."
+    }
+  ]
+}

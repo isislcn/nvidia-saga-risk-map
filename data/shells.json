@@ -1,0 +1,44 @@
+[
+  {
+    "company": "Swiftdata (Singapore)",
+    "signs": "Incorporated weeks before buying Megaspeed; 2 to 10 staff on LinkedIn; its address led to an accounting firm; its website phone number reached a private home.",
+    "assessment": "Strong signals",
+    "level": "strong"
+  },
+  {
+    "company": "Huang Le Ltd (British Virgin Islands)",
+    "signs": "Offshore holding company in Alice Huang's Chinese name, registered in a secrecy-friendly territory; held Megaspeed for only eight months.",
+    "assessment": "Strong signals",
+    "level": "strong"
+  },
+  {
+    "company": "Megaspeed's overseas units (Australia, Japan, US)",
+    "signs": "Australian unit at a virtual office; the Japanese unit's named representative, hired mainly for translation, reportedly did not know he held the role.",
+    "assessment": "Strong signals",
+    "level": "strong"
+  },
+  {
+    "company": "Megaspeed International (Singapore)",
+    "signs": "Reporters found a near-empty office with two staff and directors mostly based in China, yet it imported billions of dollars of hardware.",
+    "assessment": "Mixed: real purchases, thin presence",
+    "level": "mixed"
+  },
+  {
+    "company": "New Century Lettall (Hong Kong)",
+    "signs": "Registered in September 2025; within months Nvidia applied to sell it 40,000+ chips; ownership history traces to the sister's firm.",
+    "assessment": "Some signals",
+    "level": "some"
+  },
+  {
+    "company": "Speedmatrix (Malaysia)",
+    "signs": "Shipping-record address was a run-down storefront, but it did run Nvidia chips at a real data centre in Johor.",
+    "assessment": "Operating company",
+    "level": "operating"
+  },
+  {
+    "company": "Aivres, Giga Computing, Supermicro",
+    "signs": "Established manufacturers with factories and staff.",
+    "assessment": "Not shells",
+    "level": "not"
+  }
+]

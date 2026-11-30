@@ -1,0 +1,656 @@
+{
+  "start": "mega",
+  "route": [
+    [
+      "nvidia",
+      "mega",
+      "speed",
+      "alibaba",
+      "zlab"
+    ],
+    [
+      "speed",
+      "china"
+    ]
+  ],
+  "routeNote": "the animation follows the reported path through Megaspeed. In practice most servers went from Aivres straight to Speedmatrix, Megaspeed's Malaysian subsidiary, so they stayed inside the Megaspeed group without passing through the Singapore parent. Use Pause to stop at any step.",
+  "legend": [
+    {
+      "title": "Chipmaker",
+      "text": "Nvidia designs the chips."
+    },
+    {
+      "title": "Server makers",
+      "text": "Aivres, Giga Computing and Supermicro build Nvidia chips into ready-to-run computers (servers) and sell them on."
+    },
+    {
+      "title": "Megaspeed group",
+      "text": "The Singapore cloud firm and its units in Malaysia, Indonesia and Thailand."
+    },
+    {
+      "title": "Customers and destinations",
+      "text": "Who used or allegedly received the computing power."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wh",
+      "label": "White House",
+      "short": "White House",
+      "display": "White House",
+      "kind": "US government",
+      "x": 0.07,
+      "y": 0.1,
+      "nx": 0.05,
+      "ny": 0,
+      "group": "gov",
+      "status": "c",
+      "role": "The US President and his administration.",
+      "facts": [
+        "President Trump said he spoke to Nvidia's board 'directly and indirectly' and 'convinced them' to reinstate Huang, and that the board asked for, and got, national-security assurance (CNBC, 23 November).",
+        "Nvidia gave $25m to Trump's White House ballroom (Washington Post); Trump disclosed at least $12m of Nvidia stock; the government takes 25% of approved H200 chip sales to China."
+      ],
+      "why": "The government is Nvidia's regulator, its revenue partner on China sales and now a voice in who runs it. That mix is the core governance concern."
+    },
+    {
+      "id": "nvidia",
+      "label": "Nvidia",
+      "short": "Nvidia",
+      "display": "Nvidia",
+      "kind": "chipmaker (US)",
+      "x": 0.07,
+      "y": 0.42,
+      "nx": 0.35,
+      "ny": 0,
+      "group": "co",
+      "status": "c",
+      "role": "The world's leading AI chipmaker, based in California.",
+      "facts": [
+        "Designs the graphics processing units (GPUs) that train and run most advanced AI.",
+        "Sold to Megaspeed directly and through server makers, and made it an Nvidia Cloud Partner, a badge that brings priority access to scarce chips.",
+        "Put Megaspeed on its internal 'no sell' list in June 2025, after US investigators asked for sales records (Justice and Commerce departments' joint statement)."
+      ],
+      "why": "A seller cannot fully control where chips go after the sale. Regulators are asking whether Nvidia knew its customer."
+    },
+    {
+      "id": "aivres",
+      "label": "Aivres",
+      "short": "Aivres",
+      "display": "Aivres",
+      "kind": "server maker, Inspur's US arm",
+      "x": 0.27,
+      "y": 0.2,
+      "nx": 0.05,
+      "ny": 0.12,
+      "group": "co",
+      "status": "c",
+      "role": "Server maker: the US subsidiary of Inspur, a Chinese server company.",
+      "facts": [
+        "Server makers buy Nvidia chips and build them into complete computers. Most of Megaspeed's Nvidia servers came through Aivres (The New York Times, Malaysian trade records).",
+        "Sayari shows Aivres shipping to Speedmatrix, and flags it as owned by a company on the US export blacklist (the Entity List) and on the Defense Department's list of Chinese military companies."
+      ],
+      "why": "A US-registered seller owned by a blacklisted Chinese parent can sell legally, which shows how export rules hinge on paperwork.",
+      "sayari": "AyIzhROGRdxVhVGRWL0WnQ"
+    },
+    {
+      "id": "giga",
+      "label": "Giga Computing",
+      "short": "Giga",
+      "display": "Giga Computing",
+      "kind": "server maker (Taiwan)",
+      "x": 0.27,
+      "y": 0.45,
+      "nx": 0.35,
+      "ny": 0.12,
+      "group": "co",
+      "status": "c",
+      "role": "Server maker: the server unit of Taiwan's Gigabyte.",
+      "facts": [
+        "Sayari customs records show it trading with Megaspeed International and Speedmatrix.",
+        "Reported as the source of Nvidia H100 chip servers for Megaspeed's Indonesian unit."
+      ],
+      "why": "Server makers sit between the chip and the end user, which makes them a key checkpoint.",
+      "sayari": "uS70FSscYjnSmIHjz_I0rA"
+    },
+    {
+      "id": "smci",
+      "label": "Supermicro",
+      "short": "Supermicro",
+      "display": "Supermicro",
+      "kind": "server maker (US)",
+      "x": 0.27,
+      "y": 0.68,
+      "nx": 0.65,
+      "ny": 0.12,
+      "group": "co",
+      "status": "r",
+      "role": "Server maker: Super Micro Computer, a US company and close Nvidia partner.",
+      "facts": [
+        "Singapore says it supplied Megaspeed but gave 'limited cooperation' to its inquiry.",
+        "Separate case: co-founder Wally Liaw was charged in March 2026 over about $2.5bn of Nvidia servers allegedly routed to China through a Thai firm. He pleads not guilty; Supermicro was not charged."
+      ],
+      "why": "Two separate smuggling cases run through the same partner network, which suggests a pattern rather than a one-off."
+    },
+    {
+      "id": "own7",
+      "label": "7Road (China)",
+      "short": "7Road",
+      "display": "7Road",
+      "kind": "old parent",
+      "x": 0.34,
+      "y": 0.07,
+      "nx": 0.05,
+      "ny": 0.28,
+      "group": "own",
+      "status": "c",
+      "role": "Chinese gaming company with state-backed investors.",
+      "facts": [
+        "Its Hong Kong unit owned 7Road International (Singapore) outright until 2023, per Sayari.",
+        "Sayari's ownership trace for that parent reaches an investment partnership flagged as owned by a Chinese state-owned company."
+      ],
+      "why": "Megaspeed began life as a Chinese company's subsidiary, and US rules turn on where a buyer's parent is headquartered."
+    },
+    {
+      "id": "hlltd",
+      "label": "Huang Le Ltd (British Virgin Islands)",
+      "short": "Huang Le Ltd",
+      "display": "Huang Le Ltd",
+      "kind": "offshore firm",
+      "x": 0.5,
+      "y": 0.07,
+      "nx": 0.05,
+      "ny": 0.4,
+      "group": "own",
+      "status": "r",
+      "role": "Offshore company in the British Virgin Islands bearing Alice Huang's Chinese name.",
+      "facts": [
+        "Bought 7Road International in March 2023, months after US chip controls began; it was renamed Megaspeed.",
+        "Sold it in November 2023 to Swiftdata."
+      ],
+      "why": "Offshore holding companies in secrecy-friendly places make it hard to see who really controls a buyer."
+    },
+    {
+      "id": "swift",
+      "label": "Swiftdata (Singapore)",
+      "short": "Swiftdata",
+      "display": "Swiftdata",
+      "kind": "owner",
+      "x": 0.66,
+      "y": 0.07,
+      "nx": 0.05,
+      "ny": 0.52,
+      "group": "own",
+      "status": "c",
+      "role": "Megaspeed's sole owner since November 2023.",
+      "facts": [
+        "Incorporated weeks before buying Megaspeed; Megaspeed became an Nvidia Cloud Partner four days after the switch (Bloomberg).",
+        "Its address led to an accounting firm; LinkedIn lists 2 to 10 staff. Sayari flags it under US export controls."
+      ],
+      "why": "A weeks-old owner with few staff controlling a firm that bought billions in chips is a classic shell-company signal.",
+      "sayari": "suMpm_3sU-j4OqC5_21HYA"
+    },
+    {
+      "id": "tan",
+      "label": "Tan Yong Pong",
+      "short": "Tan Y.P.",
+      "display": "Tan Yong Pong",
+      "kind": "owner and CEO",
+      "x": 0.85,
+      "y": 0.07,
+      "nx": 0.05,
+      "ny": 0.64,
+      "group": "ppl",
+      "status": "c",
+      "role": "Singaporean owner of Swiftdata and Megaspeed's chief executive.",
+      "facts": [
+        "Sayari shows him as Swiftdata's shareholder and a director of Megaspeed and Speedmatrix.",
+        "The New York Times reported he was living in Shanghai in 2025; staff at the listed office could not reach him."
+      ],
+      "why": "When the named owner is hard to find and others are reported to run the business, analysts ask whether he is a nominee.",
+      "sayari": "UgBjqNy6EV40_Aq5bF6rng"
+    },
+    {
+      "id": "mega",
+      "label": "Megaspeed International",
+      "short": "Megaspeed",
+      "display": "Megaspeed International",
+      "kind": "cloud firm (Singapore)",
+      "x": 0.48,
+      "y": 0.4,
+      "nx": 0.42,
+      "ny": 0.34,
+      "group": "co",
+      "status": "c",
+      "role": "Singapore cloud-computing company at the centre of the case.",
+      "facts": [
+        "Formerly 7Road International (registered 2015). Imported at least $4.6bn of Nvidia hardware, about 136,000 graphics processing units (GPUs), by November 2025 (Bloomberg).",
+        "Its balance sheet jumped from $33m to $3bn in 2024 (Financial Times). Added to the US Entity List on 23 November 2026.",
+        "Sayari lists 13 directors over time, including Huang Le and Kang Kai, and flags recent 'financial crime' media coverage."
+      ],
+      "why": "It shows both routes China uses to reach banned chips: renting them remotely, and (allegedly) moving them physically.",
+      "sayari": "FN6-5HO_izVKgXRmQfy1jg"
+    },
+    {
+      "id": "speed",
+      "label": "Speedmatrix (Malaysia)",
+      "short": "Speedmatrix",
+      "display": "Speedmatrix",
+      "kind": "data centres (Malaysia)",
+      "x": 0.66,
+      "y": 0.3,
+      "nx": 0.42,
+      "ny": 0.54,
+      "group": "co",
+      "status": "c",
+      "role": "Megaspeed's Malaysian subsidiary, registered 7 February 2024.",
+      "facts": [
+        "Sayari counts about 2,033 incoming shipment records, from suppliers including Aivres, Kaytus (an Inspur spin-off), H3C and Giga Computing.",
+        "Pledged its whole business as collateral for a loan from an Alibaba unit (Financial Times). Ran Nvidia chips for Alibaba at a data centre in Johor, Malaysia (The New York Times).",
+        "Now on the US Entity List. Its address in shipping records was a run-down storefront."
+      ],
+      "why": "This is where the chips physically landed: the best place to compare what was bought with what was ever installed.",
+      "sayari": "mT36ZKxU6CJ3k_iSvPbE7g"
+    },
+    {
+      "id": "msid",
+      "label": "Megaspeed Indonesia",
+      "short": "MS Indonesia",
+      "display": "Megaspeed Indonesia",
+      "kind": "affiliate",
+      "x": 0.66,
+      "y": 0.55,
+      "nx": 0.42,
+      "ny": 0.72,
+      "group": "co",
+      "status": "r",
+      "role": "Indonesian unit, set up May 2024.",
+      "facts": [
+        "A senior Indonesian official told the Straits Times police found server racks that looked never unpacked, but no GPUs, and that much hardware probably went on to China.",
+        "Indonesia's police chief later said no search had yet been done. The accounts conflict."
+      ],
+      "why": "Conflicting official accounts are normal in live cases. Record both, and wait for court papers.",
+      "sayari": "PYinpvTxlr74auP7vyhhYA"
+    },
+    {
+      "id": "msth",
+      "label": "Megaspeed Thailand",
+      "short": "MS Thailand",
+      "display": "Megaspeed Thailand",
+      "kind": "affiliate",
+      "x": 0.58,
+      "y": 0.78,
+      "nx": 0.2,
+      "ny": 0.88,
+      "group": "co",
+      "status": "c",
+      "role": "Thai affiliate.",
+      "facts": [
+        "Sayari shows Speedmatrix shipping to it.",
+        "Added to the Entity List with Megaspeed on 23 November 2026."
+      ],
+      "why": "Spreading inventory across several countries makes audits harder.",
+      "sayari": "hQbwuakMImkx8B3YhbGlcw"
+    },
+    {
+      "id": "alibaba",
+      "label": "Alibaba",
+      "short": "Alibaba",
+      "display": "Alibaba",
+      "kind": "customer and lender",
+      "x": 0.88,
+      "y": 0.28,
+      "nx": 0.92,
+      "ny": 0.62,
+      "group": "co",
+      "status": "r",
+      "role": "Chinese tech giant; Megaspeed's anchor customer and lender.",
+      "facts": [
+        "Rented computing power from Megaspeed's Southeast Asian data centres, which is legal if the chip owner is not Chinese-headquartered.",
+        "Lent money to Speedmatrix through its Singapore unit Apex, which was itself added to the Entity List; Alibaba says that listing is a mistake."
+      ],
+      "why": "If a Chinese firm finances the hardware and is the main user, is the owner really 'not Chinese'? That is the remote-rental loophole."
+    },
+    {
+      "id": "zlab",
+      "label": "Zhejiang Lab",
+      "short": "Zhejiang Lab",
+      "display": "Zhejiang Lab",
+      "kind": "military-linked AI lab",
+      "x": 0.88,
+      "y": 0.52,
+      "nx": 0.92,
+      "ny": 0.76,
+      "group": "co",
+      "status": "r",
+      "role": "Chinese AI lab with documented military links.",
+      "facts": [
+        "Co-founded by Alibaba; researchers worked on automating cyberattacks and war-game simulation (The New York Times, 18 November 2026).",
+        "Its director Wang Jian, Alibaba's former chief technology officer, is a longtime friend of Jensen Huang. It is unclear whether Megaspeed's chips reached the lab."
+      ],
+      "why": "Dual-use risk: the same computing that powers shopping recommendations can train military AI."
+    },
+    {
+      "id": "china",
+      "label": "Data centres in China",
+      "short": "China data centres",
+      "display": "Data centres in China",
+      "kind": "suspected destination",
+      "x": 0.88,
+      "y": 0.8,
+      "nx": 0.92,
+      "ny": 0.9,
+      "group": "co",
+      "status": "a",
+      "role": "Sites in China tied to Alice Huang's network (see the Into China tab).",
+      "facts": [
+        "Bloomberg found banned Nvidia H100 and H200 servers pledged as loan collateral at a Shanghai project linked to her sister and to Kang Wei.",
+        "Prosecutors reportedly hold airfreight records of Nvidia H200 chips flown from Malaysia to Hong Kong (The New York Times, 24 November). Megaspeed denies smuggling."
+      ],
+      "why": "This is the alleged physical leak. Nobody has been convicted; the case is with the Justice Department's National Security Division."
+    },
+    {
+      "id": "jensen",
+      "label": "Jensen Huang",
+      "short": "J. Huang",
+      "display": "Jensen Huang",
+      "kind": "Nvidia CEO",
+      "x": 0.07,
+      "y": 0.82,
+      "nx": 0.85,
+      "ny": 0,
+      "group": "ppl",
+      "status": "c",
+      "role": "Nvidia co-founder and chief executive since 1993.",
+      "facts": [
+        "Admitted an affair on 8 November 2026; resigned 12 November; reinstated 23 November after the board took input from senior US officials.",
+        "Owns about 3.6% of Nvidia, has about 60 direct reports and no named successor. Not charged with any wrongdoing."
+      ],
+      "why": "The whole industry's confidence moved with one person's job: key-person risk at national scale."
+    },
+    {
+      "id": "alice",
+      "label": "Alice Huang (Huang Le)",
+      "short": "Alice Huang",
+      "display": "Alice Huang",
+      "kind": "Megaspeed figure",
+      "x": 0.34,
+      "y": 0.88,
+      "nx": 0.92,
+      "ny": 0.22,
+      "group": "ppl",
+      "status": "a",
+      "role": "Chinese businesswoman; Megaspeed's director in 2023 and, reports say, its leader after.",
+      "facts": [
+        "US officials reportedly concluded she was in contact with an officer of China's Ministry of State Security from spring 2025 to autumn 2026 (The New York Times). On 24 November officials told Congress there was no evidence the ministry directed the affair.",
+        "Singapore barred her from re-entry in February 2026; Taiwan revoked her entry permit. Not charged. Megaspeed says she left in August 2025; China calls the spy claims groundless."
+      ],
+      "why": "Influence risk: a personal tie to a top executive can be worth more than any hack.",
+      "sayari": "QH5wkoNhxbByZsUrtu4-Qw"
+    },
+    {
+      "id": "kangw",
+      "label": "Kang Wei",
+      "short": "Kang Wei",
+      "display": "Kang Wei",
+      "kind": "her business partner",
+      "x": 0.52,
+      "y": 0.92,
+      "nx": 0.92,
+      "ny": 0.36,
+      "group": "ppl",
+      "status": "a",
+      "role": "Alice Huang's business partner, whom she introduced as her husband.",
+      "facts": [
+        "Executive at Shanghai Hexi, a private-equity firm, and reported head of a Shanghai data-centre project.",
+        "US officials reportedly gathered evidence he also worked with Chinese intelligence (The New York Times). Not charged."
+      ],
+      "why": "Networks run on couples and families, which registries only partly capture."
+    },
+    {
+      "id": "kangk",
+      "label": "Kang Kai",
+      "short": "Kang Kai",
+      "display": "Kang Kai",
+      "kind": "listed director",
+      "x": 0.74,
+      "y": 0.94,
+      "nx": 0.92,
+      "ny": 0.48,
+      "group": "ppl",
+      "status": "c",
+      "role": "Registered director of Megaspeed's overseas subsidiaries.",
+      "facts": [
+        "Sayari's record gives his address as 66 Station Street, Seymour, Victoria, Australia. Reuters found that address is a small newsagent and lottery shop.",
+        "Sayari also lists him as a director of Megaspeed International."
+      ],
+      "why": "A director whose address is a corner shop far from the business is a textbook shell-company red flag.",
+      "sayari": "k5QS4OL7gu9HO0uOSh9mQA"
+    }
+  ],
+  "edges": [
+    [
+      "nvidia",
+      "mega",
+      "chips",
+      0,
+      "sold direct; Cloud Partner"
+    ],
+    [
+      "nvidia",
+      "aivres",
+      "chips",
+      0,
+      "chips to server maker"
+    ],
+    [
+      "nvidia",
+      "giga",
+      "chips",
+      0,
+      "chips"
+    ],
+    [
+      "nvidia",
+      "smci",
+      "chips",
+      0,
+      "chips"
+    ],
+    [
+      "aivres",
+      "speed",
+      "chips",
+      0,
+      "servers (most purchases)"
+    ],
+    [
+      "giga",
+      "mega",
+      "chips",
+      0,
+      "servers"
+    ],
+    [
+      "giga",
+      "speed",
+      "chips",
+      0,
+      "servers"
+    ],
+    [
+      "smci",
+      "mega",
+      "chips",
+      0,
+      "servers"
+    ],
+    [
+      "mega",
+      "speed",
+      "chips",
+      0,
+      "stock to subsidiary"
+    ],
+    [
+      "mega",
+      "msid",
+      "chips",
+      0,
+      "stock to affiliate"
+    ],
+    [
+      "speed",
+      "msth",
+      "chips",
+      0,
+      "shipments"
+    ],
+    [
+      "speed",
+      "alibaba",
+      "chips",
+      0,
+      "rented computing (Johor)"
+    ],
+    [
+      "alibaba",
+      "speed",
+      "chips",
+      0,
+      "loan; business as collateral"
+    ],
+    [
+      "alibaba",
+      "zlab",
+      "chips",
+      1,
+      "computing support; link unclear"
+    ],
+    [
+      "speed",
+      "china",
+      "chips",
+      1,
+      "airfreight to Hong Kong (alleged)"
+    ],
+    [
+      "msid",
+      "china",
+      "chips",
+      1,
+      "suspected onward shipment"
+    ],
+    [
+      "own7",
+      "mega",
+      "own",
+      0,
+      "former sole owner (to 2023)"
+    ],
+    [
+      "hlltd",
+      "mega",
+      "own",
+      0,
+      "owner March–November 2023"
+    ],
+    [
+      "swift",
+      "mega",
+      "own",
+      0,
+      "sole owner"
+    ],
+    [
+      "tan",
+      "swift",
+      "own",
+      0,
+      "shareholder"
+    ],
+    [
+      "mega",
+      "speed",
+      "own",
+      0,
+      "shareholder"
+    ],
+    [
+      "jensen",
+      "nvidia",
+      "ppl",
+      0,
+      "CEO"
+    ],
+    [
+      "wh",
+      "nvidia",
+      "ppl",
+      0,
+      "pressed board to reinstate Huang"
+    ],
+    [
+      "nvidia",
+      "wh",
+      "chips",
+      0,
+      "$25m ballroom gift; 25% of approved H200 China sales"
+    ],
+    [
+      "jensen",
+      "alice",
+      "ppl",
+      0,
+      "relationship (admitted affair)"
+    ],
+    [
+      "alice",
+      "hlltd",
+      "ppl",
+      0,
+      "name on the company"
+    ],
+    [
+      "alice",
+      "mega",
+      "ppl",
+      0,
+      "director 2023; reported leader"
+    ],
+    [
+      "kangw",
+      "alice",
+      "ppl",
+      0,
+      "business partner"
+    ],
+    [
+      "kangk",
+      "mega",
+      "ppl",
+      0,
+      "director"
+    ],
+    [
+      "kangk",
+      "speed",
+      "ppl",
+      1,
+      "director of subsidiaries"
+    ],
+    [
+      "tan",
+      "mega",
+      "ppl",
+      0,
+      "director and CEO"
+    ],
+    [
+      "kangw",
+      "china",
+      "ppl",
+      1,
+      "Shanghai project"
+    ]
+  ]
+}

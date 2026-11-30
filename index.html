@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia Saga Risk Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/styles.css">
+<script type="module" src="./assets/js/app.js"></script>
+</head>
+<body>
+
+<div class="mast pad wrap">
+<b id="site-title">The Nvidia saga: a supply-chain risk map</b>
+<span class="upd" id="upd" hidden></span>
+</div>
+
+<nav class="tabs pad" role="tablist" aria-label="Sections" id="tabs">
+<a href="#brief" role="tab">One-pager</a>
+<a href="#overview" role="tab">Overview</a>
+<a href="#timeline" role="tab">Timeline</a>
+<a href="#chips" role="tab">Follow the chips</a>
+<a href="#china" role="tab">Into China</a>
+<a href="#lens" role="tab">Risk lens</a>
+<a href="#players" role="tab">Who wants what</a>
+<a href="#watch" role="tab">What to watch</a>
+<a href="#method" role="tab">How to dissect a scandal</a>
+<a href="#evidence" role="tab">Evidence and glossary</a>
+</nav>
+
+<main class="pad">
+<div class="wrap">
+
+<noscript><div class="err"><p><strong>This site needs JavaScript to load its content.</strong></p><p>You can read the complete single-file version instead: <a href="./reference/index.html">open the reference dashboard</a>.</p></div></noscript>
+<div class="err" id="load-error" role="alert" hidden></div>
+
+<!-- ONE-PAGER -->
+<section class="panel" id="p-brief" role="tabpanel" aria-label="One-pager">
+<div class="ctl" style="margin-top:0;margin-bottom:14px"><button type="button" id="copyb">Copy the one-pager as text</button><span class="small mute" id="copym" aria-live="polite"></span></div>
+<article class="brief" id="briefdoc">
+<p class="small mute" style="margin:0" id="brief-date"></p>
+<h2>The Nvidia saga in one page</h2>
+<div class="bl"><p id="brief-bl"></p></div>
+<div class="bgrid">
+<div><h3>What happened</h3><ul id="brief-what"></ul></div>
+<div><h3>Why it matters</h3><ul id="brief-why"></ul></div>
+</div>
+<div class="sec"><h3 style="margin-top:0">Top risks</h3>
+<div class="scroll"><table class="stack" id="brief-risks"><thead><tr><th>Risk</th><th>Rating</th><th>In one line</th></tr></thead><tbody></tbody></table></div></div>
+<div class="sec bgrid">
+<div><h3 style="margin-top:0">What to watch</h3><table id="brief-watch"><tbody></tbody></table></div>
+<div><h3 style="margin-top:0">What we still don't know</h3><ul id="brief-unknowns"></ul></div>
+</div>
+<div class="sec dqg"><h3 style="margin-top:0">Discussion questions</h3>
+<div class="bgrid" id="brief-dq"></div></div>
+</article>
+</section>
+
+<!-- OVERVIEW -->
+<section class="panel" id="p-overview" role="tabpanel" aria-label="Overview">
+<div class="top">
+<div>
+<h1 id="ov-headline"></h1>
+<p class="lead" style="margin-top:14px" id="ov-lead"></p>
+<p class="small mute" id="ov-method"></p>
+</div>
+<div class="figs" aria-label="Key figures" id="ov-figs"></div>
+</div>
+<div class="mum">
+<strong>The story in brief</strong>
+<span id="ov-story"></span>
+</div>
+<h2 style="margin-top:36px">How to use this site</h2>
+<p class="mute">Start with the one-pager for the summary, read the tabs in order for the full story, or jump to what you need.</p>
+<div class="guide" id="guide"></div>
+</section>
+
+<!-- TIMELINE -->
+<section class="panel" id="p-timeline" role="tabpanel" aria-label="Timeline">
+<h2>How it unfolded: a quiet build-up, three weeks of chaos, and what comes next</h2>
+<p class="lead">The scandal broke in November 2026, but the risks were years in the making. Filter by risk lens, or jump to the crisis weeks or the events still to come.</p>
+<div class="tl-ctl" role="group" aria-label="Timeline period" id="tlw"></div>
+<div class="tl-ctl" role="group" aria-label="Timeline lens" id="tll"></div>
+<ol class="tl" id="tl"></ol>
+<div class="box tint" style="margin-top:30px">
+<h2 style="font-size:28px">What the stock market did, and what it tells us</h2>
+<p><strong>How to read this:</strong> <span id="mv-howto"></span></p>
+<div class="mv mvh" aria-hidden="true"><span>Day and trigger</span><span>Share-price move</span><b>Price</b><span class="val">Company value change</span></div>
+<div id="moves"></div>
+<p class="small mute" style="margin-top:8px" id="mv-note"></p>
+<h3 style="margin-top:18px">Three things it tells us</h3>
+<ol class="flags" id="mv-takeaways"></ol>
+</div>
+</section>
+
+<!-- FOLLOW THE CHIPS (map 1) -->
+<section class="panel" id="p-chips" role="tabpanel" aria-label="Follow the chips">
+<h2>Follow the chips: who sold to whom, who owns what</h2>
+<p class="lead">Read the map from left to right: the chipmaker, then the server makers, then Megaspeed's companies, then customers and suspected destinations. Owners sit along the top; people along the bottom. Click any circle to see what it is and why it matters.</p>
+<div class="whos" id="whos1"></div>
+<div class="ctl" role="group" aria-label="Map filters" id="ctl1"></div>
+<p class="small" style="margin:10px 0 0;max-width:80ch"><strong>Note on the route:</strong> <span id="route-note1"></span></p>
+<div class="ctl small" aria-hidden="true"><span class="leg"><i style="border-color:var(--chip)"></i>chips or money</span><span class="leg"><i style="border-color:var(--own);border-top-style:dashed"></i>ownership</span><span class="leg"><i style="border-color:var(--ppl);border-top-style:dotted"></i>people and roles</span><span class="leg">faded line = suspected, not proven</span></div>
+<div class="netbox">
+<div class="fig" id="fig1"><svg id="net1" role="img" aria-label="Network map of Nvidia, its server makers, Megaspeed's companies, owners, customers and people"></svg></div>
+<aside class="detail" id="det1" aria-live="polite"></aside>
+</div>
+<div class="box">
+<h3>Who's who: the three people most often confused</h3>
+<div class="scroll"><table class="stack who2" id="people"><thead><tr><th>Person</th><th>Who they are</th><th>Why analysts flag them</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:22px">Which companies look like shell companies?</h3>
+<p>A shell company has little real activity of its own: few or no staff, an address borrowed from an accountant or shop, and a short life. It is not illegal in itself, but it can hide who is in charge or where goods go. The firms below show warning signs; none has been found by a court to be a sham.</p>
+<div class="scroll"><table class="stack" id="shells"><thead><tr><th>Company</th><th>Warning signs</th><th>Assessment</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<!-- INTO CHINA (map 2) -->
+<section class="panel" id="p-china" role="tabpanel" aria-label="Into China">
+<h2>Into China: the family network behind Megaspeed</h2>
+<p class="lead">Megaspeed is the Southeast Asian end of the story. This second map follows Alice Huang's family into China, using Chinese company registry records in Sayari and reporting by Reuters, The New York Times and The Information. It shows how ownership passed between relatives, a state-backed fund, a listed gaming company and a listed electronics maker, while data centres in Shanghai and Wuhu filled with Nvidia hardware.</p>
+<div class="whos" id="whos2"></div>
+<div class="ctl" role="group" aria-label="China map filters" id="ctl2"></div>
+<div class="netbox">
+<div class="fig" id="fig2"><svg id="net2" role="img" aria-label="Network map of Chinese companies linked to Alice Huang's family"></svg></div>
+<aside class="detail" id="det2" aria-live="polite"></aside>
+</div>
+<div class="box">
+<h3>What the China records add</h3>
+<ul class="flags" id="cn-records"></ul>
+<p class="small mute" id="cn-records-note"></p>
+</div>
+<div class="box tint">
+<h3>How Beijing and the region responded</h3>
+<div class="cols" style="margin-top:8px">
+<div><h4 style="margin:4px 0">China</h4><ul class="flags" id="cn-china"></ul></div>
+<div><h4 style="margin:4px 0">Southeast Asia and Taiwan</h4><ul class="flags" id="cn-region"></ul></div>
+</div>
+</div>
+</section>
+
+<!-- RISK LENS -->
+<section class="panel" id="p-lens" role="tabpanel" aria-label="Risk lens">
+<h2>Risk lens: the same story seen ten ways</h2>
+<p class="lead">Researchers learn more from a scandal by asking what kind of risk each fact reveals. Pick a lens to see what it means, why it matters, the evidence, the signal to watch and the question to carry into the future of AI.</p>
+<div class="tiles" role="group" aria-label="Choose a risk lens" id="tiles"></div>
+<article class="lensd" id="lensd" aria-live="polite"></article>
+</section>
+
+<!-- WHO WANTS WHAT -->
+<section class="panel" id="p-players" role="tabpanel" aria-label="Who wants what">
+<h2>Who wants what: the incentive map</h2>
+<p class="lead">To understand why people act as they do in a crisis, ask what each one gains or loses. This is the quickest way to see why Nvidia's board reversed itself in six days.</p>
+<div class="scroll"><table class="stack" id="inc"><thead><tr><th>Player</th><th>What they want</th><th>Why Huang's return suits them</th><th>What it costs them</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- WHAT TO WATCH -->
+<section class="panel" id="p-watch" role="tabpanel" aria-label="What to watch">
+<h2>What to watch next, and the question each event answers</h2>
+<div class="scroll"><table class="stack" id="watch"><thead><tr><th>When</th><th>Event</th><th>Question it helps answer</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:28px">Three futures to think with</h3>
+<div class="cols" style="margin-top:10px" id="scenarios"></div>
+</section>
+
+<!-- HOW TO DISSECT A SCANDAL -->
+<section class="panel" id="p-method" role="tabpanel" aria-label="How to dissect a scandal">
+<h2>How to dissect a "breaking" financial scandal</h2>
+<p class="lead">News moves faster than facts. This is a repeatable method for any similar incident, from a CEO exit to a supply-chain leak. Learn the six steps, practise them on real facts from this case, then compare with past cases.</p>
+<div class="steps" id="steps"></div>
+<h2 style="margin-top:40px;font-size:28px">Practise: spot the red flag</h2>
+<p id="quiz-intro"></p>
+<div class="quiz" id="quiz"></div>
+<h2 style="margin-top:40px;font-size:28px">Past cases: boards have faced this before, but not like this</h2>
+<p class="lead">Comparing with earlier CEO crises shows what is normal and what is new. The new part here is a head of government publicly taking credit for the outcome.</p>
+<div class="scroll"><table class="stack" id="prec"><thead><tr><th>Case</th><th>What happened, and why</th><th>Outside pressure</th><th>Lesson</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" style="margin-top:10px" id="prec-note"></p>
+<h2 style="margin-top:40px;font-size:28px">Why researchers should care</h2>
+<div class="cols" style="margin-top:10px" id="why-care"></div>
+</section>
+
+<!-- EVIDENCE AND GLOSSARY -->
+<section class="panel" id="p-evidence" role="tabpanel" aria-label="Evidence and glossary">
+<h2>Confirmed, reported or alleged: the evidence ledger</h2>
+<p class="lead">The most common mistake when studying a live scandal is treating a headline as a finding. This ledger keeps them apart.</p>
+<div class="scroll"><table class="stack" id="led"><thead><tr><th>Claim</th><th>Status</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:40px;font-size:28px">Glossary: the words you need, in plain English</h2>
+<dl class="gl" id="gloss"></dl>
+<h2 style="margin-top:40px;font-size:28px">Sources and records</h2>
+<p class="small mute">Company and customs records are from Sayari's database (registries, shareholder and customs data). Sayari's risk flags are signals worth checking, not findings of wrongdoing: for example, its Xinjiang "product blueprint" flag means trade data suggests a supplier network that indirectly touches a Xinjiang-based entity within the last two years.</p>
+<ul class="src" id="srcs"></ul>
+</section>
+
+</div>
+</main>
+
+<footer class="foot pad">
+<div class="wrap">
+<p id="disclaimer"></p>
+</div>
+</footer>
+
+</body>
+</html>

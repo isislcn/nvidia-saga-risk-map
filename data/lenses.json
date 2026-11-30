@@ -1,0 +1,183 @@
+[
+  {
+    "key": "ns",
+    "title": "National security and export controls",
+    "short": "National security",
+    "level": "high",
+    "description": "The US bans its best AI chips from China so they cannot boost China's military. Chips that leak through other countries weaken that wall.",
+    "why": "AI is now treated as a military technology. If controls leak, the US loses its main lever over how fast China's AI, including military AI, advances.",
+    "evidence": [
+      "About 45% of the AI computing power China can use may come from smuggling and remote rental, more than China's own chip industry has produced (Institute for Progress estimate, via The Substrate).",
+      "Nvidia's general counsel emailed the Commerce Department agents investigating Megaspeed in August 2025, citing permission from the agency's head; the case later moved to the Justice Department (The New York Times).",
+      "The 23 November blacklisting only bars exports from the US; most Nvidia chips are made in Taiwan, so critics call it more symbolic than effective."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "New rules on remote rental; the outcome of the Megaspeed criminal case.",
+    "question": "Can export controls work while renting chips to Chinese firms from data centres next door stays legal?"
+  },
+  {
+    "key": "ci",
+    "title": "Insider threat and counterintelligence",
+    "short": "Counterintelligence",
+    "level": "high",
+    "description": "Spy agencies target the people who run strategic companies, not just their computers. A personal relationship can become a security gap.",
+    "why": "As AI firms become national assets, their leaders become intelligence targets. Companies and governments must protect executives the way they protect secrets.",
+    "evidence": [
+      "US officials told The New York Times that Huang was captured on electronic surveillance aimed at Alice Huang, and that Taiwan monitored her visits from 2024 at US request.",
+      "Senator John Cornyn asked whether the Federal Bureau of Investigation (FBI) had warned Huang of the risk in a 'defensive briefing', and if so whether he ignored it.",
+      "Officials told Congress on 24 November there was no evidence China's Ministry of State Security directed the affair, and the Wall Street Journal reported no sign she disclosed significant intelligence."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "Whether Nvidia sets up an executive counterintelligence programme; answers on the FBI briefing.",
+    "question": "How should companies that build strategic technology protect their leaders without intruding on private life?"
+  },
+  {
+    "key": "sh",
+    "title": "Shell companies and hidden ownership",
+    "short": "Shell companies",
+    "level": "high",
+    "description": "A shell company exists mostly on paper. It can hide who is really in charge or where goods really go.",
+    "why": "Every control on chips, money or sanctions depends on knowing the real buyer. Shells defeat that at almost no cost.",
+    "evidence": [
+      "Megaspeed changed hands from an offshore company in Alice Huang's name to a weeks-old Singapore firm, then became an Nvidia Cloud Partner four days later.",
+      "Sayari shows a subsidiary director at a newsagent's address in rural Australia, and several directors flagged for holding unusually many company roles.",
+      "In China, ownership passed from Alice Huang to her sister and through holding firms at mass-registration addresses."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "Whether chip sellers adopt bank-style checks on cloud partners' true owners.",
+    "question": "Should chip sellers have to verify their customers' real owners the way banks must?"
+  },
+  {
+    "key": "gv",
+    "title": "Company governance",
+    "short": "Governance",
+    "level": "high",
+    "description": "The board is meant to supervise the CEO for shareholders. Here it had no independent chair until the crisis and changed its mind within a week.",
+    "why": "Boards are the main check on powerful founders. If they fold under pressure, investors and the public lose that check.",
+    "evidence": [
+      "Board chair Harvey Jones said on 17 November the board 'does not intend to reinstate' Huang; six days later it did, citing 'input from senior levels' of the US government.",
+      "The reversal came before Huang had answered Congress and before the board's own investigation had finished; it has not named the officials who gave its input.",
+      "A reported second relationship with a direct report (unconfirmed) raises conflict-of-interest questions."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "Whether the independent investigation is published; whether a deputy CEO is named.",
+    "question": "Can a founder-led board discipline its founder?"
+  },
+  {
+    "key": "pol",
+    "title": "Political intervention: the Trump factor",
+    "short": "Trump factor",
+    "level": "high",
+    "description": "The US President personally pushed a private company's board to rehire its CEO. Supporters say he protected a national asset; critics say it blurs the line between government and business.",
+    "why": "When governments pick company leaders, markets and foreign partners start treating firms as arms of the state, and open investigations become harder to trust.",
+    "evidence": [
+      "Trump told CNBC: 'I spoke to them… and I convinced them.' He said the board 'did ask for assurance on the national security threat' and 'we gave them assurance', and that the stock's fall 'probably' influenced him.",
+      "Financial ties critics point to: Nvidia gave $25m to Trump's White House ballroom; Trump disclosed at least $12m of Nvidia stock; since December 2025 the US takes a 25% cut of approved H200 sales to China.",
+      "Mixed signals: Trump called Huang 'exonerated', but the board says its investigation will run to the end, and Attorney General Todd Blanche declined to say Huang had been cleared.",
+      "Pushback from both parties: Republicans Cornyn ('No national security risk? Based on what?'), Curtis, Bacon and Ricketts; Democrats Warren ('reckless') and Schumer."
+    ],
+    "impact": [
+      "Board independence: the board credits government 'input' for a decision it had ruled out six days earlier.",
+      "Investigation credibility: once the President says the matter is closed, the Justice Department, regulators and the board's probe must work harder to look independent.",
+      "'Too big to fail': the American Economic Liberties Project argued Nvidia is now treated as too important to discipline.",
+      "Political-patron risk: Nvidia's leadership now also depends on one politician; a change of administration could flip support into pressure.",
+      "Abroad: foreign customers may read Nvidia as an arm of US policy, inviting retaliation."
+    ],
+    "caseFor": [
+      "Huang has not been charged, and officials told Congress there was no evidence Chinese intelligence directed the affair.",
+      "Thousands of employees and 185,000+ petition signers asked for his return; the market added about 30% on the day.",
+      "Trump and Vice President JD Vance reportedly saw Huang as vital to US AI competitiveness; Trump said 'it's a threat to lose him'."
+    ],
+    "signal": "Which officials gave the board 'input'; congressional investigations from January 2027.",
+    "question": "When a government is a company's regulator, revenue partner and cheerleader at once, who checks whom?"
+  },
+  {
+    "key": "km",
+    "title": "Key-person risk",
+    "short": "Key-person",
+    "level": "high",
+    "description": "Key-person risk is when a company depends so much on one person that losing them could hurt it badly.",
+    "why": "Nvidia supplies most of the world's AI computing. If one person's exit can move its value by a trillion dollars, the whole AI industry carries that risk.",
+    "evidence": [
+      "The company's value swung by roughly a trillion dollars between his exit and return (see the Timeline tab).",
+      "He has about 60 direct reports and no named successor; Nvidia's own annual report lists dependence on its long-standing management as a risk.",
+      "After returning he reportedly told staff Nvidia does not need a succession plan; the stock fell 6% that day."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "A named successor or chief operating officer.",
+    "question": "What happens to AI progress when the most important supplier depends on one founder?"
+  },
+  {
+    "key": "ai",
+    "title": "AI development dependency",
+    "short": "AI dependency",
+    "level": "high",
+    "description": "Nearly every big AI lab runs on Nvidia chips, and Nvidia depends on one manufacturer in Taiwan. A shock anywhere in this chain is felt by everyone.",
+    "why": "Concentration gives a few firms, and the governments around them, outsized power over who can build advanced AI and how fast.",
+    "evidence": [
+      "Taiwan Semiconductor Manufacturing Company (TSMC) makes virtually all of Nvidia's leading-edge chips; Nvidia reportedly booked about half or more of TSMC's advanced chip-packaging capacity for 2026.",
+      "High-bandwidth memory, a key component, comes mainly from SK Hynix, with Micron and Samsung, and was reported sold out through 2026.",
+      "Nvidia guaranteed up to $118bn of partners' data-centre obligations as of October 2026, $105bn of it for one Ohio campus leased to OpenAI (Nvidia filing)."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "Output at TSMC's Arizona plants; second suppliers for packaging and memory.",
+    "question": "Is the AI industry building on a single point of failure, and who pays if it breaks?"
+  },
+  {
+    "key": "hr",
+    "title": "Human rights and misuse",
+    "short": "Human rights",
+    "level": "medium",
+    "description": "Powerful chips can be used to watch and control people, and the minerals inside them can come from war zones.",
+    "why": "The same technology that powers helpful AI can power mass surveillance. Firms that supply it share responsibility for foreseeable misuse.",
+    "evidence": [
+      "In 2020 US lawmakers asked Nvidia about its chips powering a supercomputer used to monitor Uyghurs in Xinjiang (Congressional-Executive Commission on China).",
+      "Alibaba, Megaspeed's anchor customer, co-founded Zhejiang Lab, whose researchers worked on automating cyberattacks; Century Litong's customers included a unit of a state military-electronics group.",
+      "Global Witness (June 2026) found minerals from armed-group mines in the Democratic Republic of Congo may reach supply chains linked to Nvidia."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "Mandatory, not voluntary, chip location tracking; audits of rented-compute customers.",
+    "question": "Who is responsible for how AI computing is used once it is rented by the hour to unknown users?"
+  },
+  {
+    "key": "et",
+    "title": "Ethics and workplace culture",
+    "short": "Ethics",
+    "level": "medium",
+    "description": "Beyond the law: how a company treats its staff, its critics and investigators shows its culture.",
+    "why": "Culture decides whether problems are reported early or buried. In a firm this powerful, silence has industry-wide costs.",
+    "evidence": [
+      "The New York Times (20 November) reported two decades of public humiliation of staff by Huang; a former human resources head who objected was fired and later got a confidential settlement of over $1m. Huang denied those claims at the time.",
+      "For years Huang said there was 'no evidence' of chip diversion; Nvidia called Anthropic's smuggling warnings 'tall tales' (May 2025).",
+      "The Information reported Nvidia tried to sideline think-tank critics of chip exports."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "The board's findings on conduct; senior staff departures.",
+    "question": "When one firm controls a scarce resource, do customers and critics feel free to speak up?"
+  },
+  {
+    "key": "fi",
+    "title": "Financial reporting and disclosure",
+    "short": "Financial",
+    "level": "medium",
+    "description": "Investors rely on honest numbers. Investigators now ask whether Nvidia's reports showed the China risk clearly.",
+    "why": "If investors could not see where chips ended up, markets mispriced the risk, and researchers relying on company reports were misled too.",
+    "evidence": [
+      "Reuters reported on 20 November that staff at the Securities and Exchange Commission (SEC), the US markets regulator, are examining potential accounting issues; no wrongdoing is established.",
+      "California's attorney general subpoenaed Nvidia on 19 November over possible chip transfers to China and investor disclosures; shareholders filed a class action on 9 November.",
+      "Nvidia reports sales by customer headquarters, not shipping location; the Financial Times reported about $104bn of 2025 revenue booked through its Singapore unit."
+    ],
+    "impact": [],
+    "caseFor": [],
+    "signal": "Nvidia's quarterly report (Form 10-Q), due about 4 December.",
+    "question": "Should chip companies report where chips end up, not just who paid?"
+  }
+]
