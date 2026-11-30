@@ -43,23 +43,6 @@ export function renderBrief({ meta, brief }) {
       return html;
     })
     .join("");
-
-  const msg = $("copym");
-  const blocked = "Copy was blocked here; select the text and copy it instead.";
-  $("copyb").addEventListener("click", async () => {
-    msg.textContent = "";
-    // Some browsers never answer a clipboard request they won't allow; show the fallback after 2 s.
-    const slow = setTimeout(() => { if (!msg.textContent) msg.textContent = blocked; }, 2000);
-    try {
-      if (!navigator.clipboard) throw new Error("no clipboard");
-      await navigator.clipboard.writeText($("briefdoc").innerText);
-      msg.textContent = "Copied.";
-    } catch (e) {
-      msg.textContent = blocked;
-    } finally {
-      clearTimeout(slow);
-    }
-  });
 }
 
 /* ---------- Overview ---------- */

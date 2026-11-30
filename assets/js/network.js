@@ -12,6 +12,44 @@ const LEG_MS = 1600;     // token travel time per leg
 const DWELL_MS = 3200;   // pause on each node
 const FONT_NAME = "600 13px Manrope, system-ui, sans-serif";
 const FONT_KIND = "500 12px Manrope, system-ui, sans-serif";
+const FONT_CTRY = "500 10.5px Manrope, system-ui, sans-serif";
+const COMPACT = 1000;    // px: below this the cards use short names
+const GAP_X = 12;        // px: minimum space between cards side by side
+const GAP_Y = 8;         // px: minimum space between cards stacked
+
+/** Push overlapping cards apart, mostly up and down so lanes keep their columns. */
+function separate(geo, W, H) {
+  const list = Object.values(geo);
+  const fit = (g) => {
+    g.x = clamp(g.x, g.hw + 4, W - g.hw - 4);
+    g.y = clamp(g.y, g.hh + 4, H - g.hh - 4);
+  };
+  for (let pass = 0; pass < 400; pass++) {
+    let moved = false;
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i];
+        const b = list[j];
+        const ox = a.hw + b.hw + GAP_X - Math.abs(a.x - b.x);
+        const oy = a.hh + b.hh + GAP_Y - Math.abs(a.y - b.y);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        if (oy <= ox * 2) {
+          const s = (oy / 2 + 0.5) * (a.y <= b.y ? 1 : -1);
+          a.y -= s;
+          b.y += s;
+        } else {
+          const s = (ox / 2 + 0.5) * (a.x <= b.x ? 1 : -1);
+          a.x -= s;
+          b.x += s;
+        }
+        fit(a);
+        fit(b);
+      }
+    }
+    if (!moved) break;
+  }
+}
 
 let measureCtx;
 function textWidth(text, font) {
@@ -85,17 +123,20 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     const top = narrow ? 30 : 50;
     const span = H - (narrow ? 70 : 100);
 
-    // Card sizes from the label text, then centres clamped so cards stay inside the map.
+    // Card sizes from the label text (name, plus the country in fine print), then centres clamped
+    // inside the map and pushed apart wherever two cards would touch.
     geo = {};
     nodes.forEach((n) => {
-      const name = narrow ? n.short : n.display || n.label;
-      const kind = narrow ? "" : n.kind || ""; // shown under the card on hover or selection
-      const w = textWidth(name, FONT_NAME) + (narrow ? 20 : 26);
-      const h = 26;
+      const name = W < COMPACT ? n.short : n.display || n.label;
+      const kind = narrow ? "" : n.kind || ""; // shown under the card on hover or keyboard focus
+      const ctry = n.country || "";
+      const w = Math.max(textWidth(name, FONT_NAME), ctry ? textWidth(ctry, FONT_CTRY) : 0) + (narrow ? 20 : 26);
+      const h = ctry ? 38 : 26;
       const x = m + (narrow ? n.nx : n.x) * (W - 2 * m);
       const y = top + (narrow ? n.ny : n.y) * span;
-      geo[n.id] = { x: clamp(x, w / 2 + 4, W - w / 2 - 4), y: clamp(y, h / 2 + 4, H - h / 2 - 4), hw: w / 2, hh: h / 2, name, kind };
+      geo[n.id] = { x: clamp(x, w / 2 + 4, W - w / 2 - 4), y: clamp(y, h / 2 + 4, H - h / 2 - 4), hw: w / 2, hh: h / 2, name, kind, ctry };
     });
+    separate(geo, W, H);
 
     let h = "<defs>";
     for (const k of ["chips", "own", "ppl"]) {
@@ -151,11 +192,12 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
       const x = g.x - g.hw;
       const y = g.y - g.hh;
       h +=
-        `<g class="node${n.id === selected ? " sel" : ""}" tabindex="0" role="button" aria-label="${esc(n.label + (n.kind ? ", " + n.kind : ""))}" data-id="${esc(n.id)}">` +
+        `<g class="node${n.id === selected ? " sel" : ""}" tabindex="0" role="button" aria-label="${esc(n.label + (n.kind ? ", " + n.kind : "") + (n.country ? ", registered in " + n.country : ""))}" data-id="${esc(n.id)}">` +
         `<rect class="card" x="${x}" y="${y}" width="${g.hw * 2}" height="${g.hh * 2}" rx="8"/>` +
         `<rect class="strip" x="${x + 4}" y="${y + 5}" width="3" height="${g.hh * 2 - 10}" rx="1.5" fill="${STRIP[n.group]}"/>` +
         (n.status === "a" ? `<circle class="alleged" cx="${x + g.hw * 2 - 7}" cy="${y + 7}" r="3.5"/>` : "") +
         `<text class="n" x="${x + (narrow ? 11 : 13)}" y="${y + 17.5}">${esc(g.name)}</text>` +
+        (g.ctry ? `<text class="c" x="${x + (narrow ? 11 : 13)}" y="${y + 31}">${esc(g.ctry)}</text>` : "") +
         (g.kind ? `<text class="k" x="${g.x}" y="${y + g.hh * 2 + 15}" text-anchor="middle">${esc(g.kind)}</text>` : "") +
         `</g>`;
     });
@@ -223,7 +265,9 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     detailEl.innerHTML =
       (caption ? `<p class="cap">${esc(caption)}</p>` : "") + steps +
       statusTag(n.status, "long") +
-      `<h3>${esc(n.label)}</h3><p class="mute">${esc(n.role)}</p>${ul(n.facts)}` +
+      `<h3>${esc(n.label)}</h3>` +
+      (n.country ? `<p class="small ctry">Registered in: <strong>${esc(n.country)}</strong></p>` : "") +
+      `<p class="mute">${esc(n.role)}</p>${ul(n.facts)}` +
       `<p><strong>Why it matters:</strong> ${esc(n.why)}</p>` +
       (n.sayari ? `<p class="small" style="margin-top:10px"><a href="${esc(sayariUrl(n.sayari))}">See the Sayari record</a></p>` : "");
   }

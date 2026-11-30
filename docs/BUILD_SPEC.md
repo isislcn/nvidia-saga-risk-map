@@ -8,7 +8,7 @@ This is the technical specification for rebuilding `reference/index.html` as a m
 
 - **Static only.** Plain HTML, CSS and JavaScript (ES modules). No framework and no build step. The only external resource is Google Fonts (Manrope).
 - **Content separated from code.** Every word, number, date and link lives in `data/*.json`. JavaScript only renders it.
-- **Feature parity.** Every tab, table, filter, map, animation, quiz and the copy button behave as in the reference.
+- **Feature parity.** Every tab, table, filter, map, animation and quiz behaves as in the reference. (The reference's copy button was removed at the author's request.)
 - **Works under a subpath.** All URLs are relative (`./data/...`, `./assets/...`), because GitHub Pages serves the site at `/<repo>/`.
 - **Accessible and responsive.** It must work at 360 px, 720 px and 1300 px wide, with no sideways page scroll. It supports light and dark mode, reduced motion and keyboard use.
 - **Safe rendering.** All data is inserted as text: use `textContent`, or escape `& < > " '` before building HTML strings. Only `https://` URLs from `sources.json`, or URLs built from Sayari entity IDs, become links.
@@ -48,10 +48,11 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 
 - Draw it in an absolutely positioned SVG inside `.fig`, sized from `clientWidth`/`clientHeight`. Redraw it when the size changes (`ResizeObserver`), when its tab opens, and once the web font has loaded.
 - **Two layouts per node.** Desktop uses `x,y`; narrow screens (width < 620 px) use `nx,ny`. Both are fractions from 0 to 1. Cards are kept inside the map edges.
-- **Nodes are small rounded cards** showing the name (`display` on desktop, `short` on phones):
+- **Nodes are small rounded cards** showing the name (`display` when the map is at least 1000 px wide, otherwise `short`) and, for companies, the place of registration (`country`) in fine print under it:
   - a coloured strip on the left marks the group: `co` company (emerald), `own` owner or holding company (slate), `ppl` person (claret), `gov` government (ink);
   - alleged nodes (`status:"a"`) get a small claret dot in the corner;
-  - the role (`kind`) appears as a small line under the card when it is pointed at, focused or selected (desktop only).
+  - the role (`kind`) appears as a small line under the card when it is pointed at or focused (desktop only);
+  - after placement, overlapping cards are pushed apart (mostly up and down, so lanes keep their columns), leaving at least 12 px side by side and 8 px stacked.
 - **Lanes (optional, desktop only).** `lanes: [{label, from, to}]` in the data draws shaded columns with uppercase headers. Map 1 uses Chipmaker / Server makers / Megaspeed group / Customers and destinations.
 - **Edges:** `[from, to, type, suspected(0|1), label]`.
   - Drawn as gentle curves that bow to the left of their direction, so links in opposite directions separate. Links of different types between the same two nodes are fanned apart.
@@ -59,7 +60,7 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
   - Arrowheads use `markerUnits="userSpaceOnUse"`. Links start and end at the card edges.
   - A link's label appears only when that link is pointed at, or for the current route step.
 - **Opening view:** `defaultFilter` in the data (map 1: `chips`). Besides the filtered links, the selected card's own links are always drawn.
-- **Focus:** pointing at a card (or tabbing to it) highlights its links and neighbours and dims the rest. Clicking a card, or pressing Enter or Space on it, selects it (gold fill), highlights its links and fills the detail panel. The panel shows a status tag, name, role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
+- **Focus:** pointing at a card (or tabbing to it) highlights its links and neighbours and dims the rest. Clicking a card, or pressing Enter or Space on it, selects it (gold fill), highlights its links and fills the detail panel. The panel shows a status tag, name, "Registered in: {country}" (companies only), role, bullet points, "Why it matters" and an optional Sayari link (`https://graph.sayari.com/resource/entity/{sy}`).
 - **Filters:** All links / Chips and money / Ownership / People, as toggle buttons with `aria-pressed`.
 - **Route playback** (map 1 only):
   - The route lists node ids, e.g. `nvidia → mega → speed → alibaba → zlab` then `speed → china`.
@@ -118,7 +119,6 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 - A top-risks table (Risk | Rating badge | In one line).
 - Two columns: *What to watch* (a date table with dates that don't wrap) and *What we still don't know*.
 - Discussion questions grouped into *Policy and security*, *Governance* and *Research method*, numbered continuously.
-- A "Copy the one-pager as text" button using `navigator.clipboard.writeText(el.innerText)`. If the copy is blocked, show a visible fallback message.
 
 ## 5. Data schemas
 
@@ -143,8 +143,9 @@ All files are UTF-8 JSON. Dates are display strings, kept exactly as in the refe
 { "start": "mega", "route": [["nvidia","mega","speed","alibaba","zlab"],["speed","china"]] /* or null */,
   "routeNote": "...", "legend": [{ "title": "...", "text": "..." }],
   "nodes": [{ "id": "mega", "label": "Megaspeed International", "short": "Megaspeed", "display": "Megaspeed International",
-              "kind": "cloud firm (Singapore)", "x": 0.48, "y": 0.4, "nx": 0.42, "ny": 0.34,
+              "kind": "cloud firm (Singapore)", "country": "Singapore", "x": 0.48, "y": 0.4, "nx": 0.42, "ny": 0.34,
               "group": "co|own|ppl|gov", "status": "c|r|a", "role": "...", "facts": ["..."], "why": "...", "sayari": "FN6-5HO_izVKgXRmQfy1jg" }],
+  // "country" (optional, companies only): place of registration. Where that differs from the real base, add it, e.g. "Cayman Islands (China-based)".
   "edges": [["nvidia","mega","chips",0,"sold direct; Cloud Partner"]] }
 
 // lenses.json  (key = short id used everywhere: ns, ci, sh, gv, pol, km, ai, hr, et, fi)
@@ -189,10 +190,13 @@ Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint p
 | `--ok` | `#2f6f1f` | `#8fdc7c` |
 | `--warn` | `#9a5b00` | `#ffc35a` |
 | masthead band | `#0b2620` | `#0b2620` |
+| `--head` (headings) | `#0a6650` | `#e8f4ef` |
 
 - **Implementation:** use `color-scheme: light dark` with `light-dark()`. `:root[data-theme=light|dark]` must override, because some hosts set this attribute.
-- **Type:** Manrope. Titles are 800 weight with tracking −0.02em and line-height 1.08. Body text is 16–17 px; nothing is smaller than 13 px.
+- **Type:** Manrope. Titles are 800 weight with tracking −0.02em and line-height 1.08. Body text is 16–17 px; nothing is smaller than 13 px, except two pieces of fine print: the masthead's last-updated line (11 px) and the country under each map card (10.5 px).
 - **Gold** (`--y`) is used only for: the key figure, the bottom-line box, High risk tiles and badges, selected map nodes and the route token.
+- **Headings** (h1–h3) use `--head`: deep emerald in light mode, pale ink in dark mode.
+- **Circuit motif:** the masthead's circuit traces recur as a trace after each section label, a trace divider above the Previous/Next links, and a thin strip on the top edge of the One-pager card and the footer. None of them run behind text, and none print.
 - **Shape:** tabs and buttons are rounded rectangles (8 px corners); risk badges and status tags use 6 px corners.
 - **Controls** are at least 44 px tall with a visible focus ring (`outline: 3px solid var(--chip)`). Pressed state uses `aria-pressed`.
 - **Layout:** content max-width 1240 px, gutter `max(5vw,16px)`. Every grid uses `minmax(0,1fr)` tracks. Wide tables sit in `overflow-x:auto` wrappers.
@@ -209,7 +213,7 @@ Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint p
 - [ ] With no hash, the site opens on the **One-pager**; each tab's hash deep-links and the browser back button works.
 - [ ] The prev/next links on every tab follow the tab order.
 - [ ] Map 1 route passes through Megaspeed; Pause/Resume holds position; Previous/Next step work; the step caption and step list update.
-- [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping cards.
+- [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping cards at any width; company cards show their country.
 - [ ] Risk tiles are sorted High first, High tiles are fully gold with a dark outline, and the detail panel shows "Why it matters".
 - [ ] The stock table shows a signed company-value column with "reported"/"est." labels.
 - [ ] The past-cases table runs from oldest to newest.

@@ -323,7 +323,7 @@ th{font-weight:700;font-size:14px}
 .net .node text{stroke:none;paint-order:normal}
 .net .node text.n{font:600 13px Manrope,system-ui,sans-serif;fill:var(--ink)}
 .net .node text.k{display:none;font:500 12px Manrope,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
-.net .node.hov text.k,.net .node.sel text.k,.net .node:focus-visible text.k{display:block}
+.net .node.hov text.k,.net .node:focus-visible text.k{display:block}
 .net .node .alleged{fill:var(--ppl)}
 .net .node:hover .card,.net.focus .node.nb .card{stroke:var(--chip);stroke-width:1.5}
 .net .node.sel .card{fill:var(--y);stroke:var(--yink);stroke-width:1.5}
@@ -358,6 +358,42 @@ th{font-weight:700;font-size:14px}
 .steps-list li{margin-bottom:2px}
 .steps-list li.cur{color:var(--ink);font-weight:700}
 .steps-list li.done{color:var(--ink)}
+
+/* Map cards: country of registration in fine print under the name; a bit more room for two-line cards */
+.net .node text.c{font:500 10.5px Manrope,system-ui,sans-serif;fill:var(--mute);letter-spacing:.01em}
+.net .node.sel text.c{fill:#3b3420}
+.detail .ctry{margin:-4px 0 8px;color:var(--mute)}
+.detail .ctry strong{color:var(--ink);font-weight:600}
+.fig{min-height:640px}
+@media(max-width:620px){.fig{min-height:900px}}
+
+/* ---------- 14. Green headings and the circuit motif carried through the site ---------- */
+
+/* Headings: deep emerald in light mode (about 6.5:1 on the page), pale ink in dark mode */
+:root{--head:light-dark(#0a6650,#e8f4ef)}
+h1,h2,h3,.lensd h4{color:var(--head)}
+
+/* Section label: a short circuit trace with solder pads runs off the end of the label */
+.panel>h2[data-eyebrow]::before,.panel .top h1[data-eyebrow]::before{padding-right:78px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='14'%3E%3Cpath d='M4 9h24l5-5h26' fill='none' stroke='%231a9e7a' stroke-width='1.6'/%3E%3Ccircle cx='4' cy='9' r='2.4' fill='%231a9e7a'/%3E%3Ccircle cx='63' cy='4' r='3.2' fill='none' stroke='%231a9e7a' stroke-width='1.6'/%3E%3C/svg%3E") right calc(50% + 4px)/70px 14px no-repeat}
+
+/* Foot of every tab: the divider above Previous / Next is a circuit trace instead of a plain rule */
+.pn{border-top:0;padding-top:22px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='10'%3E%3Cpath d='M0 7h70l4-4h36l4 4h66' fill='none' stroke='%231a9e7a' stroke-width='1.2' opacity='.55'/%3E%3Ccircle cx='92' cy='3' r='2' fill='%231a9e7a' opacity='.7'/%3E%3C/svg%3E") left top/180px 10px repeat-x}
+
+/* One-pager card: a thin strip of the circuit band across its top edge */
+.brief{position:relative;overflow:hidden;padding-top:calc(clamp(18px,3vw,36px) + 10px)}
+.brief::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='60'%3E%3Cg fill='none' stroke='%234fe0b8' stroke-width='1.2' opacity='.35'%3E%3Cpath d='M0 18h70l14 14h60l12-12h104'/%3E%3Cpath d='M0 48h40l18-18h46l16 16h140'/%3E%3C/g%3E%3Cg fill='%234fe0b8' opacity='.55'%3E%3Ccircle cx='84' cy='32' r='2.6'/%3E%3Ccircle cx='156' cy='20' r='2.6'/%3E%3Ccircle cx='58' cy='30' r='2.6'/%3E%3Ccircle cx='120' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") left -12px/130px 30px repeat-x,var(--band)}
+
+/* Footer: a thin strip of the masthead's circuit traces along its top edge, clear of the text */
+.foot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='60'%3E%3Cg fill='none' stroke='%234fe0b8' stroke-width='1.2' opacity='.35'%3E%3Cpath d='M0 18h70l14 14h60l12-12h104'/%3E%3Cpath d='M0 48h40l18-18h46l16 16h140'/%3E%3C/g%3E%3Cg fill='%234fe0b8' opacity='.55'%3E%3Ccircle cx='84' cy='32' r='2.6'/%3E%3Ccircle cx='156' cy='20' r='2.6'/%3E%3Ccircle cx='58' cy='30' r='2.6'/%3E%3Ccircle cx='120' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") left -12px/130px 30px repeat-x,var(--band);padding-top:34px}
+
+@media print{
+  .panel>h2[data-eyebrow]::before,.panel .top h1[data-eyebrow]::before{padding-right:0;background:none}
+  .brief{padding-top:0}.brief::before{display:none}
+  .foot{background:none}
+}
 
 /* ---------- 13. Masthead: theme toggle and last-updated line ----------
    Toggle sits in the top-right corner of the band; the last-updated line sits in the lower-right corner.
