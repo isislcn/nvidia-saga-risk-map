@@ -49,7 +49,7 @@
       "x": 0.38,
       "y": 0.05,
       "nx": 0.5,
-      "ny": 0,
+      "ny": 0.06,
       "group": "ppl",
       "status": "r",
       "role": "Alice Huang's sister (identified by The New York Times and The Information).",
@@ -329,6 +329,7 @@
     },
     {
       "id": "lettall",
+      "icon": "factory",
       "label": "Jiangsu Lettall Electronic",
       "short": "Lettall",
       "display": "Jiangsu Lettall",
@@ -528,7 +529,8 @@
       "litong",
       "chips",
       1,
-      "some hardware reached Litong (reported)"
+      "some hardware reached Litong (reported)",
+      "ship"
     ],
     [
       "litong",

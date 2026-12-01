@@ -31,10 +31,10 @@
 </div>
 
 <nav class="tabs pad" role="tablist" aria-label="Sections" id="tabs">
+<a href="#chips" role="tab">Follow the chips</a>
 <a href="#brief" role="tab">One-pager</a>
 <a href="#overview" role="tab">Overview</a>
 <a href="#timeline" role="tab">Timeline</a>
-<a href="#chips" role="tab">Follow the chips</a>
 <a href="#china" role="tab">Into China</a>
 <a href="#lens" role="tab">Risk lens</a>
 <a href="#players" role="tab">Who wants what</a>
@@ -112,15 +112,16 @@
 <!-- FOLLOW THE CHIPS (map 1) -->
 <section class="panel" id="p-chips" role="tabpanel" aria-label="Follow the chips">
 <h2>Follow the chips: who sold to whom, who owns what</h2>
-<p class="lead">Read the map from left to right: the chipmaker, then the server makers, then Megaspeed's companies, then customers and suspected destinations. Owners sit along the top; people along the bottom. Point at or click any box to see its links, what it is and why it matters.</p>
-<div class="whos" id="whos1"></div>
 <div class="ctl" role="group" aria-label="Map filters" id="ctl1"></div>
-<p class="small" style="margin:10px 0 0;max-width:80ch"><strong>Note on the route:</strong> <span id="route-note1"></span></p>
 <div class="ctl small" aria-hidden="true"><span class="leg"><i style="border-color:var(--chip)"></i>chips or money</span><span class="leg"><i style="border-color:var(--own);border-top-style:dashed"></i>ownership</span><span class="leg"><i style="border-color:var(--ppl);border-top-style:dotted"></i>people and roles</span><span class="leg">faded line = suspected, not proven</span></div>
 <div class="netbox">
+<div class="story" id="story1" aria-live="polite"></div>
 <div class="fig" id="fig1"><svg id="net1" role="img" aria-label="Network map of Nvidia, its server makers, Megaspeed's companies, owners, customers and people"></svg></div>
 <aside class="detail" id="det1" aria-live="polite"></aside>
 </div>
+<p class="lead" style="margin-top:18px">Read the map from left to right: the chipmaker, then the server makers, then Megaspeed's companies, then customers and suspected destinations. Owners sit along the top; people along the bottom. Point at or click any box to see its links, what it is and why it matters.</p>
+<p class="small" style="margin:10px 0 0;max-width:80ch"><strong>Note on the route:</strong> <span id="route-note1"></span></p>
+<div class="whos" id="whos1"></div>
 <div class="box">
 <h3>Who's who: the three people most often confused</h3>
 <div class="scroll"><table class="stack who2" id="people"><thead><tr><th>Person</th><th>Who they are</th><th>Why analysts flag them</th><th>Status</th></tr></thead><tbody></tbody></table></div>

@@ -18,10 +18,10 @@ This is the technical specification for rebuilding `reference/index.html` as a m
 - `<title>Nvidia Saga Risk Map</title>`, viewport meta, preconnect plus a Google Fonts link for Manrope 400–800.
 - A masthead with the site name and a **"Last updated {date} · developing story"** line, filled from `meta.json`. The title is split at its colon: the name before it is bold, the rest is an emerald subtitle. The last-updated line is quiet 11 px text in the lower-right corner of the band. A light/dark toggle sits in the top-right corner: the page starts in the visitor's system mode, and a click sets `data-theme` on `<html>` and remembers it in `localStorage` (`theme`). A small inline script in `<head>` applies the saved choice before the page paints.
 - A sticky tab bar, `<nav role="tablist">`, with links in this order:
-  1. `#brief` One-pager *(default when there is no hash)*
-  2. `#overview` Overview
-  3. `#timeline` Timeline
-  4. `#chips` Follow the chips
+  1. `#chips` Follow the chips *(the landing page: default when there is no hash)*
+  2. `#brief` One-pager
+  3. `#overview` Overview
+  4. `#timeline` Timeline
   5. `#china` Into China
   6. `#lens` Risk lens
   7. `#players` Who wants what
@@ -49,12 +49,14 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 - Draw it in an absolutely positioned SVG inside `.fig`, sized from `clientWidth`/`clientHeight`. Redraw it when the size changes (`ResizeObserver`), when its tab opens, and once the web font has loaded.
 - **Two layouts per node.** Desktop uses `x,y`; narrow screens (width < 620 px) use `nx,ny`. Both are fractions from 0 to 1. Cards are kept inside the map edges.
 - **Nodes are small rounded cards** showing the name (`display` when the map is at least 1000 px wide, otherwise `short`) and, for companies, the place of registration (`country`) in fine print under it:
-  - a coloured strip on the left marks the group: `co` company (emerald), `own` owner or holding company (slate), `ppl` person (claret), `gov` government (ink);
+  - cards are raised (a darker 4 px base under the face, a soft sheen and shadow) and lift 2 px on hover or focus;
+  - a small 2.5D icon on the left, in the group colour (`co` emerald, `own` slate, `ppl` claret, `gov` ink): a factory for makers of chips or servers (`"icon": "factory"` in the data), an office block for other companies and owners, a figure for people, a pillared building for government;
   - alleged nodes (`status:"a"`) get a small claret dot in the corner;
   - the role (`kind`) appears as a small line under the card when it is pointed at or focused (desktop only);
   - after placement, overlapping cards are pushed apart (mostly up and down, so lanes keep their columns), leaving at least 12 px side by side and 8 px stacked.
 - **Lanes (optional, desktop only).** `lanes: [{label, from, to}]` in the data draws shaded columns with uppercase headers. Map 1 uses Chipmaker / Server makers / Megaspeed group / Customers and destinations.
-- **Edges:** `[from, to, type, suspected(0|1), label]`.
+- **Edges:** `[from, to, type, suspected(0|1), label]`, plus an optional sixth item `"ship"` for physical shipments of chips or servers. A small cargo ship sails along each shipment link (SVG `animateMotion`); under reduced motion it sits still mid-way. Loans, rentals, payments and airfreight get no ship.
+- **Picture key** above each map explains the icons and the ship; it lists only what that map uses.
   - Drawn as gentle curves that bow to the left of their direction, so links in opposite directions separate. Links of different types between the same two nodes are fanned apart.
   - Types and line styles: `chips` (emerald, solid), `own` (slate, dashed), `ppl` (claret, dotted). Suspected edges are drawn at reduced opacity.
   - Arrowheads use `markerUnits="userSpaceOnUse"`. Links start and end at the card edges.
@@ -65,7 +67,10 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
 - **Route playback** (map 1 only):
   - The route lists node ids, e.g. `nvidia → mega → speed → alibaba → zlab` then `speed → china`.
   - While it plays, everything off the route fades; the route links are numbered on the map, and the current step's link is bold and labelled.
-  - A gold token travels each leg along its curve in 1.6 s, then pauses 3.2 s on the card.
+  - A gold chip token travels each leg along its curve in 3 s, then pauses 6.5 s on the card, slow enough to follow and to read the step's security note.
+  - **Landing autoplay:** when the page opens on map 1 (no hash or `#chips`), the route plays once by itself after the font loads. It does not autoplay under reduced motion. Leaving the tab stops it and returns the map to its opening view.
+  - **Security story box** (`#story1`): on desktop it sits above the detail panel; on phones, above the map. It shows `routeTitle` and `routeIntro` when idle, "Step n of N", the two short names, step dots and `routeWhy[n]` while playing, and `routeEnd` when the route finishes. All states are stacked in one grid cell so the box never changes height.
+  - Map 1's layout puts the map high on the page: heading, controls, line legend and picture key, then the map; the reading guide, route note and lane legend follow the map.
   - The detail panel shows a caption, `Step n of N: A → B (edge label)`, and the list of all steps with the current one in bold.
   - **Pause/Resume** toggles without losing position; it is disabled when nothing is playing.
   - **← Previous step / Next step →** jump to the end of a step and hold there; Resume continues from that point.
@@ -112,7 +117,7 @@ A reusable factory: `createNetwork({svgEl, figEl, detailEl, controlsEl, data})`.
   - one-pager risks
 - Ledger statuses map to tags: Confirmed or Records = green; Reported = amber; Alleged, Disputed, Not supported or Claimed by critics = claret.
 
-### 4.6 One-pager (first tab)
+### 4.6 One-pager
 - **Header line:** "Executive summary · last updated {date} · developing story".
 - **Bottom line:** a gold box with a dark 2 px outline.
 - Two columns: *What happened* and *Why it matters*.
@@ -142,6 +147,7 @@ All files are UTF-8 JSON. Dates are display strings, kept exactly as in the refe
 // network-*.json
 { "start": "mega", "route": [["nvidia","mega","speed","alibaba","zlab"],["speed","china"]] /* or null */,
   "routeNote": "...", "legend": [{ "title": "...", "text": "..." }],
+  "routeTitle": "...", "routeIntro": "...", "routeWhy": ["one security note per route leg"], "routeEnd": "...",   // map 1 only
   "nodes": [{ "id": "mega", "label": "Megaspeed International", "short": "Megaspeed", "display": "Megaspeed International",
               "kind": "cloud firm (Singapore)", "country": "Singapore", "x": 0.48, "y": 0.4, "nx": 0.42, "ny": 0.34,
               "group": "co|own|ppl|gov", "status": "c|r|a", "role": "...", "facts": ["..."], "why": "...", "sayari": "FN6-5HO_izVKgXRmQfy1jg" }],
@@ -210,7 +216,7 @@ Design: **"Lab report"**, inspired by a circuit-board image. It is a pale mint p
 
 ## 8. Acceptance checklist
 
-- [ ] With no hash, the site opens on the **One-pager**; each tab's hash deep-links and the browser back button works.
+- [ ] With no hash, the site opens on **Follow the chips** and the route plays with its security story (not under reduced motion); each tab's hash deep-links and the browser back button works.
 - [ ] The prev/next links on every tab follow the tab order.
 - [ ] Map 1 route passes through Megaspeed; Pause/Resume holds position; Previous/Next step work; the step caption and step list update.
 - [ ] Both maps redraw on resize and use the narrow layout below 620 px with no overlapping cards at any width; company cards show their country.

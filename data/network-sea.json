@@ -36,6 +36,16 @@
       "china"
     ]
   ],
+  "routeTitle": "Why this is a security issue",
+  "routeIntro": "Watch one chip's journey from Nvidia towards China. Each step shows where US export controls can fail.",
+  "routeWhy": [
+    "Export controls stop at the sale. Megaspeed imported at least $4.6bn of Nvidia hardware, about 136,000 graphics chips, and a seller cannot fully control where chips go once they are sold.",
+    "The chips move into a Malaysian subsidiary whose address in shipping records was a run-down storefront. Every extra company in the chain makes the real end user harder to see.",
+    "A Chinese tech giant uses the computing power in Malaysia. Renting chips remotely is legal if their owner is not Chinese-headquartered: this is the remote-rental loophole.",
+    "Dual-use risk: Zhejiang Lab, co-founded by Alibaba, has documented military links, and the computing that runs shopping apps can also train military AI. It is unclear whether Megaspeed's chips reached the lab.",
+    "The alleged physical leak: prosecutors reportedly hold airfreight records of Nvidia H200 chips flown from Malaysia to Hong Kong. Megaspeed denies smuggling, and nobody has been convicted."
+  ],
+  "routeEnd": "That is the security gap: chips sold legally by a US company can end up powering Chinese AI, by remote rental or, allegedly, by smuggling.",
   "routeNote": "the animation follows the reported path through Megaspeed. In practice most servers went from Aivres straight to Speedmatrix, Megaspeed's Malaysian subsidiary, so they stayed inside the Megaspeed group without passing through the Singapore parent. Use Pause to stop at any step.",
   "legend": [
     {
@@ -77,6 +87,7 @@
     },
     {
       "id": "nvidia",
+      "icon": "factory",
       "label": "Nvidia",
       "short": "Nvidia",
       "display": "Nvidia",
@@ -98,6 +109,7 @@
     },
     {
       "id": "aivres",
+      "icon": "factory",
       "label": "Aivres",
       "short": "Aivres",
       "display": "Aivres",
@@ -119,6 +131,7 @@
     },
     {
       "id": "giga",
+      "icon": "factory",
       "label": "Giga Computing",
       "short": "Giga",
       "display": "Giga Computing",
@@ -140,6 +153,7 @@
     },
     {
       "id": "smci",
+      "icon": "factory",
       "label": "Supermicro",
       "short": "Supermicro",
       "display": "Supermicro",
@@ -469,77 +483,88 @@
       "mega",
       "chips",
       0,
-      "sold direct; Cloud Partner"
+      "sold direct; Cloud Partner",
+      "ship"
     ],
     [
       "nvidia",
       "aivres",
       "chips",
       0,
-      "chips to server maker"
+      "chips to server maker",
+      "ship"
     ],
     [
       "nvidia",
       "giga",
       "chips",
       0,
-      "chips"
+      "chips",
+      "ship"
     ],
     [
       "nvidia",
       "smci",
       "chips",
       0,
-      "chips"
+      "chips",
+      "ship"
     ],
     [
       "aivres",
       "speed",
       "chips",
       0,
-      "servers (most purchases)"
+      "servers (most purchases)",
+      "ship"
     ],
     [
       "giga",
       "mega",
       "chips",
       0,
-      "servers"
+      "servers",
+      "ship"
     ],
     [
       "giga",
       "speed",
       "chips",
       0,
-      "servers"
+      "servers",
+      "ship"
     ],
     [
       "smci",
       "mega",
       "chips",
       0,
-      "servers"
+      "servers",
+      "ship"
     ],
     [
       "mega",
       "speed",
       "chips",
       0,
-      "stock to subsidiary"
+      "stock to subsidiary",
+      "ship"
     ],
     [
       "mega",
       "msid",
       "chips",
       0,
-      "stock to affiliate"
+      "stock to affiliate",
+      "ship"
     ],
     [
       "speed",
       "msth",
       "chips",
       0,
-      "shipments"
+      "shipments",
+      "ship"
     ],
     [
       "speed",
@@ -574,7 +599,8 @@
       "china",
       "chips",
       1,
-      "suspected onward shipment"
+      "suspected onward shipment",
+      "ship"
     ],
     [
       "own7",

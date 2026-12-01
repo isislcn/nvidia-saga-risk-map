@@ -129,12 +129,13 @@ for (const [name, network] of [['network-sea', data['network-sea']], ['network-c
     for (const field of ['id','label','short','kind','x','y','nx','ny','group','status','role','facts','why']) {
       if (!Object.prototype.hasOwnProperty.call(node, field)) fail(`data/${name}.json: node "${node.id || '?'}" missing "${field}"`);
     }
+    if ('icon' in node && !['factory','office','person','gov'].includes(node.icon)) fail(`data/${name}.json: node "${node.id}" has invalid icon "${node.icon}"`);
     if (!['co','own','ppl','gov'].includes(node.group)) fail(`data/${name}.json: node "${node.id}" has invalid group "${node.group}"`);
     if (!['c','r','a'].includes(node.status)) fail(`data/${name}.json: node "${node.id}" has invalid status "${node.status}"`);
   }
   for (const edge of network.edges || []) {
-    if (!Array.isArray(edge) || edge.length !== 5) {
-      fail(`data/${name}.json: edge must be a five-item array`);
+    if (!Array.isArray(edge) || ![5, 6].includes(edge.length) || (edge.length === 6 && edge[5] !== 'ship')) {
+      fail(`data/${name}.json: edge must be a five-item array, optionally with "ship" as a sixth item`);
       continue;
     }
     const [from, to, type, suspected, label] = edge;

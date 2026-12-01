@@ -353,7 +353,7 @@ th{font-weight:700;font-size:14px}
 .net .rbadge text{font:700 11px Manrope,system-ui,sans-serif;fill:#fff;stroke:none}
 .net .rbadge.cur circle{fill:var(--y);stroke:var(--yink)}
 .net .rbadge.cur text{fill:var(--yink)}
-.net .tok{fill:var(--y);stroke:var(--yink);stroke-width:2}
+.net .tok{filter:drop-shadow(0 2px 3px rgba(13,42,34,.35))}
 .steps-list{margin:0 0 14px;padding-left:22px;font-size:14px;color:var(--mute)}
 .steps-list li{margin-bottom:2px}
 .steps-list li.cur{color:var(--ink);font-weight:700}
@@ -393,6 +393,77 @@ h1,h2,h3,.lensd h4{color:var(--head)}
   .panel>h2[data-eyebrow]::before,.panel .top h1[data-eyebrow]::before{padding-right:0;background:none}
   .brief{padding-top:0}.brief::before{display:none}
   .foot{background:none}
+}
+
+/* ---------- 15. Maps in 2.5D: raised cards, icons, cargo ships, chip token ---------- */
+
+/* Raised cards: a darker base shows under each card face; the face lifts on hover or focus */
+.net .node .base{fill:light-dark(#b9d3c8,#030806)}
+.net .node .card{filter:drop-shadow(0 5px 7px rgba(13,42,34,.16))}
+.net .node.sel .base{fill:#b58a22}
+.net .node .lift{transition:transform .15s}
+.net .node.hov .lift,.net .node:focus-visible .lift{transform:translateY(-2px)}
+.net linearGradient stop:first-child{stop-color:light-dark(rgba(255,255,255,.95),rgba(79,224,184,.10));stop-opacity:1}
+
+/* Icons: front face in the group colour, darker sides, lighter tops, lit windows */
+.net .ic .shade,.mapkey .ic .shade{fill:rgba(0,0,0,.3)}
+.net .ic .lite,.mapkey .ic .lite{fill:rgba(255,255,255,.38)}
+.net .ic .win,.mapkey .ic .win{fill:light-dark(#f7fbf9,#0b1714)}
+.net .ic .smoke,.mapkey .ic .smoke{fill:var(--mute);opacity:.55}
+.net .node.sel .ic .win{fill:#f2c14e}
+
+/* Cargo ships on shipment links */
+.net .ship{pointer-events:none}
+.ship .hull,.mapkey .hull{fill:light-dark(#21423a,#c9e3d9)}
+.ship .deck,.mapkey .deck{fill:#a3214a}
+.ship .bridge,.mapkey .bridge{fill:light-dark(#ffffff,#e8f4ef)}
+.ship .win,.mapkey svg>g>.win{fill:#4d685f}
+.ship .shadow,.mapkey .shadow{fill:rgba(13,42,34,.18)}
+.net .ew.sus .ship{opacity:.7}
+.net.routing .ship{display:none} /* while the route plays, the gold chip is the only thing moving */
+
+/* Route token: a gold chip with pins */
+.net .tok .body{fill:var(--y);stroke:var(--yink);stroke-width:1.5}
+.net .tok .pin{stroke:var(--yink);stroke-width:1.6;stroke-linecap:round;fill:none}
+.net .tok .die{fill:none;stroke:var(--yink);stroke-width:1.2}
+
+/* Picture key above each map */
+.mapkey{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:4px 0 8px;font-size:13px;color:var(--mute)}
+.mapkey span{display:inline-flex;align-items:center;gap:6px}
+.mapkey svg{flex:none}
+
+/* ---------- 16. Landing map: the security story above map 1 ---------- */
+.story{display:grid;margin:0 0 12px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:12px;background:var(--panel)}
+.story .lay{grid-area:1/1;visibility:hidden}
+.story .lay.on{visibility:visible}
+.story .sn{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chip)}
+.story .st{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--head)}
+.story p{margin:4px 0 0;max-width:95ch}
+.story .dots{display:flex;gap:4px;margin:6px 0 2px}
+.story .dots i{width:24px;height:4px;border-radius:2px;background:var(--line)}
+.story .dots i.done{background:var(--chip)}
+.story .dots i.cur{background:var(--y)}
+@media print{.story{display:none}}
+/* Landing layout: heading on one line, legends tight, the story sits above the detail panel on desktop
+   and above the map on phones, so the map starts high on the screen */
+#p-chips>h2{max-width:none}
+#p-chips .ctl.small{margin-top:8px}
+#p-chips .netbox{grid-template-areas:"map story" "map detail";grid-template-rows:auto 1fr;margin-top:8px}
+#fig1{grid-area:map}
+.netbox>.fig{align-self:start} /* the map keeps its own height instead of stretching to the detail panel */
+#story1{grid-area:story;margin:0}
+#det1{grid-area:detail}
+@media(max-width:900px){#p-chips .netbox{grid-template-areas:"story" "map" "detail";grid-template-rows:auto}}
+/* Phones: the map comes straight after the controls, then the legends, the story and the details */
+@media(max-width:620px){
+  #p-chips{display:flex;flex-direction:column}
+  #p-chips>*{min-width:0}
+  #p-chips .netbox{display:contents}
+  #fig1{order:1;margin-top:8px;align-self:stretch}
+  #p-chips>.ctl.small,#p-chips>.mapkey{order:2}
+  #story1{order:3;margin-top:4px}
+  #det1{order:4;margin-top:12px}
+  #p-chips>.netbox~*{order:5}
 }
 
 /* ---------- 13. Masthead: theme toggle and last-updated line ----------

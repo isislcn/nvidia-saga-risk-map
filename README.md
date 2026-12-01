@@ -12,10 +12,10 @@ It is written for professionals and students who may not be familiar with govern
 
 | Tab | What it shows |
 |---|---|
+| Follow the chips (landing page) | Map 1, playing by itself on arrival with a step-by-step note on why each hop is a security issue: Nvidia → server makers → Megaspeed group → customers in labelled lanes, with a step-by-step route (play, pause, previous/next step), a who's-who table and shell-company warning signs |
 | One-pager | Executive summary, top risks, dates to watch, open questions, discussion questions |
 | Overview | Key figures, the story in brief, a guide to the tabs |
 | Timeline | Events from 2020 to upcoming hearings, filterable by period and risk lens; stock-market reaction table |
-| Follow the chips | Map 1: Nvidia → server makers → Megaspeed group → customers in labelled lanes, with a step-by-step route (play, pause, previous/next step), a who's-who table and shell-company warning signs |
 | Into China | Map 2: Alice Huang's family network of companies in China; responses from Beijing and the region |
 | Risk lens | Ten risk lenses, sorted by risk level, each with why it matters, the evidence, the signal to watch and a foresight question |
 | Who wants what | An incentive map of each player |

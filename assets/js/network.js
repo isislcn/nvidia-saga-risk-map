@@ -8,8 +8,8 @@ const DASH = { chips: "", own: "7 5", ppl: "2 5" };
 const STRIP = { co: "var(--chip)", own: "var(--own)", ppl: "var(--ppl)", gov: "var(--ink)" };
 const FILTERS = [["all", "All links"], ["chips", "Chips and money"], ["own", "Ownership"], ["ppl", "People"]];
 const NARROW = 620;      // px: below this the nx/ny layout is used
-const LEG_MS = 1600;     // token travel time per leg
-const DWELL_MS = 3200;   // pause on each node
+const LEG_MS = 3000;     // token travel time per leg: slow enough to follow
+const DWELL_MS = 6500;   // pause on each card: long enough to read the step's security note
 const FONT_NAME = "600 13px Manrope, system-ui, sans-serif";
 const FONT_KIND = "500 12px Manrope, system-ui, sans-serif";
 const FONT_CTRY = "500 10.5px Manrope, system-ui, sans-serif";
@@ -18,12 +18,13 @@ const GAP_X = 12;        // px: minimum space between cards side by side
 const GAP_Y = 8;         // px: minimum space between cards stacked
 
 /** Push overlapping cards apart, mostly up and down so lanes keep their columns. */
-function separate(geo, W, H) {
+function separate(geo, W, H, top0 = 0) {
   const list = Object.values(geo);
   const fit = (g) => {
     g.x = clamp(g.x, g.hw + 4, W - g.hw - 4);
-    g.y = clamp(g.y, g.hh + 4, H - g.hh - 4);
+    g.y = clamp(g.y, top0 + g.hh + 4, H - g.hh - 4);
   };
+  list.forEach(fit);
   for (let pass = 0; pass < 400; pass++) {
     let moved = false;
     for (let i = 0; i < list.length; i++) {
@@ -51,6 +52,52 @@ function separate(geo, W, H) {
   }
 }
 
+/* ---------- pictures: building and figure icons, cargo ship, chip token ----------
+   Drawn in a 22 x 22 box in a simple 2.5D style: a front face in the group colour,
+   a darker side face and a lighter top, so each icon reads as a small solid object. */
+const ICON_FOR_GROUP = { co: "office", own: "office", ppl: "person", gov: "gov" };
+const dark = (d) => `<path d="${d}" fill="currentColor"/><path d="${d}" class="shade"/>`;
+const light = (d) => `<path d="${d}" fill="currentColor"/><path d="${d}" class="lite"/>`;
+const ICONS = {
+  // Factory: saw-tooth roof, side wall, chimney with a puff of smoke, lit windows.
+  factory:
+    dark("M16 20V12l4-2.5v8z") +
+    `<path d="M2 20v-9l4.5 3v-3l4.5 3v-3l5 3v6z" fill="currentColor"/>` +
+    dark("M12.5 13.5V4h2.6v8.2z") + light("M12.5 4l1-1h2.6l-1 1z") +
+    `<circle cx="16.2" cy="1.8" r="1.3" class="smoke"/>` +
+    `<rect x="4" y="15.5" width="2.2" height="2.2" class="win"/><rect x="8" y="15.5" width="2.2" height="2.2" class="win"/><rect x="12" y="15.5" width="2.2" height="2.2" class="win"/>`,
+  // Office block: front face with a grid of windows, side face and roof.
+  office:
+    light("M3 7l5-3.5h11L14 7z") + dark("M14 7l5-3.5v14L14 21z") +
+    `<path d="M3 7h11v14H3z" fill="currentColor"/>` +
+    [9, 12.5, 16].map((y) => [5, 8.5, 11].map((x) => `<rect x="${x - 0.6}" y="${y - 1}" width="2" height="2" class="win"/>`).join("")).join(""),
+  // Person: head and shoulders, with a soft shadow side.
+  person:
+    `<circle cx="11" cy="6.5" r="4" fill="currentColor"/><path d="M11 2.5a4 4 0 0 1 0 8z" class="shade"/>` +
+    `<path d="M3.5 21c0-5.5 3.3-8.6 7.5-8.6s7.5 3.1 7.5 8.6z" fill="currentColor"/><path d="M11 12.4c4.2 0 7.5 3.1 7.5 8.6H11z" class="shade"/>`,
+  // Government building: pediment, columns and steps.
+  gov:
+    light("M2 8L11 2.5 20 8z") +
+    [4, 8, 12, 16].map((x) => `<rect x="${x}" y="9" width="2.2" height="9" fill="currentColor"/>`).join("") +
+    dark("M2 18h18v3H2z"),
+};
+/** An icon placed with its top-left corner at (x, y), drawn at `size` px. */
+function iconAt(type, x, y, size, colour) {
+  return `<g class="ic" style="color:${colour}" transform="translate(${x},${y}) scale(${size / 22})">${ICONS[type] || ICONS.office}</g>`;
+}
+/** Cargo ship centred on (0, 0), bow to the right: hull, stacked containers, bridge, shadow. */
+const SHIP =
+  `<ellipse cx="0" cy="8" rx="12" ry="2" class="shadow"/>` +
+  `<path d="M-13 1h26l-4.5 6h-17z" class="hull"/><path d="M-13 1h26l-.8 1.2h-24.4z" class="deck"/>` +
+  `<rect x="-10" y="-4" width="5" height="5" fill="#0b7d61"/><rect x="-5" y="-4" width="5" height="5" fill="#f2c14e"/><rect x="0" y="-4" width="5" height="5" fill="#a3214a"/>` +
+  `<rect x="-7.5" y="-8.5" width="5" height="4.5" fill="#5b6f68"/><rect x="-2.5" y="-8.5" width="5" height="4.5" fill="#0b7d61"/>` +
+  `<rect x="6" y="-7" width="4.5" height="8" class="bridge"/><rect x="7" y="-5.5" width="2.5" height="1.6" class="win"/>`;
+/** Route token: a small gold chip with pins, centred on (0, 0). */
+const CHIP =
+  `<rect x="-7.5" y="-7.5" width="15" height="15" rx="2.5" class="body"/>` +
+  [-4, 0, 4].map((v) => `<path d="M${v} -10.5v3M${v} 7.5v3M-10.5 ${v}h3M7.5 ${v}h3" class="pin"/>`).join("") +
+  `<rect x="-3.5" y="-3.5" width="7" height="7" rx="1" class="die"/>`;
+
 let measureCtx;
 function textWidth(text, font) {
   measureCtx ??= document.createElement("canvas").getContext("2d");
@@ -63,7 +110,7 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
  * createNetwork({ svgEl, figEl, detailEl, controlsEl, data })
  * data: { start, defaultFilter?, lanes?, route, nodes, edges } as in network-*.json
  */
-export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
+export function createNetwork({ svgEl, figEl, detailEl, controlsEl, storyEl, data }) {
   const nodes = data.nodes;
   const edges = data.edges; // [from, to, type, suspected, label]
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
@@ -112,6 +159,25 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     return [g.x + dx * k, g.y + dy * k];
   }
 
+  /** A cargo ship sailing along a shipment link; under reduced motion it sits still mid-way. */
+  function ship(i, sx, sy, C, tx, ty, L) {
+    const flip = tx < sx ? ` transform="scale(-1,1)"` : "";
+    const body = `<g class="shipg"${flip}>${SHIP}</g>`;
+    if (reducedMotion()) {
+      const mx = 0.25 * sx + 0.5 * C.x + 0.25 * tx;
+      const my = 0.25 * sy + 0.5 * C.y + 0.25 * ty;
+      return `<g class="ship" transform="translate(${mx},${my - 2})">${body}</g>`;
+    }
+    const dur = Math.max(6, L / 28).toFixed(1); // about 28 px per second
+    const begin = (-((i * 2.3) % Number(dur))).toFixed(1); // ships start at different points
+    return (
+      `<g class="ship">${body}` +
+      `<animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" keyPoints="0.12;0.88" keyTimes="0;1" calcMode="linear"><mpath href="#${mid}-p${i}"/></animateMotion>` +
+      `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>` +
+      `</g>`
+    );
+  }
+
   /* ---------- drawing ---------- */
 
   function draw() {
@@ -130,18 +196,20 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
       const name = W < COMPACT ? n.short : n.display || n.label;
       const kind = narrow ? "" : n.kind || ""; // shown under the card on hover or keyboard focus
       const ctry = n.country || "";
-      const w = Math.max(textWidth(name, FONT_NAME), ctry ? textWidth(ctry, FONT_CTRY) : 0) + (narrow ? 20 : 26);
-      const h = ctry ? 38 : 26;
+      const ic = narrow ? 16 : 22; // icon size
+      const w = Math.max(textWidth(name, FONT_NAME), ctry ? textWidth(ctry, FONT_CTRY) : 0) + ic + (narrow ? 24 : 30);
+      const h = ctry ? 40 : 30;
       const x = m + (narrow ? n.nx : n.x) * (W - 2 * m);
       const y = top + (narrow ? n.ny : n.y) * span;
-      geo[n.id] = { x: clamp(x, w / 2 + 4, W - w / 2 - 4), y: clamp(y, h / 2 + 4, H - h / 2 - 4), hw: w / 2, hh: h / 2, name, kind, ctry };
+      geo[n.id] = { x: clamp(x, w / 2 + 4, W - w / 2 - 4), y: clamp(y, h / 2 + 4, H - h / 2 - 4), hw: w / 2, hh: h / 2 + 2, name, kind, ctry, ic }; // hh includes the 4 px raised base
     });
-    separate(geo, W, H);
+    separate(geo, W, H, !narrow && data.lanes ? 30 : 0); // keep cards below the lane headers
 
     let h = "<defs>";
     for (const k of ["chips", "own", "ppl"]) {
       h += `<marker id="${mid}-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${COLOUR[k]}"/></marker>`;
     }
+    h += `<linearGradient id="${mid}-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
     h += "</defs>";
 
     // Lanes (desktop only): shaded columns with a header.
@@ -176,7 +244,9 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
         `<g class="${cls}" data-i="${i}" data-a="${esc(e[0])}" data-b="${esc(e[1])}">` +
         `<path d="M${sx},${sy} Q${C.x},${C.y} ${tx},${ty}" fill="none" stroke="${COLOUR[e[2]]}" stroke-dasharray="${DASH[e[2]]}" marker-end="url(#${mid}-${e[2]})">` +
         `<title>${esc(byId[e[0]].label + " → " + byId[e[1]].label + ": " + e[4])}</title></path>` +
-        `<path class="hit" d="M${sx},${sy} Q${C.x},${C.y} ${tx},${ty}" fill="none"/></g>`;
+        `<path class="hit" id="${mid}-p${i}" d="M${sx},${sy} Q${C.x},${C.y} ${tx},${ty}" fill="none"/>` +
+        (e[5] === "ship" ? ship(i, sx, sy, C, tx, ty, L) : "") +
+        `</g>`;
       labels += `<text class="elab" data-i="${i}" data-a="${esc(e[0])}" data-b="${esc(e[1])}" x="${lx}" y="${ly - 15}" text-anchor="middle">${esc(e[4])}</text>`; // sits just above the curve and its step badge
       if (play) {
         const k = legEdge.indexOf(i);
@@ -185,20 +255,27 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     });
 
     // The route token travels under the cards, so it disappears into each card it reaches.
-    h += `<circle class="tok" r="7" cx="-20" cy="-20"/>`;
+    h += `<g class="tok" transform="translate(-40,-40)">${CHIP}</g>`;
 
     nodes.forEach((n) => {
       const g = geo[n.id];
       const x = g.x - g.hw;
-      const y = g.y - g.hh;
+      const y = g.y - g.hh;       // top of the card face
+      const ch = g.hh * 2 - 4;    // face height; the raised base shows 4 px below it
+      const tx = x + 8 + g.ic + 7;
+      const icon = n.icon || ICON_FOR_GROUP[n.group];
       h +=
         `<g class="node${n.id === selected ? " sel" : ""}" tabindex="0" role="button" aria-label="${esc(n.label + (n.kind ? ", " + n.kind : "") + (n.country ? ", registered in " + n.country : ""))}" data-id="${esc(n.id)}">` +
-        `<rect class="card" x="${x}" y="${y}" width="${g.hw * 2}" height="${g.hh * 2}" rx="8"/>` +
-        `<rect class="strip" x="${x + 4}" y="${y + 5}" width="3" height="${g.hh * 2 - 10}" rx="1.5" fill="${STRIP[n.group]}"/>` +
+        `<rect class="base" x="${x}" y="${y + 4}" width="${g.hw * 2}" height="${ch}" rx="8"/>` +
+        `<g class="lift">` +
+        `<rect class="card" x="${x}" y="${y}" width="${g.hw * 2}" height="${ch}" rx="8"/>` +
+        `<rect class="gloss" x="${x + 1}" y="${y + 1}" width="${g.hw * 2 - 2}" height="${ch - 2}" rx="7" fill="url(#${mid}-gloss)"/>` +
+        iconAt(icon, x + 8, y + (ch - g.ic) / 2, g.ic, STRIP[n.group]) +
         (n.status === "a" ? `<circle class="alleged" cx="${x + g.hw * 2 - 7}" cy="${y + 7}" r="3.5"/>` : "") +
-        `<text class="n" x="${x + (narrow ? 11 : 13)}" y="${y + 17.5}">${esc(g.name)}</text>` +
-        (g.ctry ? `<text class="c" x="${x + (narrow ? 11 : 13)}" y="${y + 31}">${esc(g.ctry)}</text>` : "") +
-        (g.kind ? `<text class="k" x="${g.x}" y="${y + g.hh * 2 + 15}" text-anchor="middle">${esc(g.kind)}</text>` : "") +
+        `<text class="n" x="${tx}" y="${y + (g.ctry ? 18 : 19.5)}">${esc(g.name)}</text>` +
+        (g.ctry ? `<text class="c" x="${tx}" y="${y + 32}">${esc(g.ctry)}</text>` : "") +
+        `</g>` +
+        (g.kind ? `<text class="k" x="${g.x}" y="${y + g.hh * 2 + 13}" text-anchor="middle">${esc(g.kind)}</text>` : "") +
         `</g>`;
     });
 
@@ -243,15 +320,37 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
   function placeToken() {
     const tok = svgEl.querySelector(".tok");
     if (!tok) return;
-    if (!play) { tok.setAttribute("cx", -20); tok.setAttribute("cy", -20); return; }
+    const put = (x, y) => { tok.setAttribute("transform", `translate(${x},${y})`); tok.dataset.x = x; tok.dataset.y = y; };
+    if (!play) { put(-40, -40); return; }
     const [a, b] = play.legs[play.li];
     const A = geo[a];
     const B = geo[b];
     const C = ctrl[legEdge[play.li]] || { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
     const t = play.p;
     const u = 1 - t;
-    tok.setAttribute("cx", u * u * A.x + 2 * u * t * C.x + t * t * B.x);
-    tok.setAttribute("cy", u * u * A.y + 2 * u * t * C.y + t * t * B.y);
+    put(u * u * A.x + 2 * u * t * C.x + t * t * B.x, u * u * A.y + 2 * u * t * C.y + t * t * B.y);
+  }
+
+  /* ---------- security story above the map ---------- */
+
+  /** Story text for one state. i = leg index while the route plays; "end" after it; null when idle. */
+  function storyHtml(i) {
+    const why = data.routeWhy || [];
+    if (i === null) return `<b class="st">${esc(data.routeTitle || "")}</b><p>${esc(data.routeIntro || "")} Press <strong>Play the route</strong> to watch.</p>`;
+    if (i === "end") return `<b class="st">${esc(data.routeTitle || "")}</b><p>${esc(data.routeEnd || "")} Press <strong>Play the route</strong> to watch again.</p>`;
+    const [a, b] = legs[i];
+    return `<span class="sn">Step ${i + 1} of ${legs.length}</span><b class="st">${esc(byId[a].short)} → ${esc(byId[b].short)}</b>` +
+      `<span class="dots" aria-hidden="true">${legs.map((_, k) => `<i class="${k < i ? "done" : k === i ? "cur" : ""}"></i>`).join("")}</span>` +
+      `<p>${esc(why[i] || "")}</p>`;
+  }
+
+  /** Every state is stacked in one grid cell and only the current one is shown,
+      so the box keeps the height of its longest text and the map never jumps. */
+  function story(i) {
+    if (!storyEl || !legs.length) return;
+    const states = [null, "end", ...legs.map((_, k) => k)];
+    storyEl.innerHTML = states.map((x) => `<div class="lay${x === i ? " on" : ""}">${storyHtml(x)}</div>`).join("");
+    storyEl.classList.toggle("playing", typeof i === "number");
   }
 
   /* ---------- detail panel ---------- */
@@ -352,6 +451,7 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     frame = null;
     play = null;
     setButtons();
+    story(null);
   }
 
   function newPlay(paused) {
@@ -366,6 +466,7 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     draw();
     setButtons();
     info(legs[0][0], legCaption(`Step 1 of ${legs.length}`, legs[0][0], legs[0][1]));
+    story(0);
     frame = requestAnimationFrame(step);
   }
 
@@ -381,6 +482,7 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
     draw();
     setButtons();
     info(b, legCaption(`Step ${i + 1} of ${legs.length}`, a, b));
+    story(i);
   }
 
   function step(ts) {
@@ -400,6 +502,7 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
           selected = b;
           draw();
           info(b, "Route finished. Press Play the route to watch again.");
+          story("end");
           return;
         }
         const [na, nb] = play.legs[play.li];
@@ -407,6 +510,7 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
         applyState();
         setButtons();
         info(na, legCaption(`Step ${play.li + 1} of ${n}`, na, nb));
+        story(play.li);
       }
     } else {
       // Under reduced motion the token jumps to the next card; the pauses stay.
@@ -445,7 +549,10 @@ export function createNetwork({ svgEl, figEl, detailEl, controlsEl, data }) {
   document.addEventListener("tabchange", () => { if (figEl.offsetParent) draw(); });
   document.fonts?.ready.then(draw);
   info(selected);
+  story(null);
   draw();
+  // stop() returns the map to its opening view (used when the landing autoplay is cut short).
+  return { start, stop: () => { if (play) { stop(); selected = data.start; draw(); info(selected); } } };
 }
 
 /** Both maps, plus the "who's who" legend boxes and the route note. */
@@ -453,11 +560,38 @@ export function renderMaps(data) {
   const sea = data["network-sea"];
   const cn = data["network-china"];
   const legend = (items) => items.map((x) => `<div><b>${esc(x.title)}</b>${esc(x.text)}</div>`).join("");
+  // Picture key above each map.
+  const pic = (inner, w = 22) => `<svg viewBox="0 0 ${w} 22" width="${w}" height="22" aria-hidden="true">${inner}</svg>`;
+  const key = (d) => {
+    const has = (f) => d.nodes.some(f);
+    return [
+      has((n) => n.icon === "factory") && `<span>${pic(iconAt("factory", 0, 0, 22, "var(--chip)"))}Makes chips or servers</span>`,
+      `<span>${pic(iconAt("office", 0, 0, 22, "var(--chip)"))}Company</span>`,
+      has((n) => n.group === "own") && `<span>${pic(iconAt("office", 0, 0, 22, "var(--own)"))}Owner or holding firm</span>`,
+      has((n) => n.group === "ppl") && `<span>${pic(iconAt("person", 0, 0, 22, "var(--ppl)"))}Person</span>`,
+      has((n) => n.group === "gov") && `<span>${pic(iconAt("gov", 0, 0, 22, "var(--ink)"))}Government</span>`,
+      d.edges.some((e) => e[5] === "ship") && `<span>${pic(`<g transform="translate(15,12)">${SHIP}</g>`, 30)}Shipment of chips or servers</span>`,
+    ].filter(Boolean).join("");
+  };
+  for (const [fig, d] of [[$("fig1"), sea], [$("fig2"), cn]]) {
+    let box = fig.closest(".netbox") || fig; // the key sits above the map (and its security story)
+    if (box.previousElementSibling?.classList.contains("story")) box = box.previousElementSibling;
+    if (!box.previousElementSibling?.classList.contains("mapkey")) box.insertAdjacentHTML("beforebegin", `<p class="mapkey" aria-label="Map key">${key(d)}</p>`);
+  }
 
   $("whos1").innerHTML = legend(sea.legend || []);
   $("route-note1").textContent = sea.routeNote || "";
   $("whos2").innerHTML = legend(cn.legend || []);
 
-  createNetwork({ svgEl: $("net1"), figEl: $("fig1"), detailEl: $("det1"), controlsEl: $("ctl1"), data: sea });
+  const map1 = createNetwork({ svgEl: $("net1"), figEl: $("fig1"), detailEl: $("det1"), controlsEl: $("ctl1"), storyEl: $("story1"), data: sea });
+  // Landing page: the route plays by itself once, so the first thing visitors see is the chips moving.
+  // Not under reduced motion; there the story box invites them to press Play.
+  const landing = !location.hash || location.hash === "#chips";
+  let auto = false;
+  if (landing && !reducedMotion()) (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => {
+    if ($("p-chips").classList.contains("on") && !$("ctl1").querySelector('[data-pause]:not([disabled])')) { auto = true; map1.start(); }
+  }, 600));
+  // The autoplay stops if the visitor moves to another tab, so they never come back to a route half-way through.
+  document.addEventListener("tabchange", (ev) => { if (auto && ev.detail.id !== "chips") { auto = false; map1.stop(); } });
   createNetwork({ svgEl: $("net2"), figEl: $("fig2"), detailEl: $("det2"), controlsEl: $("ctl2"), data: cn });
 }
